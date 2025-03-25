@@ -30,6 +30,14 @@
             = link_to '/', class: 'active nav-link' do
               %i.bi-house-fill
               Home
+          %nav.navbar-nav.ms-auto
+            = current_user.email if user_signed_in?
+            &nbsp;
+          %nav.navbar-nav
+          - if user_signed_in?
+            = link_to destroy_user_session_path, method: :delete, class: 'nav-link' do 
+              Log out
+
 
     - if flash.present?
       .container-fluid.flash-messages
