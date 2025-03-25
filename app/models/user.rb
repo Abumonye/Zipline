@@ -19,11 +19,17 @@
 #  sign_in_count          :integer          default(0), not null
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
+#  roles_id               :bigint
 #
 # Indexes
 #
 #  index_users_on_email                 (email) UNIQUE
 #  index_users_on_reset_password_token  (reset_password_token) UNIQUE
+#  index_users_on_roles_id              (roles_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (roles_id => roles.id)
 #
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
@@ -31,4 +37,12 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
          :trackable
+
+  belongs_to :role
+  
+  validates :first_name, presence: true
+  validates :last_name, presence: true
+  validates :email, presence: true
+  validates :email, uniqueness: true
+  validates :manager, inclusion: { in: [true, false] }   
 end
