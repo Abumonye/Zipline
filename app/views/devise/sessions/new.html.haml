@@ -13,3 +13,5 @@
           %button.btn.btn-primary{ type: :submit }
             Log in
           .mt-3= render "devise/shared/links"
+          .mt-3
+            = button_to "Sign in with Google", user_google_oauth2_omniauth_authorize_path, method: :post, data: { turbo: 'false' }

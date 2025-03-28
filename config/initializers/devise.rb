@@ -26,6 +26,12 @@ Devise.setup do |config|
   # with default "from" parameter.
   config.mailer_sender = 'please-change-me-at-config-initializers-devise@example.com'
 
+  # ==> Google Authentication
+  config.omniauth :google_oauth2, Rails.application.credentials.dig(:google, :oauth_client_id),
+      Rails.application.credentials.dig(:google, :oauth_client_secret),
+      scope: 'email', 
+      prompt: 'select_account'
+
   # Configure the class responsible to send e-mails.
   # config.mailer = 'Devise::Mailer'
 

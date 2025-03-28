@@ -36,13 +36,22 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable,
-         :trackable
+         :trackable, :omniauthable, omniauth_providers: [:google_oauth2]
 
-  belongs_to :role
+  belongs_to :role, optional: true
   
-  validates :first_name, presence: true
-  validates :last_name, presence: true
+  #validates :first_name, presence: true
+  #validates :last_name, presence: true
   validates :email, presence: true
   validates :email, uniqueness: true
-  validates :manager, inclusion: { in: [true, false] }   
+  #validates :manager, inclusion: { in: [true, false] }   
+
+  def self.from_omniauth(auth)
+    user = where(email: auth.email).first
+    if user.present?
+      return user
+    else
+      return nil
+    end
+  end
 end
