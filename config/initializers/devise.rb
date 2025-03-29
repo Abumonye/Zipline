@@ -28,8 +28,8 @@ Devise.setup do |config|
 
   # ==> Google Authentication
   config.omniauth :google_oauth2, 
-      Rails.application.credentials.google(:client_id),
-      Rails.application.credentials.google(:client_secret),
+      Rails.application.credentials.dig(:google, :client_id),
+      Rails.application.credentials.dig(:google, :client_secret),
       scope: 'email', 
       prompt: 'select_account'
 
