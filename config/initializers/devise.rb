@@ -27,8 +27,9 @@ Devise.setup do |config|
   config.mailer_sender = 'please-change-me-at-config-initializers-devise@example.com'
 
   # ==> Google Authentication
-  config.omniauth :google_oauth2, Rails.application.credentials.dig(:google, :oauth_client_id),
-      Rails.application.credentials.dig(:google, :oauth_client_secret),
+  config.omniauth :google_oauth2, 
+      Rails.application.credentials.google(:client_id),
+      Rails.application.credentials.google(:client_secret),
       scope: 'email', 
       prompt: 'select_account'
 

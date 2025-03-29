@@ -9,7 +9,7 @@
 User.where(email: 'test@email.com').first_or_create(password: 'Password1234', password_confirmation: 'Password1234')
 role = Role.where(name: 'QA').first_or_create!(hourly_rate: 15.00)
 
-User.where(email: 'mswamy2@sheffield.ac.uk').first_or_create!(
+User.where(email: 'myles.swamy5@gmail.com').first_or_create!(
     password: 'Password1234', 
     password_confirmation: 'Password1234'
 )

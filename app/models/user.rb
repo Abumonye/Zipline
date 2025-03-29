@@ -47,11 +47,7 @@ class User < ApplicationRecord
   #validates :manager, inclusion: { in: [true, false] }   
 
   def self.from_omniauth(auth)
-    user = where(email: auth.email).first
-    if user.present?
-      return user
-    else
-      return nil
-    end
+    data = auth.info
+    return User.find_by(email: data['email'])
   end
 end
