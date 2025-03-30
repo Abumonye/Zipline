@@ -1,0 +1,12 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Internal Task details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Task name:
+          %dd.col-md-9= @internal_task.task_name
+      .card-footer.d-flex
+        = link_to 'Edit', edit_internal_task_path(@internal_task), class: 'btn btn-link'
+        = link_to 'Back', internal_tasks_path, class: 'btn btn-link ms-auto'
