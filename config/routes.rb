@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :ziipline_projects
   resources :internal_tasks
   resources :roles
   resources :clients
