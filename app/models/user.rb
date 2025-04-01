@@ -3,6 +3,7 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
+#  access                 :string           default("user")
 #  available_hours        :integer
 #  current_sign_in_at     :datetime
 #  current_sign_in_ip     :string
@@ -12,7 +13,6 @@
 #  last_name              :string
 #  last_sign_in_at        :datetime
 #  last_sign_in_ip        :string
-#  manager                :boolean          default(FALSE)
 #  remember_created_at    :datetime
 #  reset_password_sent_at :datetime
 #  reset_password_token   :string
