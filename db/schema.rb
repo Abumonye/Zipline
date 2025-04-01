@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_01_151326) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -34,6 +34,19 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
     t.datetime "created_at"
     t.datetime "updated_at"
     t.index ["priority", "run_at"], name: "delayed_jobs_priority"
+  end
+
+  create_table "employee_in_project", force: :cascade do |t|
+    t.bigint "user_id"
+    t.bigint "project_id"
+    t.string "assignment_level"
+    t.index ["project_id"], name: "index_employee_in_project_on_project_id"
+    t.index ["user_id"], name: "index_employee_in_project_on_user_id"
+  end
+
+  create_table "employee_in_projects", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "internal_tasks", force: :cascade do |t|
