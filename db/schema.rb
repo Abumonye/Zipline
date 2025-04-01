@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_25_221920) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -36,19 +36,18 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_25_221920) do
     t.index ["priority", "run_at"], name: "delayed_jobs_priority"
   end
 
-  create_table "roles", force: :cascade do |t|
-    t.string "name"
-    t.decimal "hourly_rate", precision: 5, scale: 2
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "internal_tasks", force: :cascade do |t|
     t.string "task_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
+  create_table "roles", force: :cascade do |t|
+    t.string "name"
+    t.decimal "hourly_rate", precision: 5, scale: 2
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "sessions", force: :cascade do |t|
     t.string "session_id", null: false
@@ -82,7 +81,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_25_221920) do
     t.index ["roles_id"], name: "index_users_on_roles_id"
   end
 
-  add_foreign_key "users", "roles", column: "roles_id"
   create_table "ziipline_projects", force: :cascade do |t|
     t.string "project_name"
     t.text "description"
@@ -96,4 +94,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_25_221920) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "users", "roles", column: "roles_id"
 end
