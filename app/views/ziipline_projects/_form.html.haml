@@ -9,7 +9,7 @@
     = f.input :budget_available, wrapper_html: { class: 'mb-3' }
     = f.input :budget_used, wrapper_html: { class: 'mb-3' }
     = f.input :manager_id, wrapper_html: { class: 'mb-3' }
-    = f.input :client_id, wrapper_html: { class: 'mb-3' }
+    = f.association :client , wrapper_html: { class: 'mb-3' }
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }

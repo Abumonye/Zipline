@@ -17,4 +17,5 @@
 #
 class ZiiplineProject < ApplicationRecord
   #TODO need to link user once that table exists
+  belongs_to :client
 end
