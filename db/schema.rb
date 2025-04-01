@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_30_201244) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -63,7 +63,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_30_201244) do
     t.text "description"
     t.date "start_date"
     t.date "end_date"
-    t.integer "project_status"
+    t.string "project_status"
     t.decimal "budget_available"
     t.decimal "budget_used"
     t.integer "manager_id"

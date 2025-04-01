@@ -8,7 +8,7 @@
 #  description      :text
 #  end_date         :date
 #  project_name     :string
-#  project_status   :integer
+#  project_status   :string
 #  start_date       :date
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null

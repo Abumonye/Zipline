@@ -8,7 +8,7 @@
 #  description      :text
 #  end_date         :date
 #  project_name     :string
-#  project_status   :integer
+#  project_status   :string
 #  start_date       :date
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
@@ -17,5 +17,7 @@
 #
 class ZiiplineProject < ApplicationRecord
   #TODO need to link user once that table exists
-  belongs_to :client
+  belongs_to :client, optional: true
+  validates :project_name , presence: true
+  #Planned", "In Progress" and "Complete
 end

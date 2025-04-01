@@ -8,4 +8,5 @@
 #  updated_at :datetime         not null
 #
 class InternalTask < ApplicationRecord
+  validates :task_name, presence: true
 end

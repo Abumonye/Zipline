@@ -28,7 +28,7 @@
           %td= ziipline_project.budget_available
           %td= ziipline_project.budget_used
           %td= ziipline_project.manager_id
-          %td= ziipline_project.client_id
+          %td= ziipline_project.client.try(:name)
           %td
             .btn-toolbar.float-end
               = link_to 'Show', ziipline_project, class: 'btn btn-outline-secondary btn-sm'

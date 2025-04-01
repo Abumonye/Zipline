@@ -9,4 +9,6 @@
 #  updated_at  :datetime         not null
 #
 class Role < ApplicationRecord
+  validates :hourly_rate, numericality: { greater_than: 0 }
+  validates :role_name, presence: true
 end
