@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_01_152227) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -74,7 +74,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
     t.string "first_name"
     t.string "last_name"
     t.integer "available_hours"
-    t.boolean "manager", default: false
+    t.string "access", default: "user"
     t.bigint "roles_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
