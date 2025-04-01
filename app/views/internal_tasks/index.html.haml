@@ -1,0 +1,20 @@
+.card
+  .card-header.d-flex.align-items-center
+    %span Listing Internal Tasks
+
+    = link_to 'New Internal task', new_internal_task_path, class: 'btn btn-outline-secondary ms-auto'
+
+  %table.table
+    %thead
+      %tr
+        %th Task name
+        %th
+    %tbody
+      - @internal_tasks.each do |internal_task|
+        %tr
+          %td= internal_task.task_name
+          %td
+            .btn-toolbar.float-end
+              = link_to 'Show', internal_task, class: 'btn btn-outline-secondary btn-sm'
+              = link_to 'Edit', edit_internal_task_path(internal_task), class: 'btn btn-outline-secondary ms-1 btn-sm'
+              = link_to 'Destroy', internal_task, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

@@ -14,6 +14,13 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_25_221920) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
+  create_table "clients", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "delayed_jobs", force: :cascade do |t|
     t.integer "priority", default: 0, null: false
     t.integer "attempts", default: 0, null: false
@@ -35,6 +42,13 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_25_221920) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  create_table "internal_tasks", force: :cascade do |t|
+    t.string "task_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
 
   create_table "sessions", force: :cascade do |t|
     t.string "session_id", null: false
@@ -69,4 +83,17 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_25_221920) do
   end
 
   add_foreign_key "users", "roles", column: "roles_id"
+  create_table "ziipline_projects", force: :cascade do |t|
+    t.string "project_name"
+    t.text "description"
+    t.date "start_date"
+    t.date "end_date"
+    t.string "project_status"
+    t.decimal "budget_available"
+    t.decimal "budget_used"
+    t.integer "manager_id"
+    t.integer "client_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 end
