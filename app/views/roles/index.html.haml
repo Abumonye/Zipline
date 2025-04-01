@@ -1,0 +1,22 @@
+.card
+  .card-header.d-flex.align-items-center
+    %span Listing Roles
+
+    = link_to 'New Role', new_role_path, class: 'btn btn-outline-secondary ms-auto'
+
+  %table.table
+    %thead
+      %tr
+        %th Role name
+        %th Hourly rate
+        %th
+    %tbody
+      - @roles.each do |role|
+        %tr
+          %td= role.role_name
+          %td= role.hourly_rate
+          %td
+            .btn-toolbar.float-end
+              = link_to 'Show', role, class: 'btn btn-outline-secondary btn-sm'
+              = link_to 'Edit', edit_role_path(role), class: 'btn btn-outline-secondary ms-1 btn-sm'
+              = link_to 'Destroy', role, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

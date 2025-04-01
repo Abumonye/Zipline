@@ -1,0 +1,28 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Ziipline Project details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Project name:
+          %dd.col-md-9= @ziipline_project.project_name
+          %dt.col-md-3 Description:
+          %dd.col-md-9= @ziipline_project.description
+          %dt.col-md-3 Start date:
+          %dd.col-md-9= @ziipline_project.start_date
+          %dt.col-md-3 End date:
+          %dd.col-md-9= @ziipline_project.end_date
+          %dt.col-md-3 Project status:
+          %dd.col-md-9= @ziipline_project.project_status
+          %dt.col-md-3 Budget available:
+          %dd.col-md-9= @ziipline_project.budget_available
+          %dt.col-md-3 Budget used:
+          %dd.col-md-9= @ziipline_project.budget_used
+          %dt.col-md-3 Manager:
+          %dd.col-md-9= @ziipline_project.manager_id
+          %dt.col-md-3 Client:
+          %dd.col-md-9= @ziipline_project.client_id
+      .card-footer.d-flex
+        = link_to 'Edit', edit_ziipline_project_path(@ziipline_project), class: 'btn btn-link'
+        = link_to 'Back', ziipline_projects_path, class: 'btn btn-link ms-auto'

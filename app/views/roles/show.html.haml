@@ -1,0 +1,14 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Role details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Role name:
+          %dd.col-md-9= @role.role_name
+          %dt.col-md-3 Hourly rate:
+          %dd.col-md-9= @role.hourly_rate
+      .card-footer.d-flex
+        = link_to 'Edit', edit_role_path(@role), class: 'btn btn-link'
+        = link_to 'Back', roles_path, class: 'btn btn-link ms-auto'
