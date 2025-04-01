@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  devise_for :users, controllers: { 
+    registerable: 'users/registrations',
+    sessions: 'users/sessions',
+    omniauth_callbacks: 'users/omniauth_callbacks' }
+
   resources :ziipline_projects
   resources :internal_tasks
   resources :roles

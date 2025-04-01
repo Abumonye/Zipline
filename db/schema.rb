@@ -43,8 +43,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
   end
 
   create_table "roles", force: :cascade do |t|
-    t.string "role_name"
-    t.decimal "hourly_rate", precision: 10, scale: 2
+    t.string "name"
+    t.decimal "hourly_rate", precision: 5, scale: 2
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -56,6 +56,29 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
     t.datetime "updated_at", null: false
     t.index ["session_id"], name: "index_sessions_on_session_id", unique: true
     t.index ["updated_at"], name: "index_sessions_on_updated_at"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.integer "sign_in_count", default: 0, null: false
+    t.datetime "current_sign_in_at"
+    t.datetime "last_sign_in_at"
+    t.string "current_sign_in_ip"
+    t.string "last_sign_in_ip"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "first_name"
+    t.string "last_name"
+    t.integer "available_hours"
+    t.boolean "manager", default: false
+    t.bigint "roles_id"
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["roles_id"], name: "index_users_on_roles_id"
   end
 
   create_table "ziipline_projects", force: :cascade do |t|
@@ -72,4 +95,5 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_01_013830) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "users", "roles", column: "roles_id"
 end
