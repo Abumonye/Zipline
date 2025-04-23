@@ -9,6 +9,10 @@ class EmployeesController < ApplicationController
   # GET /utilisation/1
   def utilisation
     @timesheet = Timesheet.where(user_id: params[:id])
+    if params[:period].nil? || params[:range].nil? then
+      params[:period] = "day"
+      params[:range] = 1.month.ago.midnight
+    end
   end
 
   # GET /users/1
