@@ -2,9 +2,19 @@
 #
 # Table name: employee_in_projects
 #
-#  id         :bigint           not null, primary key
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
+#  id                  :bigint           not null, primary key
+#  assignment_level    :string
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  user_id             :bigint
+#  ziipline_project_id :bigint
+#
+# Indexes
+#
+#  index_employee_in_projects_on_user_id              (user_id)
+#  index_employee_in_projects_on_ziipline_project_id  (ziipline_project_id)
 #
 class EmployeeInProject < ApplicationRecord
+  belongs_to :ziipline_project
+  belongs_to :user
 end

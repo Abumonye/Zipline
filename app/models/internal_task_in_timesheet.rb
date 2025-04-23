@@ -5,10 +5,15 @@
 #  id               :bigint           not null, primary key
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
-#  internal_task_id :integer
-#  timesheet_id     :integer
+#  internal_task_id :bigint
+#  timesheet_id     :bigint
+#
+# Indexes
+#
+#  index_internal_task_in_timesheets_on_internal_task_id  (internal_task_id)
+#  index_internal_task_in_timesheets_on_timesheet_id      (timesheet_id)
 #
 class InternalTaskInTimesheet < ApplicationRecord
-  belongs_to :internal_task
   belongs_to :timesheet
+  belongs_to :internal_task
 end

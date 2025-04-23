@@ -36,37 +36,38 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_15_090741) do
     t.index ["priority", "run_at"], name: "delayed_jobs_priority"
   end
 
-  create_table "employee_in_project", force: :cascade do |t|
-    t.bigint "user_id"
-    t.bigint "project_id"
-    t.string "assignment_level"
-    t.index ["project_id"], name: "index_employee_in_project_on_project_id"
-    t.index ["user_id"], name: "index_employee_in_project_on_user_id"
-  end
-
   create_table "employee_in_projects", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "internal_task_in_timesheet", force: :cascade do |t|
-    t.bigint "timesheet_id"
-    t.bigint "internal_task_id"
-    t.index ["internal_task_id"], name: "index_internal_task_in_timesheet_on_internal_task_id"
-    t.index ["timesheet_id"], name: "index_internal_task_in_timesheet_on_timesheet_id"
+    t.bigint "user_id"
+    t.bigint "ziipline_project_id"
+    t.string "assignment_level"
+    t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.index ["user_id"], name: "index_employee_in_projects_on_user_id"
+    t.index ["ziipline_project_id"], name: "index_employee_in_projects_on_ziipline_project_id"
   end
 
   create_table "internal_task_in_timesheets", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "internal_task_id"
-    t.integer "timesheet_id"
+    t.bigint "timesheet_id"
+    t.bigint "internal_task_id"
+    t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.index ["internal_task_id"], name: "index_internal_task_in_timesheets_on_internal_task_id"
+    t.index ["timesheet_id"], name: "index_internal_task_in_timesheets_on_timesheet_id"
   end
 
   create_table "internal_tasks", force: :cascade do |t|
     t.string "task_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "project_in_timesheets", force: :cascade do |t|
+    t.bigint "timesheet_id"
+    t.bigint "ziipline_project_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["timesheet_id"], name: "index_project_in_timesheets_on_timesheet_id"
+    t.index ["ziipline_project_id"], name: "index_project_in_timesheets_on_ziipline_project_id"
   end
 
   create_table "roles", force: :cascade do |t|
@@ -85,17 +86,11 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_15_090741) do
     t.index ["updated_at"], name: "index_sessions_on_updated_at"
   end
 
-  create_table "timesheet", force: :cascade do |t|
-    t.date "date"
-    t.float "time_spent"
-  end
-
   create_table "timesheets", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
     t.date "date"
     t.float "time_spent"
-    t.integer "user_id"
+    t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
   end
 
   create_table "users", force: :cascade do |t|
