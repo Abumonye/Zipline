@@ -6,6 +6,11 @@ class EmployeesController < ApplicationController
     @users = User.all
   end
 
+  # GET /utilisation/1
+  def utilisation
+    @timesheet = Timesheet.where(user_id: params[:id])
+  end
+
   # GET /users/1
   def show
   end

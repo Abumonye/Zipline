@@ -1,0 +1,9 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Utilisation
+      .card-body
+        = line_chart @timesheet.group_by_day(:date, range: 1.month.ago.midnight..Time.now).sum(:time_spent)
+      .card-footer.d-flex
+        Past Year - Past Month - Past Week (placeholder)
