@@ -1,0 +1,31 @@
+.card
+  .card-header.d-flex.align-items-center
+    %span Listing Timesheet
+
+    = link_to 'New Timesheet' , new_timesheet_path, class: 'btn btn-outline-secondary ms-auto'
+
+  .card-header.d-flex.align-items-center
+    %span Weeks
+
+    = link_to 'Next Week' , timesheets_path(date: (@start_date + 7)), class: 'btn btn-outline-secondary ms-auto'
+    = link_to 'Prev Week' , timesheets_path(date: (@start_date - 7)), class: 'btn btn-outline-secondary ms-auto'
+
+  - 5.times do |i|
+    %h1= display_date(@start_date + i)
+    %table.table
+      %thead
+        %tr
+          %th Time spent
+          %th User(temp)
+          %th Task 
+      %tbody
+        - @timesheets[i].each do |timesheet|
+          %tr
+            %td= timesheet.time_spent
+            %td= timesheet.user.try(:email)
+            %td= timesheet.internal_task_in_timesheet.internal_task.try(:task_name)
+            %td
+              .btn-toolbar.float-end
+                = link_to 'Show', timesheet, class: 'btn btn-outline-secondary btn-sm'
+                = link_to 'Edit', edit_timesheet_path(timesheet), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                = link_to 'Destroy', timesheet, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

@@ -1,0 +1,13 @@
+-# frozen_string_literal: true
+= simple_form_for(@timesheet) do |f|
+  .card-body
+    = f.input :date, wrapper_html: { class: 'mb-3' }
+    = f.input :time_spent, wrapper_html: { class: 'mb-3' }
+
+    = f.fields_for :internal_task_in_timesheet do |task_fields|
+      = task_fields.association :internal_task, label_method: :task_name, wrapper_html: { class: 'mb-3' }
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', timesheets_path, class: 'btn btn-link ms-auto'
