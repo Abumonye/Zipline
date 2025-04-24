@@ -31,13 +31,18 @@
               = link_to '/', class: 'active nav-link' do
                 %i.bi-house-fill
                 Home
-            %nav.navbar-nav.ms-auto
-              = current_user.email if user_signed_in?
-              &nbsp;
+            %nav.navbar-nav.ms-auto.fw-bold
+              = current_user.first_name + " " + current_user.last_name if user_signed_in?
             %nav.navbar-nav
+              = link_to employee_path(current_user), class: 'nav-link' do
+                %i.h4.bi.bi-person-circle
+            %nav.vr
+            %nav.navbar-nav
+              &nbsp;
+              &nbsp;
             - if user_signed_in?
               = link_to destroy_user_session_path, method: :delete, class: 'nav-link' do 
-                Log out
+                %i.h4.bi.bi-box-arrow-right
 
 
     - if flash.present?

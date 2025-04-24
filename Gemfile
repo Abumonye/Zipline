@@ -57,6 +57,8 @@ gem 'hamlit'
 gem 'hamlit-rails'
 
 gem 'simple_form'
+gem "chartkick"
+gem "groupdate"
 
 gem 'draper'
 

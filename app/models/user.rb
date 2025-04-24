@@ -38,7 +38,8 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable,
          :trackable, :omniauthable, omniauth_providers: [:google_oauth2]
 
-  belongs_to :role, optional: true
+  belongs_to :role, optional: true, foreign_key: :roles_id
+  has_many :timesheets
   
   #validates :first_name, presence: true
   #validates :last_name, presence: true
