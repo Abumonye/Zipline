@@ -46,6 +46,9 @@ class User < ApplicationRecord
   validates :email, presence: true
   validates :email, uniqueness: true
   #validates :manager, inclusion: { in: [true, false] }   
+  
+  has_many :employee_in_project
+  has_many :ziipline_projects, through: :employee_in_project
 
   def self.from_omniauth(auth)
     data = auth.info

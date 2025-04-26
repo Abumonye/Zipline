@@ -18,5 +18,11 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Timesheet < ApplicationRecord
-    belongs_to :user
+  belongs_to :user
+
+  has_one :internal_task_in_timesheet
+  has_one :internal_task, through: :internal_task_in_timesheet
+
+  has_one :project_in_timesheet
+  has_one :ziipline_project, through: :project_in_timesheet
 end
