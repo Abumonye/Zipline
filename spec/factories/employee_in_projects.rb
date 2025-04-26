@@ -16,6 +16,7 @@
 #
 FactoryBot.define do
   factory :employee_in_project do
-    
+    association :ziipline_project
+    association :user
   end
 end
