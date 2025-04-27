@@ -20,3 +20,10 @@ User.where(email: 'imahmood-qureshi1@sheffield.ac.uk').first_or_create!(
 )
 
 User.where(email: 'myles.swamy5@gmail.com').update!(roles_id: 1, first_name: 'Myles', last_name: 'Swamy', access: 'user')
+
+User.where(email: 'cbarrier1@sheffield.ac.uk').first_or_create!(
+    password: 'Password1234', 
+    password_confirmation: 'Password1234'
+)
+
+User.where(email: 'cbarrier1@sheffield.ac.uk').update!(roles_id: 1, first_name: 'Christian', last_name: 'Barrier', access: 'user')

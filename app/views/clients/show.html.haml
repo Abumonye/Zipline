@@ -9,6 +9,22 @@
           %dd.col-md-9= @client.name
           %dt.col-md-3 Description:
           %dd.col-md-9= @client.description
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Status
+              %th 
+                = link_to 'New Project', new_ziipline_project_path, class: 'btn btn-outline-secondary ms-auto'
+          %tbody
+            - @projects.each do |project|
+              %tr
+                %td= project.project_name
+                %td= project.project_status
+                %td
+                  .btn-toolbar.float-end
+                    = link_to 'Show', project, class: 'btn btn-outline-secondary btn-sm'
       .card-footer.d-flex
         = link_to 'Edit', edit_client_path(@client), class: 'btn btn-link'
         = link_to 'Back', clients_path, class: 'btn btn-link ms-auto'
