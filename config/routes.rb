@@ -14,6 +14,7 @@ Rails.application.routes.draw do
     end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  get 'export/csv', to: 'csv#export', defaults: { format: :csv }
 
   # Defines the root path route ("/")
   root "pages#home"
