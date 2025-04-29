@@ -41,6 +41,10 @@ class ZiiplineProjectsController < ApplicationController
 
   # DELETE /ziipline_projects/1
   def destroy
+    @assigned_employees = EmployeeInProject.where(ziipline_project_id: @ziipline_project)
+    @assigned_employees.each do |employee|
+      employee.destroy
+    end
     @ziipline_project.destroy
     redirect_to ziipline_projects_url, notice: "Ziipline project was successfully destroyed.", status: :see_other
   end
@@ -53,6 +57,6 @@ class ZiiplineProjectsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def ziipline_project_params
-      params.require(:ziipline_project).permit(:project_name, :description, :start_date, :end_date, :project_status, :budget_available, :budget_used, :manager_id, :client_id)
+      params.require(:ziipline_project).permit(:id, :project_name, :description, :start_date, :end_date, :project_status, :budget_available, :budget_used, :manager_id, :client_id)
     end
 end

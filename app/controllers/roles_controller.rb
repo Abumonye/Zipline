@@ -22,8 +22,22 @@ class RolesController < ApplicationController
   # POST /roles
   def create
     @role = Role.new(role_params)
-
+    @role_name = @role.name
+    @role_id = @role.id
+    @role_email = @role_name + "@placeholder.com"
+    
     if @role.save
+      @role_user = User.new(
+        email: @role_email,
+        password: @role_name, 
+        password_confirmation: @role_name,
+        roles_id: @role_id,
+        first_name: @role_name,
+        last_name: 'PLACEHOLDER',
+        available_hours: 100000
+      )
+      @role_user.save
+
       redirect_to @role, notice: "Role was successfully created."
     else
       render :new, status: :unprocessable_entity
@@ -53,6 +67,6 @@ class RolesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def role_params
-      params.require(:role).permit(:role_name, :hourly_rate)
+      params.require(:role).permit(:name, :hourly_rate, :id)
     end
 end
