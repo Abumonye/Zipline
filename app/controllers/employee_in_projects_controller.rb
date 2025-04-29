@@ -36,8 +36,10 @@ class EmployeeInProjectsController < ApplicationController
       available_hours = employee.available_hours - total_used
       if available_hours <= 0
         @available_employees = @available_employees.where.not(id: employee.id)
+      elsif available_hours >= 1000
+        @hours.push("")
       elsif available_hours > 0
-        @hours.push(available_hours.to_s)
+        @hours.push("Available Hours: " + available_hours.to_s)
       end
     end
     
