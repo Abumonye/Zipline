@@ -20,4 +20,7 @@
           %td= employee.assignment_hours
           %td
             .btn-toolbar.float-end
-              = link_to 'Destroy', employee, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+              = link_to 'Unassign', employee, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+
+  .card-footer.d-flex
+    = link_to 'Back', @project, class: 'btn btn-link ms-auto'

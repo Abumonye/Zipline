@@ -2,11 +2,11 @@
 = simple_form_for(@assignment) do |f|
   .card-body
     = f.select :user_id, @available_employees.collect { |employee, hours| [ (employee.first_name + " " + employee.last_name + "   ||  Role: " + (Role.find(employee.roles_id).name) + "  ||    Available Hours: " + hours), employee.id ] }
-    = f.input :assignment_hours, wrapper_html: { class: 'mb-3' }
-    = f.input :assignment_level, wrapper_html: { class: 'mb-3' }
+    = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
+    = f.input :assignment_level, label: "Assignment Level (Small Text Summary)", wrapper_html: { class: 'mb-3' }
     = f.hidden_field :ziipline_project_id, value: @project_id
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }
       Save
-    = link_to 'Back', ziipline_projects_path, class: 'btn btn-link ms-auto'
+    = link_to 'Back', employee_in_projects_path(project_id: @project_id), class: 'btn btn-link ms-auto'

@@ -3,8 +3,8 @@ class EmployeeInProjectsController < ApplicationController
   
   def index
     @project_id = params[:project_id]
-    @project_name = ZiiplineProject.find(@project_id)
-    @project_name = @project_name.project_name
+    @project = ZiiplineProject.find(@project_id)
+    @project_name = @project.project_name
     @assigned_employees = EmployeeInProject.where(ziipline_project_id: @project_id) if @project_id.present?
   end
 
@@ -25,13 +25,6 @@ class EmployeeInProjectsController < ApplicationController
       @available_employees = @available_employees.where.not(id: @used_id)
     end
 
-    @available_employees.each do |employee|
-      if employee.available_hours == nil
-      elsif employee.available_hours <= 0
-        @available_employees = @available_employees.where.not(id: employee.id)
-      end
-    end
-
     @hours = []
 
     @available_employees.each do |employee|
@@ -41,7 +34,11 @@ class EmployeeInProjectsController < ApplicationController
         total_used += used.assignment_hours
       end
       available_hours = User.find(employee.id).available_hours - total_used
-      @hours.push(available_hours.to_s)
+      if available_hours <= 0
+        @available_employees = @available_employees.where.not(id: employee.id)
+      elsif available_hours > 0
+        @hours.push(available_hours.to_s)
+      end
     end
     
     @available_employees = @available_employees.zip(@hours)
@@ -59,9 +56,9 @@ class EmployeeInProjectsController < ApplicationController
     available_hours = User.find(@assignment.user_id).available_hours - total_used
 
     if @assignment.assignment_hours > available_hours
-      redirect_to ziipline_projects_path, notice: "Incorrect assignment hours inputted."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Incorrect assignment hours inputted."
     elsif @assignment.save
-      redirect_to ziipline_projects_path, notice: "Employee was successfully assigned."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
     else
       render :new, status: :unprocessable_entity
     end
@@ -76,9 +73,9 @@ class EmployeeInProjectsController < ApplicationController
 
   # Unassign employee from project
   def destroy
-    @ziipline_project = ZiiplineProject.find(@employee_in_project.ziipline_project_id)
+    @ziipline_project = @employee_in_project.ziipline_project_id
     @employee_in_project.destroy
-    redirect_to @ziipline_project, notice: "Employee unassigned from project.", status: :see_other
+    redirect_to employee_in_projects_path(project_id: @ziipline_project), notice: "Employee unassigned from project.", status: :see_other
   end
 
   private
