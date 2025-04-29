@@ -10,7 +10,6 @@
     = f.input :budget_used, wrapper_html: { class: 'mb-3' }
     = f.input :manager_id, wrapper_html: { class: 'mb-3' }
     = f.association :client, wrapper_html: { class: 'mb-3' }
-    = link_to 'Create Client', new_client_path, class: 'btn btn-outline-secondary ms-auto'
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }

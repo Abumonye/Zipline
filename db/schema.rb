@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_28_011916) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_23_130936) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -42,7 +42,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_28_011916) do
     t.string "assignment_level"
     t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
-    t.integer "assignment_hours"
     t.index ["user_id"], name: "index_employee_in_projects_on_user_id"
     t.index ["ziipline_project_id"], name: "index_employee_in_projects_on_ziipline_project_id"
   end

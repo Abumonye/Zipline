@@ -5,7 +5,6 @@ Rails.application.routes.draw do
     omniauth_callbacks: 'users/omniauth_callbacks' }
 
   resources :ziipline_projects
-  resources :employee_in_projects
   resources :internal_tasks
   resources :roles
   resources :clients
