@@ -33,7 +33,7 @@ class EmployeeInProjectsController < ApplicationController
       used_hours.each do |used|
         total_used += used.assignment_hours
       end
-      available_hours = User.find(employee.id).available_hours - total_used
+      available_hours = employee.available_hours - total_used
       if available_hours <= 0
         @available_employees = @available_employees.where.not(id: employee.id)
       elsif available_hours > 0

@@ -9,12 +9,18 @@
       %tr
         %th Role name
         %th Hourly rate
+        %th No of Employees
+        %th Total Hours
+        %th Available Hours
         %th
     %tbody
-      - @roles.each do |role|
+      - @roles.each do |role, employees, total_hours, available_hours|
         %tr
           %td= role.name
           %td= role.hourly_rate
+          %td= employees
+          %td= total_hours
+          %td= available_hours
           %td
             .btn-toolbar.float-end
               = link_to 'Show', role, class: 'btn btn-outline-secondary btn-sm'

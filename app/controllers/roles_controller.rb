@@ -4,6 +4,35 @@ class RolesController < ApplicationController
   # GET /roles
   def index
     @roles = Role.all
+
+    employee_amounts = []
+    role_total_hours = []
+    role_available_hours = []
+
+    @roles.each do |role|
+      employee_numbers = 0
+      total_hours = 0
+      available_hours = 0
+      employees = User.where(roles_id: role.id)
+      employees = employees.where.not(last_name: "PLACEHOLDER")
+      employees.each do |employee|
+        employee_numbers += 1
+        total_hours += employee.available_hours
+
+        used_hours = EmployeeInProject.where(user_id: employee.id)
+        total_used = 0
+        used_hours.each do |used|
+          total_used += used.assignment_hours
+        end
+        available_hours += employee.available_hours - total_used
+      end
+      employee_amounts.push(employee_numbers)
+      role_total_hours.push(total_hours)
+      role_available_hours.push(available_hours)
+    end
+
+    @roles = @roles.zip(employee_amounts, role_total_hours, role_available_hours)
+
   end
 
   # GET /roles/1

@@ -43,7 +43,7 @@
               .nav-item
                 = link_to roles_path, class: 'nav-link' do
                   %i.bi-currency-pound
-                  Charge Rates
+                  Roles and Charge Rates
             %nav.navbar-nav.ms-auto.fw-bold
               = current_user.first_name + " " + current_user.last_name if user_signed_in?
             %nav.navbar-nav
@@ -71,4 +71,4 @@
     %footer
       .container-fluid
         .d-flex.p-3
-          Footer text
+          
