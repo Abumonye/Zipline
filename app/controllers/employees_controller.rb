@@ -12,6 +12,16 @@ class EmployeesController < ApplicationController
     _period = params[:period] || "day"
     _range  = params[:range]  || 1.month.ago.midnight
 
+    # For titles
+    case _period
+      when "day"
+        @title = "Month"
+      when "week"
+        @title = "6 Months"
+      when "month"
+        @title = "Year"
+    end
+
     working_hours = {
       "day" => 8,
       "week" => 5 * 8,
