@@ -20,3 +20,20 @@ User.where(email: 'imahmood-qureshi1@sheffield.ac.uk').first_or_create!(
 )
 
 User.where(email: 'myles.swamy5@gmail.com').update!(roles_id: 1, first_name: 'Myles', last_name: 'Swamy', access: 'user')
+
+# Clear existing data
+Timesheet.delete_all
+# Create a sample user if needed
+user = User.where(email: 'myles.swamy5@gmail.com').first!
+# Seed 3 months of timesheet entries
+start_date = 1.year.ago.to_date
+end_date = Date.today
+(start_date..end_date).each do |date|
+  # Only Monday to Friday
+  next if date.saturday? || date.sunday?
+  Timesheet.create!(
+    user_id: User.where(email: 'myles.swamy5@gmail.com').first!.id,
+    date: date,
+    time_spent: rand(4.0..8.0).round(1) # Random hours between 4 and 8
+  )
+end

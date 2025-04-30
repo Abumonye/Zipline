@@ -8,12 +8,30 @@ class EmployeesController < ApplicationController
 
   # GET /utilisation/1
   def utilisation
-    @timesheet = Timesheet.where(user_id: params[:id])
-    if params[:period].nil? || params[:range].nil? then
-      params[:period] = "day"
-      params[:range] = 1.month.ago.midnight
-    end
+    timesheet = Timesheet.where(user_id: params[:id])
+    _period = params[:period] || "day"
+    _range  = params[:range]  || 1.month.ago.midnight
+
+    working_hours = {
+      "day" => 8,
+      "week" => 5 * 8,
+      "month" => 20 * 8
+    }
+
+    # Group and sum time_spent
+    raw_data = timesheet.group_by_period(
+      _period,
+      :date,
+      permit: ["day", "week", "month"],
+      range: _range.to_date..Time.now
+    ).sum(:time_spent)
+
+    # Convert to utilisation percentage
+    @utilisation = raw_data.map do |period, hours_spent|
+      [period, (hours_spent / working_hours[_period] * 100).round(1).clamp(0, 100)]
+    end.to_h
   end
+
 
   # GET /users/1
   def show
