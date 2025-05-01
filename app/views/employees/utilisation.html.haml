@@ -11,7 +11,7 @@
           discrete: true,
           height: "500px",
           colors: ["#007bff", "#28a745", "#dc3545"],
-          xtitle: "Per #{params[:period].capitalize}"
+          xtitle: "Per #{@period.capitalize}"
       .card-footer.d-flex.justify-content-center
         .d-flex.justify-content-center
         = button_to "Past Year", utilisation_employee_path, method: :get, class: "btn btn-primary me-2",
