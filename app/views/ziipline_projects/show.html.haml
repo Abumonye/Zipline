@@ -20,9 +20,19 @@
           %dt.col-md-3 Budget used:
           %dd.col-md-9= @ziipline_project.budget_used
           %dt.col-md-3 Manager:
-          %dd.col-md-9= @ziipline_project.manager_id
+          %dd.col-md-9= @ziipline_project.manager_name
           %dt.col-md-3 Client:
-          %dd.col-md-9= @ziipline_project.client_id
+          %dd.col-md-9= @ziipline_project.client_name
+
+        - if @ziipline_project.employee_in_projects.any?
+          %dt.col-md-3.mt-3 Assigned Employees:
+          %dd.col-md-9
+            %ul.list-unstyled.mb-0
+              - @ziipline_project.employee_in_projects.each do |employee|
+                %li.mb-1
+                  %strong= employee.employee_name
+                  = " (#{employee.assignment_level}) – #{employee.role_on_project}"
+
       .card-footer.d-flex
         = link_to 'Edit', edit_ziipline_project_path(@ziipline_project), class: 'btn btn-link'
         = link_to 'Employee Assignments', employee_in_projects_path(project_id: @ziipline_project.id), class: 'btn btn-link'

@@ -12,7 +12,8 @@ User.where(email: 'test@email.com').first_or_create(password: 'Password1234', pa
 
 User.where(email: 'myles.swamy5@gmail.com').first_or_create!(
     password: 'Password1234', 
-    password_confirmation: 'Password1234'
+    password_confirmation: 'Password1234',
+    access: 'manager' 
 )
 
 User.where(email: 'imahmood-qureshi1@sheffield.ac.uk').first_or_create!(

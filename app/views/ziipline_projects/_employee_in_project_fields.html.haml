@@ -1,0 +1,6 @@
+%div.nested-fields.border.rounded.p-3.mb-3.bg-light
+  = f.input :employee_name, label: "Employee Name", wrapper_html: { class: 'mb-2' }
+  = f.input :assignment_level, collection: ['Full-time', 'Part-time'], prompt: "Select Assignment Level", wrapper_html: { class: 'mb-2' }
+  = f.input :role_on_project, label: "Project Role", wrapper_html: { class: 'mb-2' }
+  = f.input :_destroy, as: :hidden
+  = link_to "❌ Remove", '#', class: 'btn btn-sm btn-danger remove_fields'

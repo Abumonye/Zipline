@@ -5,8 +5,10 @@
 #  id               :bigint           not null, primary key
 #  budget_available :decimal(, )
 #  budget_used      :decimal(, )
+#  client_name      :string
 #  description      :text
 #  end_date         :date
+#  manager_name     :string
 #  project_name     :string
 #  project_status   :string
 #  start_date       :date
@@ -17,7 +19,15 @@
 #
 class ZiiplineProject < ApplicationRecord
   belongs_to :client, optional: true
+
+  # New association for assigned employees
+  has_many :employee_in_projects, inverse_of: :ziipline_project, dependent: :destroy
+  accepts_nested_attributes_for :employee_in_projects, allow_destroy: true
+
+
   belongs_to :manager, class_name: "User", foreign_key: "manager_id", optional: true
+
+  #Validations
   validates :project_name , presence: true
 
   has_many :project_in_timesheets

@@ -131,7 +131,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_28_011916) do
     t.integer "client_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "manager_name"
+    t.string "client_name"
   end
 
+  add_foreign_key "employee_in_projects", "ziipline_projects"
   add_foreign_key "users", "roles", column: "roles_id"
 end

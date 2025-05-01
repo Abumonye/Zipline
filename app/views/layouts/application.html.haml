@@ -28,6 +28,9 @@
             %span.navbar-toggler-icon
           #navbar-content.navbar-collapse.collapse
             %nav.navbar-nav
+              = link_to '/', class: 'active nav-link' do
+                %i.bi-house-fill
+                Home
               .nav-item
                 = link_to '/', class: 'active nav-link' do
                   %i.bi-house-fill
@@ -54,9 +57,16 @@
               &nbsp;
               &nbsp;
             - if user_signed_in?
-              = link_to destroy_user_session_path, method: :delete, class: 'nav-link' do 
-                %i.h4.bi.bi-box-arrow-right
-
+              %nav.navbar-nav.ms-auto
+                %li.nav-item
+                  %span.nav-link.text-muted
+                    Logged in as: 
+                    %strong= current_user.email
+                    |
+                    Role: 
+                    %strong= current_user.access
+                = link_to destroy_user_session_path, method: :delete, class: 'nav-link' do 
+                  %i.h4.bi.bi-box-arrow-right
 
     - if flash.present?
       .container-fluid.flash-messages

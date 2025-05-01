@@ -56,4 +56,20 @@ class User < ApplicationRecord
     data = auth.info
     return User.find_by(email: data['email'])
   end
+
+  def admin?
+    access == "admin"
+  end
+
+  def manager?
+    access == "manager"
+  end
+
+  def employee?
+    access == "employee"
+  end
+
+  def executive?
+    access == "executive"
+  end
 end
