@@ -7,5 +7,5 @@ import "../scripts/employee_fields"; // 👈 This is CORRECT in your case
 import Rails from "@rails/ujs";
 Rails.start();
 
-window.$ = $
-window.jQuery = $
+// window.$ = $
+// window.jQuery = $
