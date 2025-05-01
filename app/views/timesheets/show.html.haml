@@ -12,7 +12,7 @@
           %dt.col-md-3 Time:
           %dd.col-md-9= @timesheet.time_spent
           %dt.col-md-3 Task:
-          %dd.col-md-9= @timesheet.internal_task_in_timesheet.internal_task.try(:task_name)
+          %dd.col-md-9= @timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)
       .card-footer.d-flex
         = link_to 'Edit', edit_timesheet_path(@timesheet), class: 'btn btn-link'
         = link_to 'Back', timesheets_path, class: 'btn btn-link ms-auto'

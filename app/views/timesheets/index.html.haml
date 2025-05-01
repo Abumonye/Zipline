@@ -12,18 +12,21 @@
 
   - 5.times do |i|
     %h1= display_date(@start_date + i)
+    = link_to 'New Timesheet' , new_timesheet_path(date: @start_date + i), class: 'btn btn-outline-secondary ms-1 btn-sm'
     %table.table
       %thead
         %tr
           %th Time spent
           %th User(temp)
           %th Task 
+          %th Project
       %tbody
         - @timesheets[i].each do |timesheet|
           %tr
             %td= timesheet.time_spent
             %td= timesheet.user.try(:email)
-            %td= timesheet.internal_task_in_timesheet.internal_task.try(:task_name)
+            %td= timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)
+            %td= timesheet.project_in_timesheet.try(:ziipline_project).try(:project_name)
             %td
               .btn-toolbar.float-end
                 = link_to 'Show', timesheet, class: 'btn btn-outline-secondary btn-sm'

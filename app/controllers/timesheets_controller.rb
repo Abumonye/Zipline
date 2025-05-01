@@ -4,18 +4,25 @@ class TimesheetsController < ApplicationController
   def new
     @timesheet = Timesheet.new
     @timesheet.build_internal_task_in_timesheet
+    @timesheet.build_project_in_timesheet
   end
 
   def index
-
     unless params[:date].present?
-      redirect_to timesheets_path(date: get_monday(Date.today))
+      redirect_to timesheets_path(date: get_monday(Date.today), user: params[:user])
     end
 
     if params[:date].present?
       monday = get_monday(Date.parse(params[:date]))
 
       usertimesheets = Timesheet.where(user: current_user)
+
+      if params[:user].present?
+        #TODO account for errors
+        #TODO only managers and hr should be able to view other peoples' timesheets
+        other_user = User.find_by(id: params[:user])
+        usertimesheets = Timesheet.where(user: other_user)
+      end
 
       d1timesheets = usertimesheets.where(date: monday)
       d2timesheets = usertimesheets.where(date: monday + 1)
@@ -29,8 +36,21 @@ class TimesheetsController < ApplicationController
   end
 
   def create
+    
     @timesheet = Timesheet.new(timesheet_params)
-    @timesheet.user = current_user
+    #TODO only managers should be able to create timesheets for others
+    #TODO make sure to handle case where user isnt found
+    if params[:user].present?
+      @timesheet.user = User.find_by(id: params[:user])
+    else
+      @timesheet.user = current_user
+    end
+
+    if params[:log_type] == "task"
+      @timesheet.project_in_timesheet = nil
+    elsif params[:log_type] == "project"
+      @timesheet.internal_task_in_timesheet = nil
+    end
 
     if @timesheet.save
       redirect_to @timesheet, notice: "Internal task was successfully created."
@@ -48,9 +68,18 @@ class TimesheetsController < ApplicationController
   end
 
   def edit
+    if @timesheet.internal_task_in_timesheet.nil?
+      @timesheet.build_internal_task_in_timesheet
+    end
+    if @timesheet.project_in_timesheet.nil?
+      @timesheet.build_project_in_timesheet
+    end
   end
 
   def update
+
+    #TODO. Switch from one to another should manually remove the other association
+
     if @timesheet.update(timesheet_params)
       redirect_to @timesheet, notice: "Timesheet was successfully updated.", status: :see_other
     else
@@ -67,7 +96,7 @@ class TimesheetsController < ApplicationController
     # Only allow a list of trusted parameters through.
     # TODO: date and user should not be able to be set here
     def timesheet_params
-      params.require(:timesheet).permit(:date,:time_spent,:user_id, internal_task_in_timesheet_attributes: [:id, :internal_task_id])
+      params.require(:timesheet).permit(:date,:time_spent,:employee, internal_task_in_timesheet_attributes: [:id, :internal_task_id],project_in_timesheet_attributes: [:id, :ziipline_project_id])
     end
 
     #given a date, find the monday of that week
