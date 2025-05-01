@@ -3,6 +3,7 @@
 # Table name: employee_in_projects
 #
 #  id                  :bigint           not null, primary key
+#  assignment_hours    :integer
 #  assignment_level    :string
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
@@ -16,6 +17,7 @@
 #
 FactoryBot.define do
   factory :employee_in_project do
-    
+    association :ziipline_project
+    association :user
   end
 end

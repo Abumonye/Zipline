@@ -38,13 +38,19 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable,
          :trackable, :omniauthable, omniauth_providers: [:google_oauth2]
 
-  belongs_to :role, optional: true
+  belongs_to :role, optional: true, foreign_key: :roles_id
+  delegate :hourly_rate, to: :role
+
+  has_many :timesheets
   
   #validates :first_name, presence: true
   #validates :last_name, presence: true
   validates :email, presence: true
   validates :email, uniqueness: true
   #validates :manager, inclusion: { in: [true, false] }   
+  
+  has_many :employee_in_project
+  has_many :ziipline_projects, through: :employee_in_project
 
   def self.from_omniauth(auth)
     data = auth.info

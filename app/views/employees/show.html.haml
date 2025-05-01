@@ -1,0 +1,18 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        User Details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Email:
+          %dd.col-md-9= @user.email
+          %dt.col-md-3 First Name:
+          %dd.col-md-9= @user.first_name
+          %dt.col-md-3 Last Name:
+          %dd.col-md-9= @user.last_name
+          %dt.col-md-3 Role:
+          %dd.col-md-9= @user.role.name
+      .card-footer.d-flex
+        = link_to 'Edit', edit_employee_path, class: 'btn btn-link'
+        = link_to 'Utilisation', utilisation_employee_path, class: 'btn btn-link'
