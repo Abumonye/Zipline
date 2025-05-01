@@ -8,8 +8,9 @@
     = f.input :project_status, collection: ["planned", "in_progress", "complete"], wrapper_html: { class: 'mb-3' }
     = f.input :budget_available, wrapper_html: { class: 'mb-3' }
     = f.input :budget_used, wrapper_html: { class: 'mb-3' }
-    = f.input :manager_name, wrapper_html: { class: 'mb-3' }
-    = f.input :client_name, wrapper_html: { class: 'mb-3' }
+    = f.input :manager_id, wrapper_html: { class: 'mb-3' }
+    = f.association :client, wrapper_html: { class: 'mb-3' }
+    = link_to 'Create Client', new_client_path, class: 'btn btn-outline-secondary ms-auto'
 
     %h5.mt-4.mb-2 Assigned Employees
 

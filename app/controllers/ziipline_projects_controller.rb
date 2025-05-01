@@ -49,6 +49,10 @@ class ZiiplineProjectsController < ApplicationController
 
   # DELETE /ziipline_projects/1
   def destroy
+    @assigned_employees = EmployeeInProject.where(ziipline_project_id: @ziipline_project)
+    @assigned_employees.each do |employee|
+      employee.destroy
+    end
     @ziipline_project.destroy
     redirect_to ziipline_projects_url, notice: "Ziipline project was successfully destroyed.", status: :see_other
   end
@@ -69,9 +73,9 @@ class ZiiplineProjectsController < ApplicationController
         :project_status,
         :budget_available,
         :budget_used,
-        :manager_name,
-        :client_name,
-        employee_in_projects_attributes: [:id, :employee_name, :assignment_level, :role_on_project, :_destroy]
+        :manager_id,
+        :client_id,
+        employee_in_projects_attributes: [:id, :user_id, :assignment_level, :assignment_hours, :_destroy]
       )
     end
 

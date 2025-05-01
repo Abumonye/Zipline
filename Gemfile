@@ -57,9 +57,12 @@ gem 'hamlit'
 gem 'hamlit-rails'
 
 gem 'simple_form'
+
 gem 'cocoon'
 gem 'importmap-rails'
 
+gem "chartkick"
+gem "groupdate"
 
 gem 'draper'
 
@@ -102,6 +105,7 @@ end
 group :development, :test do
   gem 'rspec-rails'
   gem 'factory_bot_rails'
+  gem 'faker'
 end
 
 group :test do
