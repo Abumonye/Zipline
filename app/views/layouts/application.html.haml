@@ -22,15 +22,28 @@
     %header.navbar.navbar-expand-lg.bg-light.mb-3
       .container-fluid
         = link_to '#', class: 'navbar-brand' do
-          = image_pack_tag 'images/logo.png', height: 40
+          = image_pack_tag 'images/ziipline-logo.webp', height: 50
         - if user_signed_in?
           %button.navbar-toggler{ type: :button, data: { bs_toggle: :collapse, bs_target: '#navbar-content' }, aria: { controls: 'navbar-content', expanded: 'false', label: 'Toggle navigation' } }
             %span.navbar-toggler-icon
           #navbar-content.navbar-collapse.collapse
             %nav.navbar-nav
-              = link_to '/', class: 'active nav-link' do
-                %i.bi-house-fill
-                Home
+              .nav-item
+                = link_to '/', class: 'active nav-link' do
+                  %i.bi-house-fill
+                  Home
+              .nav-item
+                = link_to ziipline_projects_path, class: 'nav-link' do
+                  %i.bi-clipboard2-fill
+                  Projects
+              .nav-item
+                = link_to clients_path, class: 'nav-link' do
+                  %i.bi-people-fill
+                  Clients
+              .nav-item
+                = link_to roles_path, class: 'nav-link' do
+                  %i.bi-currency-pound
+                  Roles and Charge Rates
             %nav.navbar-nav.ms-auto.fw-bold
               = current_user.first_name + " " + current_user.last_name if user_signed_in?
             %nav.navbar-nav
@@ -58,4 +71,4 @@
     %footer
       .container-fluid
         .d-flex.p-3
-          Footer text
+          
