@@ -437,8 +437,8 @@ DEPENDENCIES
   capistrano-rvm
   capistrano-yarn
   capybara
-  cocoon
   chartkick
+  cocoon
   daemons
   database_cleaner
   delayed_job

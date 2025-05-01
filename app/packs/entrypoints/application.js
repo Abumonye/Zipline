@@ -1,4 +1,3 @@
-<<<<<<< app/packs/entrypoints/application.js
 import "jquery";
 import "cocoon-js";
 import "chartkick/chart.js"
