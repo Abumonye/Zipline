@@ -35,7 +35,7 @@ class ZiiplineProject < ApplicationRecord
   def billable_value(timeframe: 1.month.ago.midnight)
     timesheets
       .where('date >= ?', timeframe)
-      .sum('timesheets.time_spent * user.role.hourly_rate')
+      .sum { |t| t.time_spent * t.user.hourly_rate }
   end
 
   # Calculates billable hours for a specific role on this project
@@ -53,6 +53,6 @@ class ZiiplineProject < ApplicationRecord
       .joins(:user)
       .where(users: { role: role })
       .where('date >= ?', timeframe)
-      .sum('timesheets.time_spent * user.role.hourly_rate')
+      .sum { |t| t.time_spent * t.user.hourly_rate }
   end
 end
