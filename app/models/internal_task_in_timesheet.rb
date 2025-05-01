@@ -14,6 +14,6 @@
 #  index_internal_task_in_timesheets_on_timesheet_id      (timesheet_id)
 #
 class InternalTaskInTimesheet < ApplicationRecord
-  belongs_to :timesheet
-  belongs_to :internal_task
+  belongs_to :timesheet , optional: true
+  belongs_to :internal_task , optional: true
 end

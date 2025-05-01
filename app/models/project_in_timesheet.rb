@@ -14,6 +14,6 @@
 #  index_project_in_timesheets_on_ziipline_project_id  (ziipline_project_id)
 #
 class ProjectInTimesheet < ApplicationRecord
-  belongs_to :timesheet
-  belongs_to :ziipline_project
+  belongs_to :timesheet, optional: true
+  belongs_to :ziipline_project, optional: true
 end

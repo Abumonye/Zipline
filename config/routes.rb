@@ -9,6 +9,7 @@ Rails.application.routes.draw do
   resources :internal_tasks
   resources :roles
   resources :clients
+  resources :timesheets
   resources :employees do
     member do
       get :utilisation
