@@ -1,20 +1,22 @@
 .card
   .card-header.d-flex.align-items-center
     %span Listing Clients
-
+    
     = link_to 'New Client', new_client_path, class: 'btn btn-outline-secondary ms-auto'
+    
 
   %table.table
     %thead
       %tr
         %th Name
         %th Description
-        %th
+        %th Number of Projects
     %tbody
       - @clients.each do |client|
         %tr
           %td= client.name
           %td= client.description
+          %td= ZiiplineProject.where(client_id: client.id).count
           %td
             .btn-toolbar.float-end
               = link_to 'Show', client, class: 'btn btn-outline-secondary btn-sm'

@@ -8,6 +8,7 @@ class ClientsController < ApplicationController
 
   # GET /clients/1
   def show
+    @projects = ZiiplineProject.where(client_id: params[:id]) if params[:id].present?
   end
 
   # GET /clients/new
@@ -49,6 +50,7 @@ class ClientsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_client
       @client = Client.find(params[:id])
+      
     end
 
     # Only allow a list of trusted parameters through.

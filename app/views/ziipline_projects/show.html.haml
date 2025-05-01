@@ -25,4 +25,5 @@
           %dd.col-md-9= @ziipline_project.client_id
       .card-footer.d-flex
         = link_to 'Edit', edit_ziipline_project_path(@ziipline_project), class: 'btn btn-link'
+        = link_to 'Employee Assignments', employee_in_projects_path(project_id: @ziipline_project.id), class: 'btn btn-link'
         = link_to 'Back', ziipline_projects_path, class: 'btn btn-link ms-auto'
