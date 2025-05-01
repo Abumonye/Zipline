@@ -92,8 +92,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_28_011916) do
     t.float "time_spent"
     t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
-    t.bigint "user_id"
-    t.index ["user_id"], name: "index_timesheets_on_user_id"
+    t.date "day"
+    t.integer "user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -133,6 +133,5 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_28_011916) do
     t.datetime "updated_at", null: false
   end
 
-  add_foreign_key "timesheets", "users"
   add_foreign_key "users", "roles", column: "roles_id"
 end
