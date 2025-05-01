@@ -5,11 +5,39 @@
     = f.input :description, wrapper_html: { class: 'mb-3' }
     = f.input :start_date, wrapper_html: { class: 'mb-3' }
     = f.input :end_date, wrapper_html: { class: 'mb-3' }
-    = f.input :project_status, collection: ["planned", "in_progress", "complete"] , wrapper_html: { class: 'mb-3' }
+    = f.input :project_status, collection: ["planned", "in_progress", "complete"], wrapper_html: { class: 'mb-3' }
     = f.input :budget_available, wrapper_html: { class: 'mb-3' }
     = f.input :budget_used, wrapper_html: { class: 'mb-3' }
-    = f.input :manager_id, wrapper_html: { class: 'mb-3' }
-    = f.association :client, wrapper_html: { class: 'mb-3' }
+    = f.input :manager_name, wrapper_html: { class: 'mb-3' }
+    = f.input :client_name, wrapper_html: { class: 'mb-3' }
+
+    %h5.mt-4.mb-2 Assigned Employees
+
+    #employee-fields
+      = f.simple_fields_for :employee_in_projects do |eip|
+        .nested-fields.border.rounded.p-3.mb-3.bg-light
+          = eip.input :employee_name, label: "Employee Name", wrapper_html: { class: 'mb-2' }
+          = eip.input :assignment_level, collection: ['Full-time', 'Part-time'], prompt: "Select Assignment Level", wrapper_html: { class: 'mb-2' }
+          = eip.input :role_on_project, label: "Project Role", wrapper_html: { class: 'mb-2' }
+          = eip.input :_destroy, as: :hidden
+          %a.btn.btn-sm.btn-danger.remove-employee{ href: "#" } ❌ Remove
+
+    = link_to '➕ Add another employee', '#', id: 'add-employee-button', class: 'btn btn-outline-secondary mt-2'
+
+    / Hidden Template for JS cloning
+    %template#employee-fields-template
+      .nested-fields.border.rounded.p-3.mb-3.bg-light
+        .mb-2
+          %input{name: "ziipline_project[employee_in_projects_attributes][][employee_name]", type: "text", class: "form-control", placeholder: "Employee Name"}
+        .mb-2
+          %select{name: "ziipline_project[employee_in_projects_attributes][][assignment_level]", class: "form-select"}
+            %option{value: ""} Select Assignment Level
+            %option{value: "Full-time"} Full-time
+            %option{value: "Part-time"} Part-time
+        .mb-2
+          %input{name: "ziipline_project[employee_in_projects_attributes][][role_on_project]", type: "text", class: "form-control", placeholder: "Project Role"}
+        %input{type: "hidden", name: "ziipline_project[employee_in_projects_attributes][][_destroy]", value: "false"}
+        %a.btn.btn-sm.btn-danger.remove-employee{href: "#"} ❌ Remove
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }

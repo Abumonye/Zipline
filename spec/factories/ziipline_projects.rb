@@ -5,8 +5,10 @@
 #  id               :bigint           not null, primary key
 #  budget_available :decimal(, )
 #  budget_used      :decimal(, )
+#  client_name      :string
 #  description      :text
 #  end_date         :date
+#  manager_name     :string
 #  project_name     :string
 #  project_status   :string
 #  start_date       :date

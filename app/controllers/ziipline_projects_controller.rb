@@ -1,10 +1,17 @@
 class ZiiplineProjectsController < ApplicationController
   before_action :set_ziipline_project, only: %i[ show edit update destroy ]
+  before_action :authorize_manager!, only: %i[new create edit update destroy]
+
 
   # GET /ziipline_projects
   def index
-    @ziipline_projects = ZiiplineProject.all
+    @ziipline_projects = if current_user.access == "manager"
+                           ZiiplineProject.all
+                         else
+                           ZiiplineProject.all  # This will be changed later to filter for just "assigned" projects
+                         end
   end
+  
 
   # GET /ziipline_projects/1
   def show
@@ -13,6 +20,7 @@ class ZiiplineProjectsController < ApplicationController
   # GET /ziipline_projects/new
   def new
     @ziipline_project = ZiiplineProject.new
+    @ziipline_project.employee_in_projects.build 
   end
 
   # GET /ziipline_projects/1/edit
@@ -53,6 +61,23 @@ class ZiiplineProjectsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def ziipline_project_params
-      params.require(:ziipline_project).permit(:project_name, :description, :start_date, :end_date, :project_status, :budget_available, :budget_used, :manager_id, :client_id)
+      params.require(:ziipline_project).permit(
+        :project_name,
+        :description,
+        :start_date,
+        :end_date,
+        :project_status,
+        :budget_available,
+        :budget_used,
+        :manager_name,
+        :client_name,
+        employee_in_projects_attributes: [:id, :employee_name, :assignment_level, :role_on_project, :_destroy]
+      )
     end
+
+    def authorize_manager!
+      unless current_user.access == "manager"
+        redirect_to ziipline_projects_path, alert: "You are not authorized to perform this action."
+      end
+    end    
 end

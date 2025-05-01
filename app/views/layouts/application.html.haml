@@ -32,13 +32,15 @@
                 %i.bi-house-fill
                 Home
             %nav.navbar-nav.ms-auto
-              = current_user.email if user_signed_in?
-              &nbsp;
-            %nav.navbar-nav
-            - if user_signed_in?
+              %li.nav-item
+                %span.nav-link.text-muted
+                  Logged in as: 
+                  %strong= current_user.email
+                  |
+                  Role: 
+                  %strong= current_user.access
               = link_to destroy_user_session_path, method: :delete, class: 'nav-link' do 
                 Log out
-
 
     - if flash.present?
       .container-fluid.flash-messages

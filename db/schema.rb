@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_01_152944) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_12_210417) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -47,6 +47,11 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_01_152944) do
   create_table "employee_in_projects", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "employee_name"
+    t.string "assignment_level"
+    t.string "role_on_project"
+    t.bigint "ziipline_project_id", null: false
+    t.index ["ziipline_project_id"], name: "index_employee_in_projects_on_ziipline_project_id"
   end
 
   create_table "internal_task_in_timesheet", force: :cascade do |t|
@@ -128,7 +133,10 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_01_152944) do
     t.integer "client_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "manager_name"
+    t.string "client_name"
   end
 
+  add_foreign_key "employee_in_projects", "ziipline_projects"
   add_foreign_key "users", "roles", column: "roles_id"
 end
