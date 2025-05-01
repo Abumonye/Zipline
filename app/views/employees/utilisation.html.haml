@@ -2,18 +2,22 @@
   .col-sm-8.col-lg-6
     .card
       .card-header.d-flex.justify-content-center.fs-5.fw-bold
-        Utilisation Over the Last #{params[:period] == "day" ? (if params[:range].to_date == 1.month.ago.midnight.to_date then "Month" else "Week" end) : "Year"}
+        Utilisation Over the Last #{@title}
       .card-body
-        = line_chart @timesheet.group_by_period(params[:period], :date, permit: ["day", "month"], range: params[:range].to_date..Time.now).sum(:time_spent),
+        = line_chart @utilisation,
           suffix: "%",
           min: 0,
           max: 100,
           discrete: true,
-          height: "500px"
+          height: "500px",
+          colors: ["#007bff", "#28a745", "#dc3545"],
+          xtitle: "Per #{@period.capitalize}"
       .card-footer.d-flex.justify-content-center
+        .d-flex.justify-content-center
         = button_to "Past Year", utilisation_employee_path, method: :get, class: "btn btn-primary me-2",
           params: { period: "month", range: 1.year.ago.midnight }
+        = button_to "Past 6 Months", utilisation_employee_path, method: :get, class: "btn btn-primary me-2",
+          params: { period: "week", range: 6.month.ago.midnight }
         = button_to "Past Month", utilisation_employee_path, method: :get, class: "btn btn-primary me-2",
           params: { period: "day", range: 1.month.ago.midnight }
-        = button_to "Past Week", utilisation_employee_path, method: :get, class: "btn btn-primary me-2",
-          params: { period: "day", range: 1.week.ago.midnight }
+
