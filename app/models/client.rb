@@ -20,6 +20,6 @@ class Client < ApplicationRecord
   end
   # Calculates the value of billable hours a client has within a given timeframe
   def billable_value(timeframe: 1.month.ago.midnight)
-    ziipline_projects.sum { |zp| zp.billable_hours_value(timeframe: timeframe) }
+    ziipline_projects.sum { |zp| zp.billable_value(timeframe: timeframe) }
   end
 end
