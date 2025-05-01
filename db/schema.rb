@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_28_011916) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_01_124001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -92,8 +92,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_28_011916) do
     t.float "time_spent"
     t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
-    t.date "day"
-    t.integer "user_id"
+    t.bigint "user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -135,6 +134,5 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_28_011916) do
     t.string "client_name"
   end
 
-  add_foreign_key "employee_in_projects", "ziipline_projects"
   add_foreign_key "users", "roles", column: "roles_id"
 end

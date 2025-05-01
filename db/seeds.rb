@@ -32,7 +32,7 @@ User.where(email: 'cbarrier1@sheffield.ac.uk').first_or_create!(
     password_confirmation: 'Password1234'
 )
 
-User.where(email: 'cbarrier1@sheffield.ac.uk').update!(roles_id: 1, first_name: 'Christian', last_name: 'Barrier', access: 'user', available_hours: 40)
+User.where(email: 'cbarrier1@sheffield.ac.uk').update!(roles_id: 1, first_name: 'Christian', last_name: 'Barrier', access: 'manager', available_hours: 40)
 
 User.where(email: "test_role@placeholder.com").update!(roles_id: 1, available_hours: 10000)
 

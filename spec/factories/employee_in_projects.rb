@@ -15,10 +15,6 @@
 #  index_employee_in_projects_on_user_id              (user_id)
 #  index_employee_in_projects_on_ziipline_project_id  (ziipline_project_id)
 #
-# Foreign Keys
-#
-#  fk_rails_...  (ziipline_project_id => ziipline_projects.id)
-#
 FactoryBot.define do
   factory :employee_in_project do
     association :ziipline_project
