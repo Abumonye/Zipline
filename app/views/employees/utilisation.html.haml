@@ -10,14 +10,14 @@
           max: 100,
           discrete: true,
           height: "500px",
-          colors: ["#007bff", "#28a745", "#dc3545"],
+          colors: ["#{@colour}"],
           xtitle: "Per #{@period.capitalize}"
       .card-footer.d-flex.justify-content-center
         .d-flex.justify-content-center
-        = button_to "Past Year", utilisation_employee_path, method: :get, class: "btn btn-primary me-2",
+        = button_to "Past Year", utilisation_employee_path, method: :get, class: "btn btn-outline-primary me-2",
           params: { period: "month", range: 1.year.ago.midnight }
-        = button_to "Past 6 Months", utilisation_employee_path, method: :get, class: "btn btn-primary me-2",
+        = button_to "Past 6 Months", utilisation_employee_path, method: :get, class: "btn btn-outline-primary me-2",
           params: { period: "week", range: 6.month.ago.midnight }
-        = button_to "Past Month", utilisation_employee_path, method: :get, class: "btn btn-primary me-2",
+        = button_to "Past Month", utilisation_employee_path, method: :get, class: "btn btn-outline-primary me-2",
           params: { period: "day", range: 1.month.ago.midnight }
 
