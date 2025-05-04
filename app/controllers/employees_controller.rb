@@ -16,13 +16,10 @@ class EmployeesController < ApplicationController
     case @period
       when "day"
         @title = "Month"
-        @colour = "#122b6b"
       when "week"
         @title = "6 Months"
-        @colour = "#fc4759"
       when "month"
         @title = "Year"
-        @colour = "#ff8ca0"
     end
 
     working_hours = {
