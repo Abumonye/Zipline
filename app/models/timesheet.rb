@@ -4,7 +4,6 @@
 #
 #  id         :bigint           not null, primary key
 #  date       :date
-#  day        :date
 #  time_spent :float
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
