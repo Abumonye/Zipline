@@ -35,7 +35,7 @@
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
-  devise :database_authenticatable, :registerable,
+  devise :database_authenticatable,
          :recoverable, :rememberable, :validatable,
          :trackable, :omniauthable, omniauth_providers: [:google_oauth2]
 
@@ -56,6 +56,14 @@ class User < ApplicationRecord
   def self.from_omniauth(auth)
     data = auth.info
     return User.find_by(email: data['email'])
+  end
+
+  def active_for_authentication?
+    super && active?
+  end
+  
+  def inactive_message
+    active? ? super : :inactive
   end
 
   def admin?
