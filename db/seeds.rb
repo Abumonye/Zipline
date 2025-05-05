@@ -25,7 +25,7 @@ User.where(email: 'test@email.com').update!(roles_id: 1, first_name: 'First2', l
 
 User.where(email: 'imahmood-qureshi1@sheffield.ac.uk').update!(roles_id: 1, first_name: 'First1', last_name: 'Last1', access: 'user', available_hours: 40)
 
-User.where(email: 'myles.swamy5@gmail.com').update!(roles_id: 1, first_name: 'Myles', last_name: 'Swamy', access: 'user', available_hours: 40)
+User.where(email: 'myles.swamy5@gmail.com').update!(roles_id: 1, first_name: 'Myles', last_name: 'Swamy', available_hours: 40)
 
 User.where(email: 'cbarrier1@sheffield.ac.uk').first_or_create!(
     password: 'Password1234', 

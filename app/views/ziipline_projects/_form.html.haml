@@ -1,5 +1,12 @@
 -# frozen_string_literal: true
 = simple_form_for(@ziipline_project) do |f|
+  - if @ziipline_project.errors.any?
+    .alert.alert-danger
+      %h4 There were some errors:
+      %ul
+        - @ziipline_project.errors.full_messages.each do |msg|
+          %li= msg
+
   .card-body
     = f.input :project_name, wrapper_html: { class: 'mb-3' }
     = f.input :description, wrapper_html: { class: 'mb-3' }
@@ -7,7 +14,7 @@
     = f.input :end_date, wrapper_html: { class: 'mb-3' }
     = f.input :project_status, collection: ["planned", "in_progress", "complete"], wrapper_html: { class: 'mb-3' }
     = f.input :budget_available, wrapper_html: { class: 'mb-3' }
-    = f.input :budget_used, wrapper_html: { class: 'mb-3' }
+    = f.input :budget_used, input_html: { type: "number", min: 0, max: @ziipline_project.budget_available, step: 0.01 }, wrapper_html: { class: 'mb-3' }
     = f.label "Select Manager"
     = f.select :manager_id, User.where(access: "manager").map { |manager| [ (manager.first_name + " " + manager.last_name), manager.id]}, wrapper_html: { class: 'mb-3' }
     = f.association :client, wrapper_html: { class: 'mb-3' }
