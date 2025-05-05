@@ -28,5 +28,18 @@ class Ability
     #
     # See the wiki for details:
     # https://github.com/CanCanCommunity/cancancan/blob/develop/docs/define_check_abilities.md
+
+    user ||= User.new
+
+    if user.access == "manager"
+      can :manage, Client
+      can :manage, EmployeeInProject
+      can :manage, Role
+    elsif user.access == "user"
+      can :read, Client
+      can :read, EmployeeInProject
+      can :read, Role
+    end
+
   end
 end

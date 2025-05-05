@@ -10,7 +10,7 @@
     - if @show != "MyCurrent"
       = link_to "View My Current Clients", clients_path(show: "MyCurrent"), class: 'btn btn-outline-secondary ms-auto'
 
-    - if current_user.access == "manager"
+    - if can?(:manage, Client)
       = link_to 'New Client', new_client_path, class: 'btn btn-outline-secondary ms-auto'
     
 
@@ -29,5 +29,5 @@
           %td
             .btn-toolbar.float-end
               = link_to 'Show', client, class: 'btn btn-outline-secondary btn-sm'
-              - if current_user.access == "manager"
+              - if can?(:manage, Client)
                 = link_to 'Edit', edit_client_path(client), class: 'btn btn-outline-secondary ms-1 btn-sm'

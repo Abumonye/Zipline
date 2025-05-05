@@ -2,6 +2,8 @@ class RolesController < ApplicationController
   before_action :set_role, only: %i[ show edit update destroy ]
   before_action :authorize_manager!, only: %i[show new create edit update destroy]
 
+  authorize_resource
+
   # GET /roles
   def index
     @roles = Role.all

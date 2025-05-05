@@ -2,7 +2,7 @@
   .card-header.d-flex.align-items-center
     %span= "Employees Assigned to " + @project_name
 
-    - if current_user.access == "manager"
+    - if can?(:manage, EmployeeInProject)
       = link_to 'Assign Employee', new_employee_in_project_path(project_id: @project_id), class: 'btn btn-outline-secondary ms-auto'
   %table.table
     %thead
@@ -21,7 +21,7 @@
           %td= employee.assignment_hours
           %td
             .btn-toolbar.float-end
-              - if current_user.access == "manager"
+              - if can?(:manage, EmployeeInProject)
                 = link_to 'Unassign', employee, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
 
   .card-footer.d-flex

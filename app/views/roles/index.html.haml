@@ -1,9 +1,9 @@
 .card
   .card-header.d-flex.align-items-center
     %span Listing Roles
-    - if current_user.access == "manager"
+    - if can?(:manage, Role)
       = link_to 'New Role', new_role_path, class: 'btn btn-outline-secondary ms-auto'
-  - if current_user.access == "manager"
+  - if can?(:manage, Role)
     %table.table
       %thead
         %tr
@@ -24,7 +24,7 @@
             %td
               .btn-toolbar.float-end
                 = link_to 'Show', role, class: 'btn btn-outline-secondary btn-sm'
-                - if current_user.access == "manager"
+                - if can?(:manage, Role)
                   = link_to 'Edit', edit_role_path(role), class: 'btn btn-outline-secondary ms-1 btn-sm'
   - if current_user.access != "manager"
     %span Not Authorised to view role details

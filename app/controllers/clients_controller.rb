@@ -2,6 +2,8 @@ class ClientsController < ApplicationController
   before_action :set_client, only: %i[ show edit update destroy ]
   before_action :authorize_manager!, only: %i[new create edit update destroy]
 
+  authorize_resource
+
   # GET /clients
   def index
     @show = params[:show]

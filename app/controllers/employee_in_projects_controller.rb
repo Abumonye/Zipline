@@ -2,6 +2,8 @@ class EmployeeInProjectsController < ApplicationController
   before_action :set_employee_in_project, only: %i[ show edit update destroy ]
   before_action :authorize_manager!, only: %i[new create edit update destroy]
 
+  authorize_resource
+
   def index
     @project_id = params[:project_id]
     @project = ZiiplineProject.find(@project_id)
