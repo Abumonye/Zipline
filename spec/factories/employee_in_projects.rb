@@ -19,5 +19,7 @@ FactoryBot.define do
   factory :employee_in_project do
     association :ziipline_project
     association :user
+    assignment_hours { 2 }
+    assignment_level { "Part Time" }
   end
 end

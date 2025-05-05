@@ -16,8 +16,8 @@
 #
 FactoryBot.define do
   factory :placeholder_in_project do
-    role_id { 1 }
-    ziipline_project_id { "" }
-    assignment_hours { 1 }
+    association :ziipline_project
+    association :role
+    assignment_hours { 2 }
   end
 end
