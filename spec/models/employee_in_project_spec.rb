@@ -68,43 +68,46 @@ RSpec.describe EmployeeInProject, type: :model do
         employee1 = FactoryBot.create(:user, access: "user", first_name: "employee1")
         employee2 = FactoryBot.create(:user, access: "user", first_name: "employee2")
         employee3 = FactoryBot.create(:user, access: "user", first_name: "employee3")
-        project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 20)
+        project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 30)
         project2 = create(:ziipline_project, client: client1, manager: manager, project_status: "planned")
         project3 = create(:ziipline_project, client: client1, manager: manager, project_status: "planned")
         employee1_in_project1 = create(:employee_in_project, user: employee1, ziipline_project: project1)
       end
       it "returns 2 employees" do
         employee_in_project = EmployeeInProject.new()
-        expect(employee_in_project.list_of_available_employees_and_hours(20).count).to eq 2
+        expect(employee_in_project.list_of_available_employees_and_hours(30).count).to eq 2
       end
     end
     context "1 employee, already assigned to project" do
       before do
         employee1 = FactoryBot.create(:user, access: "user", first_name: "employee1")
-        project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 20)
+        project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 30)
         employee1_in_project1 = create(:employee_in_project, user: employee1, ziipline_project: project1)
       end
       it "returns 0 employees" do
         employee_in_project = EmployeeInProject.new()
-        expect(employee_in_project.list_of_available_employees_and_hours(20).count).to eq 0
+        expect(employee_in_project.list_of_available_employees_and_hours(30).count).to eq 0
       end
     end
     context "1 employee, with no availability" do
       before do
         employee1 = FactoryBot.create(:user, access: "user", first_name: "employee1")
         project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete")
-        project2 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 20)
+        project2 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 30)
         employee1_in_project1 = create(:employee_in_project, user: employee1, ziipline_project: project1, assignment_hours: 20)
       end
       it "returns 0 employees" do
         employee_in_project = EmployeeInProject.new()
-        expect(employee_in_project.list_of_available_employees_and_hours(20).count).to eq 0
+        expect(employee_in_project.list_of_available_employees_and_hours(30).count).to eq 0
       end
     end
     context "No employees, 1 manager" do
+      before do
+        project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 30)
+      end
       it "returns 0 employees" do
         employee_in_project = EmployeeInProject.new()
-        expect(employee_in_project.list_of_available_employees_and_hours(20).count).to eq 0
+        expect(employee_in_project.list_of_available_employees_and_hours(30).count).to eq 0
       end
     end
   end

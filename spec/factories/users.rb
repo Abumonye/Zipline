@@ -39,6 +39,11 @@ FactoryBot.define do
     first_name { "first" }
     last_name { "last" }
     available_hours { 20 }
+
+    trait :manager do
+      access { 'manager' }
+    end
+
   end
 
 =begin
