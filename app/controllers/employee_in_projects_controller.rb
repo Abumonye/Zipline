@@ -5,6 +5,7 @@ class EmployeeInProjectsController < ApplicationController
   authorize_resource
 
   def index
+    # Finds all the employee assignments for the requested project
     @project_id = params[:project_id]
     @project = ZiiplineProject.find(@project_id)
     @project_name = @project.project_name
@@ -20,8 +21,10 @@ class EmployeeInProjectsController < ApplicationController
     @assignment = EmployeeInProject.new
     @project_id = params[:project_id]
 
+    # Creates list of all employees
     @available_employees = User.all
 
+    # Filters out employees that are already assigned to the current project
     @used_employees = EmployeeInProject.where(ziipline_project_id: @project_id)
     @used_employees.each do |employee|
       @used_id = employee.user_id
@@ -30,15 +33,19 @@ class EmployeeInProjectsController < ApplicationController
 
     @hours = []
 
+    # Finds the number of available hours for each employee
     @available_employees.each do |employee|
-      used_hours = EmployeeInProject.where(user_id: employee.id)
-      total_used = 0
-      used_hours.each do |used|
-        total_used += used.assignment_hours
+      assignments = EmployeeInProject.where(user_id: employee.id)
+      total_assigned = 0
+      assignments.each do |assignment|
+        total_assigned += assignment.assignment_hours
       end
-      available_hours = employee.available_hours - total_used
+      available_hours = employee.available_hours - total_assigned
+
+      # Filter out employees with no availability
       if available_hours <= 0
         @available_employees = @available_employees.where.not(id: employee.id)
+      # Used to display the placeholders differently
       elsif available_hours >= 1000
         @hours.push("")
       elsif available_hours > 0
@@ -53,13 +60,15 @@ class EmployeeInProjectsController < ApplicationController
   def create
     @assignment = EmployeeInProject.new(employee_in_project_params)
 
-    used_hours = EmployeeInProject.where(user_id: @assignment.user_id)
-    total_used = 0
-    used_hours.each do |used|
-      total_used += used.assignment_hours
+    # Finds total available hours for employee
+    assignments = EmployeeInProject.where(user_id: @assignment.user_id)
+    total_assigned = 0
+    assignments.each do |assignment|
+      total_assigned += assignment.assignment_hours
     end
-    available_hours = User.find(@assignment.user_id).available_hours - total_used
+    available_hours = User.find(@assignment.user_id).available_hours - total_assigned
 
+    # If employee is being assigned more than possible, cancels and gives a warning
     if @assignment.assignment_hours > available_hours
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
     elsif @assignment.save
@@ -80,6 +89,7 @@ class EmployeeInProjectsController < ApplicationController
   def destroy
     @ziipline_project = @employee_in_project.ziipline_project_id
     @employee_in_project.destroy
+    # Uses @ziipline_project to redirect back to the correct project
     redirect_to employee_in_projects_path(project_id: @ziipline_project), notice: "Employee unassigned from project.", status: :see_other
   end
 
@@ -94,6 +104,7 @@ class EmployeeInProjectsController < ApplicationController
       params.require(:employee_in_project).permit(:assignment_hours, :assignment_level, :user_id, :ziipline_project_id)
     end
 
+    # Used to only allow managers to do management tasks
     def authorize_manager!
       unless current_user.access == "manager"
         redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "You are not authorized to perform this action."

@@ -8,33 +8,39 @@ class RolesController < ApplicationController
   def index
     @roles = Role.all
 
-    employee_amounts = []
-    role_total_hours = []
-    role_available_hours = []
+    employees_per_role = []
+    total_hours_per_role = []
+    available_hours_per_role = []
 
+    # For each role
     @roles.each do |role|
       employee_numbers = 0
       total_hours = 0
       available_hours = 0
+      # Finds all employees with that role (filtering out the placeholder)
       employees = User.where(roles_id: role.id)
       employees = employees.where.not(last_name: "PLACEHOLDER")
+      # For each of theses employees, adds up their total hours and available hours
       employees.each do |employee|
         employee_numbers += 1
         total_hours += employee.available_hours
 
-        used_hours = EmployeeInProject.where(user_id: employee.id)
-        total_used = 0
-        used_hours.each do |used|
-          total_used += used.assignment_hours
+        # Finds how many hours an employee is assigned for then subtracts from total available for the employee to find their current available hours
+        current_assignments = EmployeeInProject.where(user_id: employee.id)
+        total_assigned = 0
+        current_assignments.each do |assignment|
+          total_assigned += assignment.assignment_hours
         end
-        available_hours += employee.available_hours - total_used
+        available_hours += employee.available_hours - total_assigned
       end
-      employee_amounts.push(employee_numbers)
-      role_total_hours.push(total_hours)
-      role_available_hours.push(available_hours)
+      # Adds a roles employee metrics to the relevant array
+      employees_per_role.push(employee_numbers)
+      total_hours_per_role.push(total_hours)
+      available_hours_per_role.push(available_hours)
     end
 
-    @roles = @roles.zip(employee_amounts, role_total_hours, role_available_hours)
+    # Zips the different metrics together with their specific role so they can be displayed in order on the index page
+    @roles = @roles.zip(employees_per_role, total_hours_per_role, available_hours_per_role)
 
   end
 
@@ -105,6 +111,7 @@ class RolesController < ApplicationController
       params.require(:role).permit(:name, :hourly_rate, :id)
     end
 
+    # Used to only allow managers to do management tasks
     def authorize_manager!
       unless current_user.access == "manager"
         redirect_to roles_path, alert: "You are not authorized to perform this action."
