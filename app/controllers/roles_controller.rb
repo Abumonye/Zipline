@@ -11,15 +11,16 @@ class RolesController < ApplicationController
     employees_per_role = []
     total_hours_per_role = []
     available_hours_per_role = []
+    placeholder_hours_per_role = []
 
     # For each role
     @roles.each do |role|
       employee_numbers = 0
       total_hours = 0
       available_hours = 0
-      # Finds all employees with that role (filtering out the placeholder)
+      placeholder_hours = 0
+      # Finds all employees with that role
       employees = User.where(roles_id: role.id)
-      employees = employees.where.not(last_name: "PLACEHOLDER")
       # For each of theses employees, adds up their total hours and available hours
       employees.each do |employee|
         employee_numbers += 1
@@ -33,14 +34,20 @@ class RolesController < ApplicationController
         end
         available_hours += employee.available_hours - total_assigned
       end
-      # Adds a roles employee metrics to the relevant array
+      # Finds the placeholders for the role
+      current_placeholders = PlaceholderInProject.where(role_id: role.id)
+      current_placeholders.each do |placeholder|
+        placeholder_hours += placeholder.assignment_hours
+      end
+      # Adds a role's metrics to the relevant array
       employees_per_role.push(employee_numbers)
       total_hours_per_role.push(total_hours)
       available_hours_per_role.push(available_hours)
+      placeholder_hours_per_role.push(placeholder_hours)
     end
 
     # Zips the different metrics together with their specific role so they can be displayed in order on the index page
-    @roles = @roles.zip(employees_per_role, total_hours_per_role, available_hours_per_role)
+    @roles = @roles.zip(employees_per_role, total_hours_per_role, available_hours_per_role, placeholder_hours_per_role)
 
   end
 
@@ -62,24 +69,7 @@ class RolesController < ApplicationController
     @role = Role.new(role_params)
     
     if @role.save
-      # Creates a placeholder user, so that when assigning employees a placeholder can be used if a final employee isn't decided yet
-      @role_name = @role.name
-      @role_email = @role_name + "@placeholder.com"
-      @role_id = @role.id
-      @role_user = User.new(
-        email: @role_email,
-        password: "Role_User", 
-        password_confirmation: "Role_User",
-        roles_id: @role_id,
-        first_name: @role_name,
-        last_name: 'PLACEHOLDER',
-        available_hours: 100000
-      )
-      if @role_user.save
-        redirect_to @role, notice: "Role was successfully created."
-      else
-        render :new, status: :unprocessable_entity
-      end
+      redirect_to @role, notice: "Role was successfully created."
     else
       render :new, status: :unprocessable_entity
     end

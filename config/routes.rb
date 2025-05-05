@@ -4,6 +4,7 @@ Rails.application.routes.draw do
     sessions: 'users/sessions',
     omniauth_callbacks: 'users/omniauth_callbacks' }
 
+  resources :placeholder_in_projects
   resources :ziipline_projects
   resources :employee_in_projects
   resources :internal_tasks

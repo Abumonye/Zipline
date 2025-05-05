@@ -10,20 +10,21 @@
           %th Role name
           %th Hourly rate
           %th No of Employees
-          %th Total Hours
-          %th Available Hours
+          %th Total Employee Hours
+          %th Available Employee Hours
+          %th Assigned Placeholder Hours
           %th
       %tbody
-        - @roles.each do |role, employees, total_hours, available_hours|
+        - @roles.each do |role, employees, total_hours, available_hours, placeholder_hours|
           %tr
             %td= role.name
-            %td= role.hourly_rate
+            %td= "£" + role.hourly_rate.to_s
             %td= employees
             %td= total_hours
             %td= available_hours
+            %td= placeholder_hours
             %td
               .btn-toolbar.float-end
-                = link_to 'Show', role, class: 'btn btn-outline-secondary btn-sm'
                 - if can?(:manage, Role)
                   = link_to 'Edit', edit_role_path(role), class: 'btn btn-outline-secondary ms-1 btn-sm'
   - if current_user.access != "manager"

@@ -49,9 +49,14 @@ class ZiiplineProjectsController < ApplicationController
 
   # DELETE /ziipline_projects/1
   def destroy
+    # Deletes associated employee and placeholder assignments
     @assigned_employees = EmployeeInProject.where(ziipline_project_id: @ziipline_project)
     @assigned_employees.each do |employee|
       employee.destroy
+    end
+    @assigned_placeholders = PlaceholderInProject.where(ziipline_project_id: @ziipline_project)
+    @assigned_placeholders.each do |placeholder|
+      placeholder.destroy
     end
     @ziipline_project.destroy
     redirect_to ziipline_projects_url, notice: "Ziipline project was successfully destroyed.", status: :see_other

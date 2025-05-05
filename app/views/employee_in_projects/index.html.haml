@@ -4,6 +4,10 @@
 
     - if can?(:manage, EmployeeInProject)
       = link_to 'Assign Employee', new_employee_in_project_path(project_id: @project_id), class: 'btn btn-outline-secondary ms-auto'
+    
+    - if can?(:manage, PlaceholderInProject)
+      = link_to 'Assign Placeholder', new_placeholder_in_project_path(project_id: @project_id), class: 'btn btn-outline-secondary ms-auto'
+
   %table.table
     %thead
       %tr
@@ -23,6 +27,22 @@
             .btn-toolbar.float-end
               - if can?(:manage, EmployeeInProject)
                 = link_to 'Unassign', employee, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+
+  %table.table
+    %thead
+      %tr
+        %th Placeholder Role
+        %th Assignment Hours
+        %th
+    %tbody
+      - @assigned_placeholders.each do |placeholder|
+        %tr
+          %td= Role.find(placeholder.role_id).name
+          %td= placeholder.assignment_hours
+          %td
+            .btn-toolbar.float-end
+              - if can?(:manage, PlaceholderInProject)
+                = link_to 'Unassign', placeholder, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
 
   .card-footer.d-flex
     = link_to 'Back To Project Details', @project, class: 'btn btn-link ms-auto'

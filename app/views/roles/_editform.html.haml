@@ -1,9 +1,0 @@
--# frozen_string_literal: true
-= simple_form_for(@role) do |f|
-  .card-body
-    = f.input :hourly_rate, wrapper_html: { class: 'mb-3' }
-
-  .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Save
-    = link_to 'Back', roles_path, class: 'btn btn-link ms-auto'

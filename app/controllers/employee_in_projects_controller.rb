@@ -10,6 +10,7 @@ class EmployeeInProjectsController < ApplicationController
     @project = ZiiplineProject.find(@project_id)
     @project_name = @project.project_name
     @assigned_employees = EmployeeInProject.where(ziipline_project_id: @project_id) if @project_id.present?
+    @assigned_placeholders = PlaceholderInProject.where(ziipline_project_id: @project_id) if @project_id.present?
   end
 
   # Lists all employee assigned to project
