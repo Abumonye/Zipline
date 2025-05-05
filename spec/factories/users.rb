@@ -4,7 +4,6 @@
 #
 #  id                     :bigint           not null, primary key
 #  access                 :string           default("user")
-#  active                 :boolean          default(TRUE)
 #  available_hours        :integer
 #  current_sign_in_at     :datetime
 #  current_sign_in_ip     :string
@@ -33,21 +32,24 @@
 #  fk_rails_...  (roles_id => roles.id)
 #
 FactoryBot.define do
-  factory :user do
-    sequence(:email) { |n| "user#{n}@example.com" }
-    password { 'Password1234' }
-    password_confirmation { password }
-    first_name { "first" }
-    last_name { "last" }
-    available_hours { 20 }
+#   factory :user do
+#     sequence(:email) { |n| "user#{n}@example.com" }
+#     password { 'Password1234' }
+#     password_confirmation { password }
+#     first_name { "first" }
+#     last_name { "last" }
+#     available_hours { 20 }
 
-    trait :manager do
-      access { 'manager' }
-    end
+#     trait :manager do
+#       access { 'manager' }
+#     end
 
-  end
+#     trait :admin do
+#       access { 'admin' }
+#     end
 
-=begin
+#   end
+
   factory :user do
     sequence(:email) { |n| "user#{n}@example.com" }
     password { 'Password1234' }
@@ -65,11 +67,11 @@ FactoryBot.define do
       skip_default_projects { false }
     end
 
-    after(:create) do |user, evaluator|
-      unless evaluator.skip_default_projects
-        user.ziipline_projects << (ZiiplineProject.all.sample || create(:ziipline_project))
-      end
-    end
+    # after(:create) do |user, evaluator|
+    #   unless evaluator.skip_default_projects
+    #     user.ziipline_projects << (ZiiplineProject.all.sample || create(:ziipline_project))
+    #   end
+    # end
 
     trait :manager do
       access { 'manager' }
@@ -92,5 +94,4 @@ FactoryBot.define do
       available_hours { 10..30 }
     end
   end
-=end
 end
