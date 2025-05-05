@@ -12,6 +12,7 @@
     %thead
       %tr
         %th Employee Name
+        %th Employee Email
         %th Role
         %th Assignment Level
         %th Assignment Hours
@@ -19,8 +20,9 @@
     %tbody
       - @assigned_employees.each do |employee|
         %tr
-          %td= User.find(employee.user_id).first_name + " " + User.find(employee.user_id).last_name
-          %td= Role.where(id: User.find(employee.user_id).roles_id).name
+          %td= employee.user.first_name + " " + employee.user.last_name
+          %td= employee.user.email
+          %td= Role.where(id: employee.user.roles_id).name
           %td= employee.assignment_level
           %td= employee.assignment_hours
           %td
