@@ -10,5 +10,6 @@
           %dt.col-md-3 Hourly rate:
           %dd.col-md-9= @role.hourly_rate
       .card-footer.d-flex
-        = link_to 'Edit', edit_role_path(@role), class: 'btn btn-link'
+        - if current_user.access == "manager"
+          = link_to 'Edit', edit_role_path(@role), class: 'btn btn-link'
         = link_to 'Back', roles_path, class: 'btn btn-link ms-auto'

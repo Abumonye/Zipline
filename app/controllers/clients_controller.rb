@@ -1,5 +1,6 @@
 class ClientsController < ApplicationController
   before_action :set_client, only: %i[ show edit update destroy ]
+  before_action :authorize_manager!, only: %i[new create edit update destroy]
 
   # GET /clients
   def index
@@ -57,4 +58,10 @@ class ClientsController < ApplicationController
     def client_params
       params.require(:client).permit(:name, :description)
     end
+
+    def authorize_manager!
+      unless current_user.access == "manager"
+        redirect_to clients_path, alert: "You are not authorized to perform this action."
+      end
+    end    
 end

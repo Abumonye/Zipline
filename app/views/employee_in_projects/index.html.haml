@@ -2,7 +2,8 @@
   .card-header.d-flex.align-items-center
     %span= "Employees Assigned to " + @project_name
 
-    = link_to 'Assign Employee', new_employee_in_project_path(project_id: @project_id), class: 'btn btn-outline-secondary ms-auto'
+    - if current_user.access == "manager"
+      = link_to 'Assign Employee', new_employee_in_project_path(project_id: @project_id), class: 'btn btn-outline-secondary ms-auto'
   %table.table
     %thead
       %tr
@@ -20,7 +21,8 @@
           %td= employee.assignment_hours
           %td
             .btn-toolbar.float-end
-              = link_to 'Unassign', employee, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+              - if current_user.access == "manager"
+                = link_to 'Unassign', employee, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
 
   .card-footer.d-flex
-    = link_to 'Back', @project, class: 'btn btn-link ms-auto'
+    = link_to 'Back To Project Details', @project, class: 'btn btn-link ms-auto'

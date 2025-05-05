@@ -1,28 +1,30 @@
 .card
   .card-header.d-flex.align-items-center
     %span Listing Roles
-
-    = link_to 'New Role', new_role_path, class: 'btn btn-outline-secondary ms-auto'
-
-  %table.table
-    %thead
-      %tr
-        %th Role name
-        %th Hourly rate
-        %th No of Employees
-        %th Total Hours
-        %th Available Hours
-        %th
-    %tbody
-      - @roles.each do |role, employees, total_hours, available_hours|
+    - if current_user.access == "manager"
+      = link_to 'New Role', new_role_path, class: 'btn btn-outline-secondary ms-auto'
+  - if current_user.access == "manager"
+    %table.table
+      %thead
         %tr
-          %td= role.name
-          %td= role.hourly_rate
-          %td= employees
-          %td= total_hours
-          %td= available_hours
-          %td
-            .btn-toolbar.float-end
-              = link_to 'Show', role, class: 'btn btn-outline-secondary btn-sm'
-              = link_to 'Edit', edit_role_path(role), class: 'btn btn-outline-secondary ms-1 btn-sm'
-              = link_to 'Destroy', role, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+          %th Role name
+          %th Hourly rate
+          %th No of Employees
+          %th Total Hours
+          %th Available Hours
+          %th
+      %tbody
+        - @roles.each do |role, employees, total_hours, available_hours|
+          %tr
+            %td= role.name
+            %td= role.hourly_rate
+            %td= employees
+            %td= total_hours
+            %td= available_hours
+            %td
+              .btn-toolbar.float-end
+                = link_to 'Show', role, class: 'btn btn-outline-secondary btn-sm'
+                - if current_user.access == "manager"
+                  = link_to 'Edit', edit_role_path(role), class: 'btn btn-outline-secondary ms-1 btn-sm'
+  - if current_user.access != "manager"
+    %span Not Authorised to view role details

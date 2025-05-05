@@ -1,6 +1,7 @@
 class EmployeeInProjectsController < ApplicationController
   before_action :set_employee_in_project, only: %i[ show edit update destroy ]
-  
+  before_action :authorize_manager!, only: %i[new create edit update destroy]
+
   def index
     @project_id = params[:project_id]
     @project = ZiiplineProject.find(@project_id)
@@ -90,4 +91,10 @@ class EmployeeInProjectsController < ApplicationController
     def employee_in_project_params
       params.require(:employee_in_project).permit(:assignment_hours, :assignment_level, :user_id, :ziipline_project_id)
     end
+
+    def authorize_manager!
+      unless current_user.access == "manager"
+        redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "You are not authorized to perform this action."
+      end
+    end   
 end

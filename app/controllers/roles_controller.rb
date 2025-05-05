@@ -1,5 +1,6 @@
 class RolesController < ApplicationController
   before_action :set_role, only: %i[ show edit update destroy ]
+  before_action :authorize_manager!, only: %i[show new create edit update destroy]
 
   # GET /roles
   def index
@@ -98,4 +99,10 @@ class RolesController < ApplicationController
     def role_params
       params.require(:role).permit(:name, :hourly_rate, :id)
     end
+
+    def authorize_manager!
+      unless current_user.access == "manager"
+        redirect_to roles_path, alert: "You are not authorized to perform this action."
+      end
+    end    
 end
