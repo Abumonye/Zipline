@@ -16,9 +16,15 @@ Rails.application.routes.draw do
       get :utilisation
     end
   end
+  resources :users do
+    member do
+      patch :toggle_status
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   get 'export/csv', to: 'csv#export', defaults: { format: :csv }
-
+  get  'admin/edit_user_role/:id', to: 'admin#edit_user_role', as: 'edit_user_role'
+  patch 'admin/update_user_role/:id', to: 'admin#update_user_role', as: 'update_user_role'
   # Defines the root path route ("/")
   root "pages#home"
 end
