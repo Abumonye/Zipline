@@ -22,9 +22,15 @@
           %dt.col-md-3 Budget used:
           %dd.col-md-9= @ziipline_project.budget_used
           %dt.col-md-3 Manager:
-          %dd.col-md-9= User.find(@ziipline_project.manager_id).first_name + " " + User.find(@ziipline_project.manager_id).last_name
+          - if @ziipline_project.manager_id != nil
+            %dd= User.find(@ziipline_project.manager_id).first_name + " " + User.find(@ziipline_project.manager_id).last_name
+          - if @ziipline_project.manager_id == nil
+            %dd
           %dt.col-md-3 Client:
-          %dd.col-md-9= Client.find(@ziipline_project.client_id).name
+          - if @ziipline_project.client_id != nil
+            %dd= Client.find(@ziipline_project.client_id).name
+          - if @ziipline_project.client_id == nil
+            %dd
 
       .card-footer.d-flex
         = link_to 'Edit', edit_ziipline_project_path(@ziipline_project), class: 'btn btn-link'
