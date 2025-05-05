@@ -39,7 +39,7 @@ class TimesheetsController < ApplicationController
 
       @start_date = monday
       @timesheets = [d1timesheets, d2timesheets, d3timesheets,d4timesheets,d5timesheets]
-      @per_project = Timesheet.total_per_project_per_week(monday)
+      # @per_project = Timesheet.total_per_project_per_week(monday)
     end
   end
 
