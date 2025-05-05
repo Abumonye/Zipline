@@ -7,6 +7,7 @@
 #  time_spent :float
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
+#  user_id    :bigint
 #
 FactoryBot.define do
   factory :timesheet do

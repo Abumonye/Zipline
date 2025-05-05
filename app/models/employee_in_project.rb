@@ -19,6 +19,6 @@ class EmployeeInProject < ApplicationRecord
   belongs_to :ziipline_project
   belongs_to :user
 
-  validates :user_id, :assignment_level, :assignment_hours, :ziipline_project_id
+  validates :user_id, :assignment_level, :assignment_hours, :ziipline_project_id, presence: true
 
 end

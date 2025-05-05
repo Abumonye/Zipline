@@ -20,7 +20,7 @@ class ZiiplineProjectsController < ApplicationController
   # GET /ziipline_projects/new
   def new
     @ziipline_project = ZiiplineProject.new
-    @ziipline_project.employee_in_projects.build 
+    # @ziipline_project.employee_in_projects.build 
   end
 
   # GET /ziipline_projects/1/edit
