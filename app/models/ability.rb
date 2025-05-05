@@ -35,6 +35,7 @@ class Ability
       can :manage, Client
       can :manage, EmployeeInProject
       can :manage, Role
+      can :manage, ZiiplineProject
     elsif user.access == "user"
       can :read, Client
       can :read, EmployeeInProject

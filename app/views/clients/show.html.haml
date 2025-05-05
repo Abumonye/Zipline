@@ -13,10 +13,10 @@
         %table.table
           %thead
             %tr
-              %th Name
+              %th Project Name
               %th Status
               %th 
-                - if can?(:manage, Client)
+                - if can?(:manage, ZiiplineProject)
                   = link_to 'New Project', new_ziipline_project_path, class: 'btn btn-outline-secondary ms-auto'
           %tbody
             - @projects.each do |project|
@@ -29,4 +29,4 @@
       .card-footer.d-flex
         - if can?(:manage, Client)
           = link_to 'Edit', edit_client_path(@client), class: 'btn btn-link'
-        = link_to 'Back to Client List', clients_path, class: 'btn btn-link ms-auto'
+        = link_to 'Back to Client List', clients_path(show: "All"), class: 'btn btn-link ms-auto'

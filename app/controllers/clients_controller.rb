@@ -8,16 +8,21 @@ class ClientsController < ApplicationController
   def index
     @show = params[:show]
 
+    # Filters view by all clients or clients that a user is currently assigned to
     if @show == "All"
       @clients = Client.all
     elsif @show == "MyCurrent"
       if current_user.access == "manager"
+        # If the user is a manager, finds their current projects and creates an array of their projects
         @my_projects = ZiiplineProject.where(manager_id: current_user.id)
+        # Filters out old, completed projects
         @my_projects = @my_projects.where.not(project_status: "complete")
       else
+        # If the user is a normal employee, checks their current project assignments and creates an array of all their projects
         @my_assignments = EmployeeInProject.where(user_id: current_user.id)
         @my_projects = []
         @my_assignments.each do |assignment|
+          # Filters out old, completed projects
           if assignment.ziipline_project.project_status != "complete"
             @my_projects.push(assignment.ziipline_project)
           end
@@ -29,13 +34,14 @@ class ClientsController < ApplicationController
         @clients.push(project.client)
       end
     else
+      # Used a catch all for if the parameter is incorrect
       @clients = Client.all
     end
   end
 
   # GET /clients/1
   def show
-    @projects = ZiiplineProject.where(client_id: params[:id]) if params[:id].present?
+    @projects = ZiiplineProject.where(client_id: params[:id])
   end
 
   # GET /clients/new
@@ -85,6 +91,7 @@ class ClientsController < ApplicationController
       params.require(:client).permit(:name, :description)
     end
 
+    # Used to only allow managers to do management tasks
     def authorize_manager!
       unless current_user.access == "manager"
         redirect_to clients_path, alert: "You are not authorized to perform this action."
