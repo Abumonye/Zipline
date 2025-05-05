@@ -1,7 +1,7 @@
 -# frozen_string_literal: true
 = simple_form_for(@assignment) do |f|
   .card-body
-    = f.select :user_id, @available_employees.collect { |employee, hours| [ (employee.first_name + " " + employee.last_name + "   ||  Role: " + (Role.find(employee.roles_id).name) + "  ||  " + hours), employee.id ] }
+    = f.select :user_id, @available_employees.collect { |employee, hours| [ (employee.first_name + " " + employee.last_name + "   ||  Role: " + (Role.find(employee.roles_id).name) + "  ||  Available Hours: " + hours), employee.id ] }
     = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
     = f.input :assignment_level, label: "Assignment Level (Small Text Summary)", wrapper_html: { class: 'mb-3' }
     = f.hidden_field :ziipline_project_id, value: @project_id

@@ -13,40 +13,18 @@ class RolesController < ApplicationController
     available_hours_per_role = []
     placeholder_hours_per_role = []
 
-    # For each role
     @roles.each do |role|
-      employee_numbers = 0
-      total_hours = 0
-      available_hours = 0
-      placeholder_hours = 0
-      # Finds all employees with that role
-      employees = User.where(roles_id: role.id)
-      # For each of theses employees, adds up their total hours and available hours
-      employees.each do |employee|
-        employee_numbers += 1
-        total_hours += employee.available_hours
 
-        # Finds how many hours an employee is assigned for then subtracts from total available for the employee to find their current available hours
-        current_assignments = EmployeeInProject.where(user_id: employee.id)
-        total_assigned = 0
-        current_assignments.each do |assignment|
-          total_assigned += assignment.assignment_hours
-        end
-        available_hours += employee.available_hours - total_assigned
-      end
-      # Finds the placeholders for the role
-      current_placeholders = PlaceholderInProject.where(role_id: role.id)
-      current_placeholders.each do |placeholder|
-        placeholder_hours += placeholder.assignment_hours
-      end
-      # Adds a role's metrics to the relevant array
+      placeholder_hours_per_role.push(role.placeholder_hours)
+
+      employee_numbers, total_hours, available_hours = role.employee_metrics
+
       employees_per_role.push(employee_numbers)
       total_hours_per_role.push(total_hours)
       available_hours_per_role.push(available_hours)
-      placeholder_hours_per_role.push(placeholder_hours)
     end
 
-    # Zips the different metrics together with their specific role so they can be displayed in order on the index page
+    # Zips the different metrics together with their specific role so they can be displayed in the correct order on the index page
     @roles = @roles.zip(employees_per_role, total_hours_per_role, available_hours_per_role, placeholder_hours_per_role)
 
   end

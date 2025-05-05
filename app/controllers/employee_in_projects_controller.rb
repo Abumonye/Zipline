@@ -22,55 +22,14 @@ class EmployeeInProjectsController < ApplicationController
     @assignment = EmployeeInProject.new
     @project_id = params[:project_id]
 
-    # Creates list of all employees
-    @available_employees = User.all
-
-    # Filters out employees that are already assigned to the current project
-    @used_employees = EmployeeInProject.where(ziipline_project_id: @project_id)
-    @used_employees.each do |employee|
-      @used_id = employee.user_id
-      @available_employees = @available_employees.where.not(id: @used_id)
-    end
-
-    @hours = []
-
-    # Finds the number of available hours for each employee
-    @available_employees.each do |employee|
-      assignments = EmployeeInProject.where(user_id: employee.id)
-      total_assigned = 0
-      assignments.each do |assignment|
-        total_assigned += assignment.assignment_hours
-      end
-      available_hours = employee.available_hours - total_assigned
-
-      # Filter out employees with no availability
-      if available_hours <= 0
-        @available_employees = @available_employees.where.not(id: employee.id)
-      # Used to display the placeholders differently
-      elsif available_hours >= 1000
-        @hours.push("")
-      elsif available_hours > 0
-        @hours.push("Available Hours: " + available_hours.to_s)
-      end
-    end
-    
-    @available_employees = @available_employees.zip(@hours)
-
+    @available_employees = @assignment.list_of_available_employees_and_hours(@project_id)
   end
 
   def create
     @assignment = EmployeeInProject.new(employee_in_project_params)
 
-    # Finds total available hours for employee
-    assignments = EmployeeInProject.where(user_id: @assignment.user_id)
-    total_assigned = 0
-    assignments.each do |assignment|
-      total_assigned += assignment.assignment_hours
-    end
-    available_hours = @assignment.user.available_hours - total_assigned
-
-    # If employee is being assigned more than possible, cancels and gives a warning
-    if @assignment.assignment_hours > available_hours
+    # If employee is being assigned more hours that their availability, cancels and gives a warning
+    if @assignment.assignment_hours > @assignment.user.availability
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
     elsif @assignment.save
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
