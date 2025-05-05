@@ -23,12 +23,16 @@ class TimesheetsController < ApplicationController
       @weekly_total = Timesheet.total_per_week(monday)
 
       usertimesheets = Timesheet.where(user: current_user)
+      @fullname = "#{current_user.first_name} #{current_user.last_name}"
+      @email = current_user.email
 
       if params[:user].present?
         #TODO account for errors
         #TODO only managers and hr should be able to view other peoples' timesheets
         other_user = User.find_by(id: params[:user])
         usertimesheets = Timesheet.where(user: other_user)
+        @fullname = "#{other_user.first_name} #{other_user.last_name}"
+        @email = other_user.email
       end
 
       d1timesheets = usertimesheets.where(date: monday)

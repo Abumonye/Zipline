@@ -1,7 +1,6 @@
 .card
   .card-header.d-flex.align-items-center
-    %span Listing Timesheet
-
+    %span= "Listing Timesheet for #{@fullname}, #{@email}"
 
   .card-header.d-flex.align-items-center
     %span Weeks
@@ -16,13 +15,11 @@
       %thead
         %tr
           %th Time spent
-          %th User(temp)
           %th Name
       %tbody
         - @timesheets[i].each do |timesheet|
           %tr
             %td= timesheet.time_spent
-            %td= timesheet.user.try(:email)
             %td= "#{timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)}#{timesheet.project_in_timesheet.try(:ziipline_project).try(:project_name)}"
             %td
               .btn-toolbar.float-end
