@@ -66,7 +66,7 @@ class EmployeeInProjectsController < ApplicationController
     assignments.each do |assignment|
       total_assigned += assignment.assignment_hours
     end
-    available_hours = User.find(@assignment.user_id).available_hours - total_assigned
+    available_hours = @assignment.user.available_hours - total_assigned
 
     # If employee is being assigned more than possible, cancels and gives a warning
     if @assignment.assignment_hours > available_hours
