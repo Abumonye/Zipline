@@ -5,8 +5,8 @@
   .card-header.d-flex.align-items-center
     %span Weeks
 
-    = link_to 'Next Week' , timesheets_path(date: (@start_date + 7)), class: 'btn btn-outline-secondary ms-auto'
-    = link_to 'Prev Week' , timesheets_path(date: (@start_date - 7)), class: 'btn btn-outline-secondary ms-auto'
+    = link_to 'Next Week' , timesheets_path(date: (@start_date + 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
+    = link_to 'Prev Week' , timesheets_path(date: (@start_date - 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
 
   - 5.times do |i|
     %h1= "#{display_date(@start_date + i)} - total: #{Timesheet.total_per_day(@start_date + i)}"
