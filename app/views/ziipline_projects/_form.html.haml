@@ -8,7 +8,8 @@
     = f.input :project_status, collection: ["planned", "in_progress", "complete"], wrapper_html: { class: 'mb-3' }
     = f.input :budget_available, wrapper_html: { class: 'mb-3' }
     = f.input :budget_used, wrapper_html: { class: 'mb-3' }
-    = f.input :manager_id, wrapper_html: { class: 'mb-3' }
+    = f.label "Select Manager"
+    = f.select :manager_id, User.where(access: "manager").map { |manager| [ (manager.first_name + " " + manager.last_name), manager.id]}, wrapper_html: { class: 'mb-3' }
     = f.association :client, wrapper_html: { class: 'mb-3' }
     = link_to 'Create Client', new_client_path, class: 'btn btn-outline-secondary ms-auto'
 

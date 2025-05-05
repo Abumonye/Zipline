@@ -58,7 +58,7 @@ class EmployeeInProjectsController < ApplicationController
     available_hours = User.find(@assignment.user_id).available_hours - total_used
 
     if @assignment.assignment_hours > available_hours
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Incorrect assignment hours inputted."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
     elsif @assignment.save
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
     else

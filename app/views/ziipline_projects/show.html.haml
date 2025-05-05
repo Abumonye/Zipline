@@ -1,8 +1,10 @@
 .row.justify-content-center
   .col-sm-8.col-lg-6
     .card
-      .card-header
+      .card-header.d-flex
         Ziipline Project details
+        %span
+        = link_to 'Employee Assignments', employee_in_projects_path(project_id: @ziipline_project.id), class: 'btn btn-outline-secondary btn-sm ms-auto'
       .card-body
         %dl.row.mb-0
           %dt.col-md-3 Project name:
@@ -20,11 +22,10 @@
           %dt.col-md-3 Budget used:
           %dd.col-md-9= @ziipline_project.budget_used
           %dt.col-md-3 Manager:
-          %dd.col-md-9= @ziipline_project.manager_name
+          %dd.col-md-9= User.find(@ziipline_project.manager_id).first_name + " " + User.find(@ziipline_project.manager_id).last_name
           %dt.col-md-3 Client:
-          %dd.col-md-9= @ziipline_project.client_name
+          %dd.col-md-9= Client.find(@ziipline_project.client_id).name
 
       .card-footer.d-flex
         = link_to 'Edit', edit_ziipline_project_path(@ziipline_project), class: 'btn btn-link'
-        = link_to 'Employee Assignments', employee_in_projects_path(project_id: @ziipline_project.id), class: 'btn btn-link'
         = link_to 'Back', ziipline_projects_path, class: 'btn btn-link ms-auto'
