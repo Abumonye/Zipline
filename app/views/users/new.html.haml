@@ -1,0 +1,25 @@
+%h1 New User
+
+= form_with model: @user, url: users_path, local: true do |form|
+  .field
+    = form.label :name
+    = form.text_field :name
+
+  .field
+    = form.label :email
+    = form.email_field :email
+
+  .field
+    = form.label :password
+    = form.password_field :password
+
+  .field
+    = form.label :password_confirmation
+    = form.password_field :password_confirmation
+
+  .field
+    = form.label :roles_id, "Role"
+    = form.select :roles_id, options_from_collection_for_select(Role.all, :id, :name)
+
+  .actions
+    = form.submit "Create User", class: "btn btn-primary"
