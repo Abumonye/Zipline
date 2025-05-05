@@ -27,8 +27,8 @@
           %td= ziipline_project.project_status
           %td= ziipline_project.budget_available
           %td= ziipline_project.budget_used
-          %td= ziipline_project.manager_name
-          %td= ziipline_project.client_name
+          %td= User.find(ziipline_project.manager_id).first_name + " " + User.find(ziipline_project.manager_id).last_name
+          %td= Client.find(ziipline_project.client_id).name
           %td
             .btn-toolbar.float-end
               = link_to 'Show', ziipline_project, class: 'btn btn-outline-secondary btn-sm'
