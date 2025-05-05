@@ -50,7 +50,7 @@ class Timesheet < ApplicationRecord
       elsif t.project_in_timesheet.present?
         #TODO likewise remove the project in ...
         if per_project[t.project_in_timesheet.ziipline_project.project_name].present?
-          per_project[t.project_in_timesheet.ziipline_project.project_name] = per_project[project_in_timesheet.ziipline_project.project_name] + t.time_spent
+          per_project[t.project_in_timesheet.ziipline_project.project_name] = per_project[t.project_in_timesheet.ziipline_project.project_name] + t.time_spent
         else
           per_project[t.project_in_timesheet.ziipline_project.project_name] = t.time_spent
         end
