@@ -54,6 +54,13 @@
                   %i.bi-graph-up
                   Utilisation
                   &nbsp;
+                  
+              - if current_user.role&.name&.downcase == "admin"
+                .nav-item
+                = link_to users_path, class: 'nav-link' do
+                  %i.bi-people
+                  Employees
+                  &nbsp;
 
             %nav.navbar-nav.ms-auto.fw-bold
               = current_user.first_name + " " + current_user.last_name if user_signed_in?
