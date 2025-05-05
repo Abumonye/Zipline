@@ -58,6 +58,14 @@ class User < ApplicationRecord
     return User.find_by(email: data['email'])
   end
 
+  def active_for_authentication?
+    super && active?
+  end
+  
+  def inactive_message
+    active? ? super : :inactive
+  end
+
   def admin?
     access == "admin"
   end
