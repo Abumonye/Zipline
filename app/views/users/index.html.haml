@@ -1,0 +1,25 @@
+.card
+  .card-header.d-flex.align-items-center
+    %span Listing Users
+
+  %table.table
+    %thead
+      %tr
+        %th Name
+        %th Email
+        %th Role
+        %th Status
+        %th Actions
+    %tbody
+      - @users.each do |user|
+        %tr
+          %td= "#{user.first_name} #{user.last_name}".strip
+          %td= user.email
+          %td= user.role&.name || "No Role Assigned"
+          %td= user.active? ? "Active" : "Inactive"
+          %td
+            .btn-toolbar.float-end
+            = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-primary btn-sm me-1'
+            = link_to 'Edit Role', edit_user_role_path(user), class: 'btn btn-outline-secondary btn-sm'
+            = link_to(user.active? ? 'Deactivate' : 'Activate', toggle_status_user_path(user), method: :patch, data: { confirm: "Are you sure you want to change this user's status?" }, class: 'btn btn-outline-danger btn-sm ms-1')
+

@@ -123,6 +123,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_05_054047) do
     t.integer "available_hours"
     t.string "access", default: "user"
     t.bigint "roles_id"
+    t.boolean "active", default: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["roles_id"], name: "index_users_on_roles_id"

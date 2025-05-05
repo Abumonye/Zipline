@@ -4,6 +4,7 @@
 #
 #  id                     :bigint           not null, primary key
 #  access                 :string           default("user")
+#  active                 :boolean          default(TRUE)
 #  available_hours        :integer
 #  current_sign_in_at     :datetime
 #  current_sign_in_ip     :string
