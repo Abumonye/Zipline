@@ -54,23 +54,26 @@ class RolesController < ApplicationController
   # POST /roles
   def create
     @role = Role.new(role_params)
-    @role_name = @role.name
-    @role_id = @role.id
-    @role_email = @role_name + "@placeholder.com"
     
     if @role.save
+      # Creates a placeholder user, so that when assigning employees a placeholder can be used if a final employee isn't decided yet
+      @role_name = @role.name
+      @role_email = @role_name + "@placeholder.com"
+      @role_id = @role.id
       @role_user = User.new(
         email: @role_email,
-        password: @role_name, 
-        password_confirmation: @role_name,
+        password: "Role_User", 
+        password_confirmation: "Role_User",
         roles_id: @role_id,
         first_name: @role_name,
         last_name: 'PLACEHOLDER',
         available_hours: 100000
       )
-      @role_user.save
-
-      redirect_to @role, notice: "Role was successfully created."
+      if @role_user.save
+        redirect_to @role, notice: "Role was successfully created."
+      else
+        render :new, status: :unprocessable_entity
+      end
     else
       render :new, status: :unprocessable_entity
     end
