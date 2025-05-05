@@ -4,7 +4,31 @@ class ClientsController < ApplicationController
 
   # GET /clients
   def index
-    @clients = Client.all
+    @show = params[:show]
+
+    if @show == "All"
+      @clients = Client.all
+    elsif @show == "MyCurrent"
+      if current_user.access == "manager"
+        @my_projects = ZiiplineProject.where(manager_id: current_user.id)
+        @my_projects = @my_projects.where.not(project_status: "complete")
+      else
+        @my_assignments = EmployeeInProject.where(user_id: current_user.id)
+        @my_projects = []
+        @my_assignments.each do |assignment|
+          if assignment.ziipline_project.project_status != "complete"
+            @my_projects.push(assignment.ziipline_project)
+          end
+        end
+      end
+
+      @clients = []
+      @my_projects.each do |project|
+        @clients.push(project.client)
+      end
+    else
+      @clients = Client.all
+    end
   end
 
   # GET /clients/1
