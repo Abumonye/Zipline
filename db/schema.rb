@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_05_01_124001) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_05_054047) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -60,6 +60,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_05_01_124001) do
     t.string "task_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "placeholder_in_projects", force: :cascade do |t|
+    t.bigint "role_id"
+    t.bigint "ziipline_project_id"
+    t.integer "assignment_hours"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["role_id"], name: "index_placeholder_in_projects_on_role_id"
+    t.index ["ziipline_project_id"], name: "index_placeholder_in_projects_on_ziipline_project_id"
   end
 
   create_table "project_in_timesheets", force: :cascade do |t|

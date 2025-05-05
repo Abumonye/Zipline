@@ -13,10 +13,11 @@
         %table.table
           %thead
             %tr
-              %th Name
+              %th Project Name
               %th Status
               %th 
-                = link_to 'New Project', new_ziipline_project_path, class: 'btn btn-outline-secondary ms-auto'
+                - if can?(:manage, ZiiplineProject)
+                  = link_to 'New Project', new_ziipline_project_path, class: 'btn btn-outline-secondary ms-auto'
           %tbody
             - @projects.each do |project|
               %tr
@@ -26,5 +27,6 @@
                   .btn-toolbar.float-end
                     = link_to 'Show', project, class: 'btn btn-outline-secondary btn-sm'
       .card-footer.d-flex
-        = link_to 'Edit', edit_client_path(@client), class: 'btn btn-link'
-        = link_to 'Back', clients_path, class: 'btn btn-link ms-auto'
+        - if can?(:manage, Client)
+          = link_to 'Edit', edit_client_path(@client), class: 'btn btn-link'
+        = link_to 'Back to Client List', clients_path(show: "All"), class: 'btn btn-link ms-auto'

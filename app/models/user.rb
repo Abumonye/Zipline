@@ -72,4 +72,41 @@ class User < ApplicationRecord
   def executive?
     access == "executive"
   end
+
+  def list_projects(current_projects)
+    if access == "manager"
+      projects = ZiiplineProject.where(manager_id: id)
+      if current_projects
+        projects = projects.where.not(project_status: "complete")
+      end
+    elsif (access == "user") || (access == "employee")
+      assignments = EmployeeInProject.where(user_id: id)
+      projects = []
+      assignments.each do |assignment|
+        unless (assignment.ziipline_project.project_status == "complete") && current_projects
+          projects.push(assignment.ziipline_project)
+        end
+      end
+    end
+    return projects
+  end
+
+  def list_clients(current_projects)
+    projects = list_projects(current_projects)
+    clients = []
+    projects.each do |project|
+      clients.push(project.client) unless clients.include?(project.client)
+    end
+    return clients
+  end
+
+  def availability
+    assignments = EmployeeInProject.where(user_id: id)
+    total_assigned = 0
+    assignments.each do |assignment|
+      total_assigned += assignment.assignment_hours
+    end
+    return available_hours - total_assigned
+  end
+
 end

@@ -1,8 +1,17 @@
 .card
   .card-header.d-flex.align-items-center
-    %span Listing Clients
-    
-    = link_to 'New Client', new_client_path, class: 'btn btn-outline-secondary ms-auto'
+    - if @show != "MyCurrent"
+      %span Listing All Clients
+    - if @show == "MyCurrent"
+      %span Listing My Current Clients
+
+    - if @show != "All"
+      = link_to "View All Clients", clients_path(show: "All"), class: 'btn btn-outline-secondary ms-auto'
+    - if @show != "MyCurrent"
+      = link_to "View My Current Clients", clients_path(show: "MyCurrent"), class: 'btn btn-outline-secondary ms-auto'
+
+    - if can?(:manage, Client)
+      = link_to 'New Client', new_client_path, class: 'btn btn-outline-secondary ms-auto'
     
 
   %table.table
@@ -10,15 +19,17 @@
       %tr
         %th Name
         %th Description
-        %th Number of Projects
+        %th Total Number of Projects
+        %th Number of Current Projects
     %tbody
       - @clients.each do |client|
         %tr
           %td= client.name
           %td= client.description
           %td= ZiiplineProject.where(client_id: client.id).count
+          %td= ZiiplineProject.where(client_id: client.id).where.not(project_status: "complete").count
           %td
             .btn-toolbar.float-end
               = link_to 'Show', client, class: 'btn btn-outline-secondary btn-sm'
-              = link_to 'Edit', edit_client_path(client), class: 'btn btn-outline-secondary ms-1 btn-sm'
-              = link_to 'Destroy', client, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+              - if can?(:manage, Client)
+                = link_to 'Edit', edit_client_path(client), class: 'btn btn-outline-secondary ms-1 btn-sm'

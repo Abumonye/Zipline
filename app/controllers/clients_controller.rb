@@ -1,14 +1,25 @@
 class ClientsController < ApplicationController
   before_action :set_client, only: %i[ show edit update destroy ]
+  before_action :authorize_manager!, only: %i[new create edit update destroy]
+
+  authorize_resource
 
   # GET /clients
   def index
-    @clients = Client.all
+    @show = params[:show]
+
+    # Filters view by all clients or clients that a user is currently assigned to
+    if @show == "MyCurrent"
+      @clients = current_user.list_clients(true)
+    else
+      # Also used a catch all for if the parameter is incorrect
+      @clients = Client.all
+    end
   end
 
   # GET /clients/1
   def show
-    @projects = ZiiplineProject.where(client_id: params[:id]) if params[:id].present?
+    @projects = ZiiplineProject.where(client_id: params[:id])
   end
 
   # GET /clients/new
@@ -57,4 +68,11 @@ class ClientsController < ApplicationController
     def client_params
       params.require(:client).permit(:name, :description)
     end
+
+    # Used to only allow managers to do management jobs
+    def authorize_manager!
+      unless current_user.access == "manager"
+        redirect_to clients_path, alert: "You are not authorized to perform this action."
+      end
+    end    
 end

@@ -36,9 +36,24 @@ FactoryBot.define do
     sequence(:email) { |n| "user#{n}@example.com" }
     password { 'Password1234' }
     password_confirmation { password }
+    first_name { "first" }
+    last_name { "last" }
+    available_hours { 20 }
+
+    trait :manager do
+      access { 'manager' }
+    end
+
+  end
+
+=begin
+  factory :user do
+    sequence(:email) { |n| "user#{n}@example.com" }
+    password { 'Password1234' }
+    password_confirmation { password }
     first_name { Faker::Name.first_name }
     last_name { Faker::Name.last_name }
-    available_hours { rand(20..40) }
+    available_hours { 20 }
     access { 'user' }
     association :role, factory: :role, strategy: :build
 
@@ -76,4 +91,5 @@ FactoryBot.define do
       available_hours { 10..30 }
     end
   end
+=end
 end

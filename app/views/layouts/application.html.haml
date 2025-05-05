@@ -39,15 +39,16 @@
                   Projects
                   &nbsp;
               .nav-item
-                = link_to clients_path, class: 'nav-link' do
+                = link_to clients_path(show: "All"), class: 'nav-link' do
                   %i.bi-people-fill
                   Clients
                   &nbsp;
-              .nav-item
-                = link_to roles_path, class: 'nav-link' do
-                  %i.bi-currency-pound
-                  Roles and Charge Rates
-                  &nbsp;
+              - if current_user.access == "manager"
+                .nav-item
+                  = link_to roles_path, class: 'nav-link' do
+                    %i.bi-currency-pound
+                    Roles and Charge Rates
+                    &nbsp;
               .nav-item
                 = link_to utilisation_employee_path(current_user.id), class: 'nav-link' do
                   %i.bi-graph-up
