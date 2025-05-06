@@ -15,6 +15,9 @@ class UsersController < ApplicationController
     # POST /users
     def create
       @user = User.new(user_params)
+      if @user.available_hours == nil
+        @user.available_hours = 0
+      end
       if @user.save
         redirect_to users_path, notice: "User was successfully created."
       else
@@ -29,6 +32,9 @@ class UsersController < ApplicationController
     def update
       @user = User.find(params[:id])
       if @user.update(user_params)
+        if @user.available_hours == nil
+          @user.update(available_hours: 0)
+        end
         redirect_to users_path, notice: "User details were successfully updated."
       else
         render :edit, status: :unprocessable_entity
@@ -56,7 +62,7 @@ class UsersController < ApplicationController
     end
 
     def user_params
-      params.require(:user).permit(:first_name, :last_name, :email, :password, :password_confirmation, :roles_id)
+      params.require(:user).permit(:first_name, :last_name, :email, :password, :password_confirmation, :roles_id, :access, :available_hours)
     end
   end
   

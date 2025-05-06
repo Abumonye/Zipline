@@ -34,5 +34,6 @@
             %dd
 
       .card-footer.d-flex
-        = link_to 'Edit', edit_ziipline_project_path(@ziipline_project), class: 'btn btn-link'
+        - if can?(:manage, ZiiplineProject)
+          = link_to 'Edit', edit_ziipline_project_path(@ziipline_project), class: 'btn btn-link'
         = link_to 'Back To Project List', ziipline_projects_path(show: "All"), class: 'btn btn-link ms-auto'

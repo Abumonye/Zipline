@@ -24,16 +24,18 @@ class Role < ApplicationRecord
     employees.each do |employee|
       employee_numbers += 1
 
-      total_hours += employee.available_hours
+      if employee.available_hours != nil
+        total_hours += employee.available_hours
 
-      # Calculates how much an employee is currently assigned
-      # Then subtracts that from their total available hours to find their current availability
-      current_assignments = EmployeeInProject.where(user_id: employee.id)
-      total_assigned = 0
-      current_assignments.each do |assignment|
-        total_assigned += assignment.assignment_hours
+        # Calculates how much an employee is currently assigned
+        # Then subtracts that from their total available hours to find their current availability
+        current_assignments = EmployeeInProject.where(user_id: employee.id)
+        total_assigned = 0
+        current_assignments.each do |assignment|
+          total_assigned += assignment.assignment_hours
+        end
+        available_hours += employee.available_hours - total_assigned
       end
-      available_hours += employee.available_hours - total_assigned
     end
     return employee_numbers, total_hours, available_hours
   end
