@@ -56,7 +56,11 @@ class UsersController < ApplicationController
     end
 
     def user_params
-      params.require(:user).permit(:first_name, :last_name, :email, :password, :password_confirmation, :roles_id)
+      permitted = [:first_name, :last_name, :email]
+      if params[:user][:password].present?
+        permitted += [:password, :password_confirmation]
+      end
+      params.require(:user).permit(permitted)
     end
   end
   

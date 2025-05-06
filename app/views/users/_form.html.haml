@@ -10,19 +10,18 @@
   .field
     = form.label :email
     = form.email_field :email
-
-  - if action_name == 'new'
+    
+  - if action_name == 'new' || action_name == 'edit'
     .field
       = form.label :password
-      = form.password_field :password
+      = form.password_field :password, autocomplete: "new-password"
 
     .field
       = form.label :password_confirmation
-      = form.password_field :password_confirmation
+      = form.password_field :password_confirmation, autocomplete: "new-password"
 
-  .field
-    = form.label :roles_id, "Role"
-    = form.select :roles_id, options_from_collection_for_select(Role.all, :id, :name, @user.roles_id)
+    %small.text-muted Leave blank to keep current password.
+
 
   .actions
     = form.submit class: "btn btn-primary"
