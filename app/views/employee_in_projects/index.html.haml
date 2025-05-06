@@ -16,6 +16,7 @@
         %th Role
         %th Assignment Level
         %th Assignment Hours
+        %th End Date
         %th
     %tbody
       - @assigned_employees.each do |employee|
@@ -25,6 +26,7 @@
           %td= employee.user.role.name
           %td= employee.assignment_level
           %td= employee.assignment_hours
+          %td= employee.end_date
           %td
             .btn-toolbar.float-end
               - if can?(:manage, EmployeeInProject)

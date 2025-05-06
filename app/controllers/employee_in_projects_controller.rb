@@ -10,6 +10,14 @@ class EmployeeInProjectsController < ApplicationController
     @project = ZiiplineProject.find(@project_id)
     @project_name = @project.project_name
     @assigned_employees = EmployeeInProject.where(ziipline_project_id: @project_id) if @project_id.present?
+    @assigned_employees.each do |assignment|
+      if (assignment.end_date != nil) && (assignment.end_date < Date.today)
+        @assigned_employees = @assigned_employees.where.not(user_id: assignment.user_id)
+        name = assignment.user.first_name + " " + assignment.user.last_name
+        assignment.destroy
+        flash.notice = "Removed " + name + " because their end date has passed"
+      end
+    end
     @assigned_placeholders = PlaceholderInProject.where(ziipline_project_id: @project_id) if @project_id.present?
   end
 
@@ -31,6 +39,8 @@ class EmployeeInProjectsController < ApplicationController
     # If employee is being assigned more hours that their availability, cancels and gives a warning
     if (@assignment.assignment_hours == nil) || (@assignment.assignment_level == "")
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Form incomplete."
+    elsif @assignment.end_date < Date.today
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Selected End Date Has Already Passed."
     elsif @assignment.assignment_hours > @assignment.user.availability
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
     elsif @assignment.save
@@ -68,7 +78,7 @@ class EmployeeInProjectsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def employee_in_project_params
-      params.require(:employee_in_project).permit(:assignment_hours, :assignment_level, :user_id, :ziipline_project_id)
+      params.require(:employee_in_project).permit(:assignment_hours, :assignment_level, :user_id, :ziipline_project_id, :end_date)
     end
 
     # Used to only allow managers to do management tasks
