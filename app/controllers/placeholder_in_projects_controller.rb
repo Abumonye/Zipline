@@ -39,20 +39,28 @@ class PlaceholderInProjectsController < ApplicationController
   def create
     @placeholder_in_project = PlaceholderInProject.new(placeholder_in_project_params)
 
-    if @placeholder_in_project.save
+    if @placeholder_in_project.assignment_hours <= 0
+      redirect_to employee_in_projects_path(project_id: @placeholder_in_project.ziipline_project_id), alert: "Failure - Invalid hours assigned."
+    elsif @placeholder_in_project.save
       redirect_to employee_in_projects_path(project_id: @placeholder_in_project.ziipline_project_id), notice: "Placeholder was successfully assigned."
     else
-      redirect_to employee_in_projects_path(project_id: @placeholder_in_project.ziipline_project_id), alert: "Incomplete Data Entered."
+      redirect_to employee_in_projects_path(project_id: @placeholder_in_project.ziipline_project_id), alert: "Failure - Incomplete Data Entered."
     end
   end
 
   # PATCH/PUT /placeholder_in_projects/1
   def update
     @placeholder = PlaceholderInProject.find(params[:id])
+    old_hours = @placeholder.assignment_hours
     if @placeholder.update(placeholder_in_project_params)
-      redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), notice: "Placeholder was successfully edited."
-    else
-      redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), alert: "Invalid Edit."
+      if @placeholder.assignment_hours <= 0
+        @placeholder.update(assignment_hours: old_hours)
+        redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), alert: "Failure - Invalid hours assigned."
+      else
+        redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), notice: "Placeholder was successfully edited."
+      end
+      else
+      redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), alert: "Failure - Invalid Edit."
     end
   end
 
@@ -78,7 +86,7 @@ class PlaceholderInProjectsController < ApplicationController
     # Used to only allow managers to do management tasks
     def authorize_manager!
       unless current_user.access == "manager"
-        redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "You are not authorized to perform this action."
+        redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "Failure - You are not authorized to perform this action."
       end
     end   
 end

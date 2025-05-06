@@ -38,11 +38,13 @@ class EmployeeInProjectsController < ApplicationController
 
     # If employee is being assigned more hours that their availability, cancels and gives a warning
     if (@assignment.assignment_hours == nil) || (@assignment.assignment_level == "")
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Form incomplete."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Form incomplete."
     elsif @assignment.end_date < Date.today
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Selected End Date Has Already Passed."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected End Date Has Already Passed."
+    elsif @assignment.assignment_hours <= 0
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid hours assigned."
     elsif @assignment.assignment_hours > @assignment.user.availability
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid assignment hours inputted."
     elsif @assignment.save
       placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours)
       if placeholder_change
@@ -71,10 +73,13 @@ class EmployeeInProjectsController < ApplicationController
     if @assignment.update(employee_in_project_params)
       if @assignment.end_date < Date.today
         @assignment.update(end_date: old_end_date)
-        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Selected End Date Has Already Passed."
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected End Date Has Already Passed."
+      elsif @assignment.assignment_hours <= 0
+        @assignment.update(assignment_hours: old_hours)
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid hours assigned."
       elsif (@assignment.assignment_hours - old_hours) > employee_availability
         @assignment.update(assignment_hours: old_hours)
-        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Too many hours assigned."
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Too many hours assigned."
       else
         placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours - old_hours)
         if placeholder_change
@@ -84,7 +89,7 @@ class EmployeeInProjectsController < ApplicationController
         end
       end
     else
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid Edit."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid Edit."
     end
   end
 
@@ -110,7 +115,7 @@ class EmployeeInProjectsController < ApplicationController
     # Used to only allow managers to do management tasks
     def authorize_manager!
       unless current_user.access == "manager"
-        redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "You are not authorized to perform this action."
+        redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "Failure - You are not authorized to perform this action."
       end
     end   
 end
