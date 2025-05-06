@@ -1,6 +1,8 @@
 require 'csv'
 
 class CsvController < ApplicationController
+  before_action :authorize_admin_finance!
+
   # GET /export/csv
   def export
     period_days = params[:days]&.to_i || 30
@@ -17,4 +19,11 @@ class CsvController < ApplicationController
       end
     end
   end
+
+  private
+    def authorize_admin_finance!
+      unless (current_user.access == "admin") || (current_user.access == "finance")
+        redirect_to root_path(), alert: "Failure - You are not authorized to perform this action."
+      end
+    end
 end
