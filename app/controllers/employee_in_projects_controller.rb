@@ -34,8 +34,13 @@ class EmployeeInProjectsController < ApplicationController
     elsif @assignment.assignment_hours > @assignment.user.availability
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
     elsif @assignment.save
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
-    else
+      placeholder_change = @assignment.decrease_placeholder
+      if placeholder_change
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned and placeholder reduced accordingly."
+      else
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
+      end
+      else
       render :new, status: :unprocessable_entity
     end
   end

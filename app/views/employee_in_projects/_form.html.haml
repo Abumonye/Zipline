@@ -1,6 +1,8 @@
 -# frozen_string_literal: true
 = simple_form_for(@assignment) do |f|
   .card-body
+    = f.label "Select Employee"
+    %br
     = f.select :user_id, @available_employees.collect { |employee, hours| [ (employee.first_name + " " + employee.last_name + "   ||  Role: " + (employee.role.name) + "  ||  Available Hours: " + hours), employee.id ] }
     = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
     = f.input :assignment_level, label: "Assignment Level (Small Text Summary)", wrapper_html: { class: 'mb-3' }

@@ -23,6 +23,7 @@ class EmployeeInProject < ApplicationRecord
 
   def list_of_available_employees_and_hours(project_id)
     available_employees = User.where.not(access: "manager")
+    available_employees = available_employees.where.not(access: "admin")
 
     # Filters out employees already used in project being assigned to
     used_employees = EmployeeInProject.where(ziipline_project_id: project_id)
@@ -44,6 +45,21 @@ class EmployeeInProject < ApplicationRecord
     end
 
     return available_employees.zip(hours)
+  end
+
+  def decrease_placeholder
+    role_id = user.roles_id
+    placeholder = PlaceholderInProject.find_by(role_id: role_id, ziipline_project_id: ziipline_project_id)
+    if placeholder != nil
+      if placeholder.assignment_hours <= assignment_hours
+        placeholder.destroy
+      else
+        new_hours = placeholder.assignment_hours - assignment_hours
+        placeholder.update(assignment_hours: new_hours)
+      end
+      return true
+    end
+    return false
   end
 
 end
