@@ -5,11 +5,15 @@ class ZiiplineProjectsController < ApplicationController
 
   # GET /ziipline_projects
   def index
-    @ziipline_projects = if current_user.access == "manager"
-                           ZiiplineProject.all
-                         else
-                           ZiiplineProject.all  # This will be changed later to filter for just "assigned" projects
-                         end
+    @show = params[:show]
+
+    # Filters view by all projects or projects that a user is currently assigned to
+    if @show == "MyCurrent"
+      @ziipline_projects = current_user.list_projects(true)
+    else
+      # Also used a catch all for if the parameter is incorrect
+      @ziipline_projects = ZiiplineProject.all
+    end
   end
   
 

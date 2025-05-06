@@ -1,0 +1,5 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header= "Editing Assignment - " + @assignment.user.first_name + " " + @assignment.user.last_name
+      = render 'editform'

@@ -1,12 +1,31 @@
+- append_javascript_pack_tag('assignment')
 -# frozen_string_literal: true
 = simple_form_for(@assignment) do |f|
   .card-body
-    = f.select :user_id, @available_employees.collect { |employee, hours| [ (employee.first_name + " " + employee.last_name + "   ||  Role: " + (Role.find(employee.roles_id).name) + "  ||  Available Hours: " + hours), employee.id ] }
-    = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
-    = f.input :assignment_level, label: "Assignment Level (Small Text Summary)", wrapper_html: { class: 'mb-3' }
-    = f.hidden_field :ziipline_project_id, value: @project_id
+    - if @available_employees.count > 0
+      = f.label "Select Employee"
+      %br
+      = f.select :user_id, @available_employees.collect { |employee, hours| [ (employee.first_name + " " + employee.last_name + "   ||  Role: " + (employee.role.name) + "  ||  Available Hours: " + hours), employee.id ] }
+      = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
+      = f.input :assignment_level, label: "Assignment Level (Small Text Summary)", wrapper_html: { class: 'mb-3' }
+      = f.hidden_field :ziipline_project_id, value: @project_id
+
+      %label{:for => "no_end"} 
+      %input#no_end{:type => "radio", :name => "log_type", :value => "no_end" , :checked => "checked"} No End Date 
+      %label{:for => "set_end"} 
+      %input#set_end{:type => "radio", :name => "log_type", :value => "set_end"} Set End Date  
+
+      #no_end_fields
+        = f.hidden_field :end_date, value: nil
+
+      #set_end_fields
+        = f.date_select :end_date, wrapper_html: { class: 'mb-3' }
+
+    - if @available_employees.count == 0
+      = f.label "No available employees to assign"
 
   .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Save
+    - if @available_employees.count > 0
+      %button.btn.btn-primary{ type: 'submit' }
+        Save
     = link_to 'Back', employee_in_projects_path(project_id: @project_id), class: 'btn btn-link ms-auto'

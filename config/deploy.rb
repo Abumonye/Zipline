@@ -1,7 +1,7 @@
 ## Application configuration
 set :application,             'Project'
 set :branch,                  -> { fetch(:stage) }
-set :repo_url,                ''
+set :repo_url,    'git@git.shefcompsci.org.uk:com3420-2024-25/team29/project.git'
 set :linked_files,            fetch(:linked_files,  fetch(:env_links, [])).push('config/credentials.yml.enc', 'config/database.yml', 'config/master.key')
 set :linked_dirs,             fetch(:linked_dirs, []).push('log', 'tmp/pids', 'public/packs', 'node_modules', 'storage')
 
@@ -13,6 +13,10 @@ set :rvm_path,                    '/usr/local/rvm'
 # Currently Passenger is installed against the 'default' Ruby version
 # This may change in future, but can be customised here
 set :passenger_rvm_ruby_version,  'default'
+
+# Google sign in secrets
+set google_client_id: Rails.application.credentials.dig(:google, :client_id)
+set google_client_secret: Rails.application.credentials.dig(:google, :client_secret)
 
 ## Capistrano configuration
 set :log_level,     :info

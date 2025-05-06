@@ -1,6 +1,6 @@
 class EmployeeInProjectsController < ApplicationController
   before_action :set_employee_in_project, only: %i[ show edit update destroy ]
-  before_action :authorize_manager!, only: %i[new create edit update destroy]
+  before_action :authorize_manager_admin!, only: %i[new create edit update destroy]
 
   authorize_resource
 
@@ -10,6 +10,14 @@ class EmployeeInProjectsController < ApplicationController
     @project = ZiiplineProject.find(@project_id)
     @project_name = @project.project_name
     @assigned_employees = EmployeeInProject.where(ziipline_project_id: @project_id) if @project_id.present?
+    @assigned_employees.each do |assignment|
+      if (assignment.end_date != nil) && (assignment.end_date < Date.today)
+        @assigned_employees = @assigned_employees.where.not(user_id: assignment.user_id)
+        name = assignment.user.first_name + " " + assignment.user.last_name
+        assignment.destroy
+        flash.notice = "Removed " + name + " because their end date has passed"
+      end
+    end
     @assigned_placeholders = PlaceholderInProject.where(ziipline_project_id: @project_id) if @project_id.present?
   end
 
@@ -27,22 +35,69 @@ class EmployeeInProjectsController < ApplicationController
 
   def create
     @assignment = EmployeeInProject.new(employee_in_project_params)
+    
+    if params[:log_type] == "no_end"
+      @assignment.end_date = nil
+    end
 
     # If employee is being assigned more hours that their availability, cancels and gives a warning
-    if @assignment.assignment_hours > @assignment.user.availability
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
+    if (@assignment.assignment_hours == nil) || (@assignment.assignment_level == "")
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Form incomplete."
+    elsif (@assignment.end_date != nil) && (@assignment.end_date < Date.today)
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected End Date Has Already Passed."
+    elsif @assignment.assignment_hours <= 0
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid hours assigned."
+    elsif @assignment.assignment_hours > @assignment.user.availability
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid assignment hours inputted."
     elsif @assignment.save
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
+      placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours)
+      if placeholder_change
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned and placeholder reduced accordingly."
+      else
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
+      end
     else
-      render :new, status: :unprocessable_entity
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Error"
     end
   end
 
   # Edit an employees assignment hours and level to given project
   def edit
+    @assignment = EmployeeInProject.find(params[:id])
+    @project_id = @assignment.ziipline_project_id
+    @max_hours = (@assignment.user.availability + @assignment.assignment_hours).to_s
   end
 
   def update
+    @assignment = EmployeeInProject.find(params[:id])
+    # Availability Checking And Updating Placeholder
+    old_end_date = @assignment.end_date
+    old_hours = @assignment.assignment_hours
+    employee_availability = @assignment.user.availability
+    if @assignment.update(employee_in_project_params)
+      if params[:log_type] == "no_end"
+        @assignment.update(end_date: nil)
+      end
+      if (@assignment.end_date != nil) && (@assignment.end_date < Date.today)
+        @assignment.update(end_date: old_end_date)
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected End Date Has Already Passed."
+      elsif @assignment.assignment_hours <= 0
+        @assignment.update(assignment_hours: old_hours)
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid hours assigned."
+      elsif (@assignment.assignment_hours - old_hours) > employee_availability
+        @assignment.update(assignment_hours: old_hours)
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Too many hours assigned."
+      else
+        placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours - old_hours)
+        if placeholder_change
+          redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned and placeholder changed accordingly."
+        else
+          redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
+        end
+      end
+    else
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid Edit."
+    end
   end
 
   # Unassign employee from project
@@ -61,13 +116,13 @@ class EmployeeInProjectsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def employee_in_project_params
-      params.require(:employee_in_project).permit(:assignment_hours, :assignment_level, :user_id, :ziipline_project_id)
+      params.require(:employee_in_project).permit(:assignment_hours, :assignment_level, :user_id, :ziipline_project_id, :end_date)
     end
 
     # Used to only allow managers to do management tasks
-    def authorize_manager!
-      unless current_user.access == "manager"
-        redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "You are not authorized to perform this action."
+    def authorize_manager_admin!
+      unless (current_user.access == "manager") || (current_user.access == "admin")
+        redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "Failure - You are not authorized to perform this action."
       end
     end   
 end

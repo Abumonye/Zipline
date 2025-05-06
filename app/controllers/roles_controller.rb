@@ -1,6 +1,6 @@
 class RolesController < ApplicationController
   before_action :set_role, only: %i[ show edit update destroy ]
-  before_action :authorize_manager!, only: %i[show new create edit update destroy]
+  before_action :authorize_manager_admin!, only: %i[show new create edit update destroy]
 
   authorize_resource
 
@@ -80,8 +80,8 @@ class RolesController < ApplicationController
     end
 
     # Used to only allow managers to do management tasks
-    def authorize_manager!
-      unless current_user.access == "manager"
+    def authorize_manager_admin!
+      unless (current_user.access == "manager") || (current_user.access == "admin")
         redirect_to roles_path, alert: "You are not authorized to perform this action."
       end
     end    

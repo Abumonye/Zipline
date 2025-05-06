@@ -5,6 +5,11 @@ class TimesheetsController < ApplicationController
     @timesheet = Timesheet.new
     @timesheet.build_internal_task_in_timesheet
     @timesheet.build_project_in_timesheet
+
+    if params[:date].present?
+      @timesheet.date = Date.parse(params[:date])
+    end
+
   end
 
   def index
@@ -14,6 +19,8 @@ class TimesheetsController < ApplicationController
 
     if params[:date].present?
       monday = get_monday(Date.parse(params[:date]))
+      
+      @weekly_total = Timesheet.total_per_week(monday)
 
       usertimesheets = Timesheet.where(user: current_user)
 
@@ -32,6 +39,7 @@ class TimesheetsController < ApplicationController
 
       @start_date = monday
       @timesheets = [d1timesheets, d2timesheets, d3timesheets,d4timesheets,d5timesheets]
+      # @per_project = Timesheet.total_per_project_per_week(monday)
     end
   end
 
@@ -78,9 +86,16 @@ class TimesheetsController < ApplicationController
 
   def update
 
-    #TODO. Switch from one to another should manually remove the other association
-
     if @timesheet.update(timesheet_params)
+
+      if params[:log_type] == "task"
+        @timesheet.project_in_timesheet.ziipline_project = nil
+        @timesheet.project_in_timesheet = nil
+      elsif params[:log_type] == "project"
+        @timesheet.internal_task_in_timesheet.internal_task = nil
+        @timesheet.internal_task_in_timesheet = nil
+      end
+
       redirect_to @timesheet, notice: "Timesheet was successfully updated.", status: :see_other
     else
       render :edit, status: :unprocessable_entity

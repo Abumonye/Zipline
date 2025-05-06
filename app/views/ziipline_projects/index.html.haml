@@ -1,8 +1,17 @@
 .card
   .card-header.d-flex.align-items-center
-    %span Listing Ziipline Projects
+    - if @show != "MyCurrent"
+      %span Listing All Projects
+    - if @show == "MyCurrent"
+      %span Listing My Current Projects
 
-    = link_to 'New Ziipline project', new_ziipline_project_path, class: 'btn btn-outline-secondary ms-auto'
+    - if @show != "All"
+      = link_to "View All Projects", ziipline_projects_path(show: "All"), class: 'btn btn-outline-secondary ms-auto'
+    - if @show != "MyCurrent"
+      = link_to "View My Current Projects", ziipline_projects_path(show: "MyCurrent"), class: 'btn btn-outline-secondary ms-auto'
+
+    - if current_user.access == "manager"
+      = link_to 'New Ziipline project', new_ziipline_project_path, class: 'btn btn-outline-secondary ms-auto'
 
   %table.table
     %thead
@@ -27,8 +36,14 @@
           %td= ziipline_project.project_status
           %td= ziipline_project.budget_available
           %td= ziipline_project.budget_used
-          %td= User.find(ziipline_project.manager_id).first_name + " " + User.find(ziipline_project.manager_id).last_name
-          %td= Client.find(ziipline_project.client_id).name
+          - if ziipline_project.manager_id != nil
+            %td= User.find(ziipline_project.manager_id).first_name + " " + User.find(ziipline_project.manager_id).last_name
+          - if ziipline_project.manager_id == nil
+            %td
+          - if ziipline_project.client_id != nil
+            %td= Client.find(ziipline_project.client_id).name
+          - if ziipline_project.client_id == nil
+            %td
           %td
             .btn-toolbar.float-end
               = link_to 'Show', ziipline_project, class: 'btn btn-outline-secondary btn-sm'

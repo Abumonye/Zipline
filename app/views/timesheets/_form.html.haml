@@ -23,4 +23,4 @@
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }
       Save
-    = link_to 'Back', timesheets_path, class: 'btn btn-link ms-auto'
+    = link_to 'Back', timesheets_path(date: params[:date], user: params[:user]), class: 'btn btn-link ms-auto'
