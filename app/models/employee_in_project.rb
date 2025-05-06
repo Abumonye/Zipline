@@ -48,14 +48,14 @@ class EmployeeInProject < ApplicationRecord
     return available_employees.zip(hours)
   end
 
-  def decrease_placeholder
+  def update_placeholder(change)
     role_id = user.roles_id
     placeholder = PlaceholderInProject.find_by(role_id: role_id, ziipline_project_id: ziipline_project_id)
     if placeholder != nil
-      if placeholder.assignment_hours <= assignment_hours
+      if placeholder.assignment_hours <= change
         placeholder.destroy
       else
-        new_hours = placeholder.assignment_hours - assignment_hours
+        new_hours = placeholder.assignment_hours - change
         placeholder.update(assignment_hours: new_hours)
       end
       return true

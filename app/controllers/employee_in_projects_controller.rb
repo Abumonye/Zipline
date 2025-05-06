@@ -44,22 +44,48 @@ class EmployeeInProjectsController < ApplicationController
     elsif @assignment.assignment_hours > @assignment.user.availability
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
     elsif @assignment.save
-      placeholder_change = @assignment.decrease_placeholder
+      placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours)
       if placeholder_change
         redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned and placeholder reduced accordingly."
       else
         redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
       end
-      else
+    else
       render :new, status: :unprocessable_entity
     end
   end
 
   # Edit an employees assignment hours and level to given project
   def edit
+    @assignment = EmployeeInProject.find(params[:id])
+    @project_id = @assignment.ziipline_project_id
+    @max_hours = (@assignment.user.availability + @assignment.assignment_hours).to_s
   end
 
   def update
+    @assignment = EmployeeInProject.find(params[:id])
+    # Availability Checking And Updating Placeholder
+    old_end_date = @assignment.end_date
+    old_hours = @assignment.assignment_hours
+    employee_availability = @assignment.user.availability
+    if @assignment.update(employee_in_project_params)
+      if @assignment.end_date < Date.today
+        @assignment.update(end_date: old_end_date)
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Selected End Date Has Already Passed."
+      elsif (@assignment.assignment_hours - old_hours) > employee_availability
+        @assignment.update(assignment_hours: old_hours)
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Too many hours assigned."
+      else
+        placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours - old_hours)
+        if placeholder_change
+          redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned and placeholder changed accordingly."
+        else
+          redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
+        end
+      end
+    else
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid Edit."
+    end
   end
 
   # Unassign employee from project

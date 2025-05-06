@@ -1,0 +1,14 @@
+-# frozen_string_literal: true
+= simple_form_for(@assignment) do |f|
+  .card-body
+    = f.input :assignment_hours, label: "Assignment Hours  (Max Possible: " + @max_hours + ")", wrapper_html: { class: 'mb-3' }
+    = f.input :assignment_level, label: "Assignment Level (Small Text Summary)", wrapper_html: { class: 'mb-3' }
+    = f.label "Assignment End Date"
+    %br
+    = f.date_select :end_date, wrapper_html: { class: 'mb-3' }
+    = f.hidden_field :ziipline_project_id, value: @project_id
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', employee_in_projects_path(project_id: @project_id), class: 'btn btn-link ms-auto'

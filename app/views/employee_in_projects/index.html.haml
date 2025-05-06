@@ -30,6 +30,7 @@
           %td
             .btn-toolbar.float-end
               - if can?(:manage, EmployeeInProject)
+                = link_to 'Edit', edit_employee_in_project_path(employee), class: 'btn btn-outline-secondary ms-1 btn-sm'
                 = link_to 'Unassign', employee, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
 
   %table.table
