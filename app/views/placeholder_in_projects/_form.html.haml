@@ -1,7 +1,9 @@
 -# frozen_string_literal: true
 = simple_form_for(@placeholder) do |f|
   .card-body
-    = f.association :role, wrapper_html: { class: 'mb-3' }
+    = f.label "Select Role For Placeholder"
+    %br
+    = f.select :role_id, @available_placeholders.collect { |placeholder| [ (placeholder.name), placeholder.id ] }
     = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
     = f.hidden_field :ziipline_project_id, value: @project_id
 

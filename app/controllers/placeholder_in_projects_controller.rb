@@ -31,6 +31,8 @@ class PlaceholderInProjectsController < ApplicationController
 
   # GET /placeholder_in_projects/1/edit
   def edit
+    @placeholder = PlaceholderInProject.find(params[:id])
+    @project_id = @placeholder.ziipline_project_id
   end
 
   # POST /placeholder_in_projects
@@ -46,6 +48,12 @@ class PlaceholderInProjectsController < ApplicationController
 
   # PATCH/PUT /placeholder_in_projects/1
   def update
+    @placeholder = PlaceholderInProject.find(params[:id])
+    if @placeholder.update(placeholder_in_project_params)
+      redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), notice: "Placeholder was successfully edited."
+    else
+      redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), alert: "Invalid Edit."
+    end
   end
 
   # DELETE /placeholder_in_projects/1
