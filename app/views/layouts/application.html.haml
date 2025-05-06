@@ -54,6 +54,11 @@
                   %i.bi-graph-up
                   Utilisation
                   &nbsp;
+              .nav-item
+                = link_to timesheets_path, class: 'nav-link' do
+                  %i.bi-people-line
+                  Timesheets
+                  &nbsp;
                   
               - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin")
                 .nav-item
