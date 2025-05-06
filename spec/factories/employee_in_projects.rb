@@ -5,6 +5,7 @@
 #  id                  :bigint           not null, primary key
 #  assignment_hours    :integer
 #  assignment_level    :string
+#  end_date            :date
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
 #  user_id             :bigint

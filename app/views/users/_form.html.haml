@@ -1,28 +1,39 @@
-= form_with model: @user, local: true do |form|
-  .field
-    = form.label :first_name
-    = form.text_field :first_name
-
-  .field
-    = form.label :last_name
-    = form.text_field :last_name
-
-  .field
-    = form.label :email
-    = form.email_field :email
-
-  - if action_name == 'new'
+.card-body
+  = form_with model: @user, local: true do |form|
     .field
-      = form.label :password
-      = form.password_field :password
+      = form.label :first_name
+      = form.text_field :first_name
 
     .field
-      = form.label :password_confirmation
-      = form.password_field :password_confirmation
+      = form.label :last_name
+      = form.text_field :last_name
 
-  .field
-    = form.label :roles_id, "Role"
-    = form.select :roles_id, options_from_collection_for_select(Role.all, :id, :name, @user.roles_id)
+    .field
+      = form.label :email
+      = form.email_field :email
 
-  .actions
-    = form.submit class: "btn btn-primary"
+    .field
+      = form.label :available_hours
+      = form.text_field :available_hours, value: @user.available_hours
+
+    - if action_name == 'new'
+      .field
+        = form.label :password
+        = form.password_field :password
+
+      .field
+        = form.label :password_confirmation
+        = form.password_field :password_confirmation
+
+    .field
+      = form.label :roles_id, "Role"
+      = form.select :roles_id, options_from_collection_for_select(Role.all, :id, :name, @user.roles_id)
+      
+    .field
+      = form.label :access, "Access Level"
+      = form.select :access, (["employee", "manager", "admin", "exec"])
+
+    .actions
+      = form.submit class: "btn btn-primary"
+.card-footer.d-flex
+  = link_to 'Back to User List', users_path, class: 'btn btn-link ms-auto'

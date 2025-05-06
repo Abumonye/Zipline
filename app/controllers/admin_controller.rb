@@ -23,7 +23,7 @@ class AdminController < ApplicationController
     end
   
     def authorize_admin!
-      unless current_user&.role&.name&.downcase == "admin"
+      unless (current_user&.role&.name&.downcase == "admin") || (current_user.access == "admin")
         redirect_to root_path, alert: "You are not authorized to perform this action."
       end
     end
