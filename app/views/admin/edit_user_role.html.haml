@@ -1,9 +1,14 @@
-%h1 Edit User Role
-
-= form_with model: @user, url: update_user_role_path(@user), method: :patch, local: true do |form|
-  .field
-    = form.label :roles_id, "Select Role"
-    = form.select :roles_id, options_from_collection_for_select(@roles, :id, :name, @user.roles_id)
-
-  .actions
-    = form.submit "Update Role", class: "btn btn-primary"
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        %span= "Edit User Role - " + @user.first_name + " " + @user.last_name
+      .card-body
+        = form_with model: @user, url: update_user_role_path(@user), method: :patch, local: true do |form|
+          .field
+            = form.label :roles_id, "Select Role"
+            = form.select :roles_id, options_from_collection_for_select(@roles, :id, :name, @user.roles_id)
+          .actions
+            = form.submit "Update Role", class: "btn btn-primary"
+      .card-footer.d-flex
+        = link_to 'Back to User List', users_path, class: 'btn btn-link ms-auto'

@@ -21,6 +21,15 @@ module Project
   class Application < Rails::Application
     config.load_defaults 7.0
 
+    config.action_mailer.smtp_settings = {
+      address:              'mailhost.shef.ac.uk',
+      port:                 587,
+      enable_starttls_auto: true,
+      openssl_verify_mode:  OpenSSL::SSL::VERIFY_PEER,
+      openssl_verify_depth: 3,
+      ca_file:              '/etc/ssl/certs/ca-certificates.crt'
+    }
+
     config.active_job.queue_adapter = :delayed_job
 
     # Handle invalid MIME types and URIs

@@ -1,11 +1,17 @@
 -# frozen_string_literal: true
 = simple_form_for(@placeholder) do |f|
   .card-body
-    = f.association :role, wrapper_html: { class: 'mb-3' }
-    = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
-    = f.hidden_field :ziipline_project_id, value: @project_id
+    - if @available_placeholders.count > 0
+      = f.label "Select Role For Placeholder"
+      %br
+      = f.select :role_id, @available_placeholders.collect { |placeholder| [ (placeholder.name), placeholder.id ] }
+      = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
+      = f.hidden_field :ziipline_project_id, value: @project_id
+    - if @available_placeholders.count == 0
+      = f.label "All Placeholders Have Been Assigned"
 
   .card-footer.d-flex
-    %button.btn.btn-primary{ type: 'submit' }
-      Save
+    - if @available_placeholders.count > 0
+      %button.btn.btn-primary{ type: 'submit' }
+        Save
     = link_to 'Back', employee_in_projects_path(project_id: @project_id), class: 'btn btn-link ms-auto'

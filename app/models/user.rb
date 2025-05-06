@@ -3,7 +3,7 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
-#  access                 :string           default("user")
+#  access                 :string           default("employee")
 #  active                 :boolean          default(TRUE)
 #  available_hours        :integer
 #  current_sign_in_at     :datetime
@@ -35,7 +35,7 @@
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
-  devise :database_authenticatable, :registerable,
+  devise :database_authenticatable,
          :recoverable, :rememberable, :validatable,
          :trackable, :omniauthable, omniauth_providers: [:google_oauth2]
 
@@ -56,6 +56,14 @@ class User < ApplicationRecord
   def self.from_omniauth(auth)
     data = auth.info
     return User.find_by(email: data['email'])
+  end
+
+  def active_for_authentication?
+    super && active?
+  end
+  
+  def inactive_message
+    active? ? super : :inactive
   end
 
   def admin?
@@ -96,7 +104,7 @@ class User < ApplicationRecord
     projects = list_projects(current_projects)
     clients = []
     projects.each do |project|
-      clients.push(project.client) unless clients.include?(project.client)
+      clients.push(project.client) unless (clients.include?(project.client)) || (project.client == nil)
     end
     return clients
   end
@@ -108,6 +116,25 @@ class User < ApplicationRecord
       total_assigned += assignment.assignment_hours
     end
     return available_hours - total_assigned
+  end
+
+  def utilisation()
+    timeframe = 1.month.ago.midnight
+
+    # 8 hours a day in a month
+    # This may not be ideal
+    # It's how employees_controller does it too and its ok for now
+    working_hours = 20 * 8
+
+    billable_hours = timesheets
+      .where('date >= ?', timeframe)
+      .sum { |t| t.time_spent }
+
+    return (billable_hours / working_hours) * 100
+  end
+
+  def to_label
+    "#{first_name} #{last_name} (#{email})"
   end
 
 end
