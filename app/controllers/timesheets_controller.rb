@@ -106,7 +106,12 @@ class TimesheetsController < ApplicationController
         @timesheet.internal_task_in_timesheet = nil
       end
 
-      redirect_to @timesheet, notice: "Timesheet was successfully updated.", status: :see_other
+      if params[:user].present?
+        redirect_to timesheets_path(user: params[:user]), notice: "Internal task was successfully created."
+
+      else
+        redirect_to timesheets_path, notice: "Internal task was successfully created."
+      end
     else
       render :edit, status: :unprocessable_entity
     end

@@ -24,7 +24,6 @@
             %td= "#{timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)}#{timesheet.project_in_timesheet.try(:ziipline_project).try(:project_name)}"
             %td
               .btn-toolbar.float-end
-                = link_to 'Show', timesheet, class: 'btn btn-outline-secondary btn-sm'
                 = link_to 'Edit', edit_timesheet_path(timesheet), class: 'btn btn-outline-secondary ms-1 btn-sm'
                 = link_to 'Destroy', timesheet, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
   
