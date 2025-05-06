@@ -5,6 +5,22 @@
 #
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
+admin_role = Role.where(name: 'admin').first_or_create!(hourly_rate: 50.00)
+
+# Create the admin user
+User.where(email: 'michael@email.com').first_or_create!(
+  password: 'Password1234',
+  password_confirmation: 'Password1234'
+)
+
+# Update admin user with full details
+User.where(email: 'michael@email.com').update!(
+  roles_id: admin_role.id,
+  first_name: 'Michael',
+  last_name: 'Udo',
+  access: 'admin',
+  available_hours: 40
+)
 
 Role.where(name: 'QA', hourly_rate: 10).first_or_create!
 Role.where(name: 'Developer', hourly_rate: 15).first_or_create!

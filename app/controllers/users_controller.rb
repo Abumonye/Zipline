@@ -60,7 +60,7 @@ class UsersController < ApplicationController
         redirect_to root_path, alert: "You are not authorized to perform this action."
       end
     end
-
+    
     def user_params
       params.require(:user).permit(:first_name, :last_name, :email, :password, :password_confirmation, :roles_id, :access, :available_hours)
     end

@@ -1,16 +1,29 @@
-.card-body
-  = form_with model: @user, local: true do |form|
+= form_with model: @user, local: true do |form|
+  .field
+    = form.label :first_name
+    = form.text_field :first_name
+
+  .field
+    = form.label :last_name
+    = form.text_field :last_name
+
+  .field
+    = form.label :email
+    = form.email_field :email
+    
+  - if action_name == 'new' || action_name == 'edit'
     .field
-      = form.label :first_name
-      = form.text_field :first_name
+      = form.label :password
+      = form.password_field :password, autocomplete: "new-password"
 
     .field
-      = form.label :last_name
-      = form.text_field :last_name
+      = form.label :password_confirmation
+      = form.password_field :password_confirmation, autocomplete: "new-password"
 
     .field
-      = form.label :email
-      = form.email_field :email
+      = form.label :roles_id, "Role"
+      = form.select :roles_id, options_from_collection_for_select(Role.all, :id, :name, @user.roles_id)
+
 
     .field
       = form.label :available_hours
