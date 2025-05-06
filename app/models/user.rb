@@ -118,4 +118,19 @@ class User < ApplicationRecord
     return available_hours - total_assigned
   end
 
+  def utilisation()
+    timeframe = 1.month.ago.midnight
+
+    # 8 hours a day in a month
+    # This may not be ideal
+    # It's how employees_controller does it too and its ok for now
+    working_hours = 20 * 8
+
+    billable_hours = timesheets
+      .where('date >= ?', timeframe)
+      .sum { |t| t.time_spent }
+
+    return (billable_hours / working_hours) * 100
+  end
+
 end
