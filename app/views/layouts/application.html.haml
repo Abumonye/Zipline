@@ -56,15 +56,20 @@
                   &nbsp;
               .nav-item
                 = link_to timesheets_path, class: 'nav-link' do
-                  %i.bi-people-line
+                  %i.bi-people
                   Timesheets
                   &nbsp;
                   
               - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin")
                 .nav-item
                 = link_to users_path, class: 'nav-link' do
-                  %i.bi-people
+                  %i.bi-people-fill
                   Employees
+                  &nbsp;
+                .nav-item
+                = link_to internal_tasks_path, class: 'nav-link' do
+                  %i.bi-list-task
+                  Internal Tasks
                   &nbsp;
 
             %nav.navbar-nav.ms-auto.fw-bold
