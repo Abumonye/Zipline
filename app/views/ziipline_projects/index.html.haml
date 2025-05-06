@@ -20,6 +20,8 @@
         %th Manager
         %th Client
         %th Budget Used (%)
+        %th Start Date
+        %th End Date
         %th Status
         %th
     %tbody
@@ -44,6 +46,9 @@
             %td= "#{percentage_used}%"
           - else
             %td N/A
+
+          %td= ziipline_project.start_date
+          %td= ziipline_project.end_date
 
           %td= ziipline_project.project_status
 
