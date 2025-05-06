@@ -84,20 +84,3 @@ User.where(email: 'finance@test.com').first_or_create!(
     last_name: "Surname",
     available_hours: 11
 )
-
-# Clear existing data
-Timesheet.delete_all
-# Create a sample user if needed
-user = User.where(email: 'employee1@test.com').first!
-# Seed 3 months of timesheet entries
-start_date = 1.year.ago.to_date
-end_date = Date.today
-(start_date..end_date).each do |date|
-  # Only Monday to Friday
-  next if date.saturday? || date.sunday?
-  Timesheet.create!(
-    user_id: User.where(email: 'employee1@test.com').first!.id,
-    date: date,
-    time_spent: rand(4.0..8.0).round(1) # Random hours between 4 and 8
-  )
-end
