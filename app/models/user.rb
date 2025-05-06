@@ -3,7 +3,7 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
-#  access                 :string           default("user")
+#  access                 :string           default("employee")
 #  active                 :boolean          default(TRUE)
 #  available_hours        :integer
 #  current_sign_in_at     :datetime
