@@ -11,8 +11,9 @@
           %dd.col-md-9= @user.first_name
           %dt.col-md-3 Last Name:
           %dd.col-md-9= @user.last_name
-          %dt.col-md-3 Role:
-          %dd.col-md-9= @user.role.name
+          - if @user.role != nil
+            %dt.col-md-3 Role:
+            %dd.col-md-9= @user.role.name
       .card-footer.d-flex
         = link_to 'Edit', edit_employee_path, class: 'btn btn-outline-secondary me-2'
 

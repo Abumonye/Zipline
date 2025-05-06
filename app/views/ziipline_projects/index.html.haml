@@ -10,7 +10,7 @@
     - if @show != "MyCurrent"
       = link_to "View My Current Projects", ziipline_projects_path(show: "MyCurrent"), class: 'btn btn-outline-secondary ms-auto'
 
-    - if current_user.access == "manager"
+    - if can?(:manage, ZiiplineProject)
       = link_to 'New Ziipline project', new_ziipline_project_path, class: 'btn btn-outline-secondary ms-auto'
 
   %table.table
