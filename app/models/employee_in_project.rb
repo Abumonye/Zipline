@@ -32,11 +32,11 @@ class EmployeeInProject < ApplicationRecord
 
     hours = []
 
-    # Filters out employees with no time availability
+    # Filters out employees with no time availability or no role
     # And stores their available hours for displaying on screen
     available_employees.each do |employee|
       available_hours = employee.availability
-      if available_hours <= 0
+      if (available_hours <= 0) || (employee.roles_id == nil)
         available_employees = available_employees.where.not(id: employee.id)
       elsif available_hours > 0
         hours.push(available_hours.to_s)
