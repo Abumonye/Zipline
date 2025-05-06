@@ -3,6 +3,7 @@
 # Table name: clients
 #
 #  id          :bigint           not null, primary key
+#  active      :boolean          default(TRUE)
 #  description :text
 #  name        :string
 #  created_at  :datetime         not null

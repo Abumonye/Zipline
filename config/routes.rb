@@ -9,7 +9,11 @@ Rails.application.routes.draw do
   resources :employee_in_projects
   resources :internal_tasks
   resources :roles
-  resources :clients
+  resources :clients do
+    member do
+      patch :toggle_status
+    end
+  end
   resources :timesheets
   resources :employees do
     member do

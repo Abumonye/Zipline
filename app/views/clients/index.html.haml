@@ -22,12 +22,34 @@
         %th Number of Current Projects
     %tbody
       - @clients.each do |client|
+        - if client.active == true
+          %tr
+            %td= client.name
+            %td= ZiiplineProject.where(client_id: client.id).count
+            %td= ZiiplineProject.where(client_id: client.id).where.not(project_status: "complete").count
+            %td
+              .btn-toolbar.float-end
+                = link_to 'Details', client, class: 'btn btn-outline-secondary btn-sm'
+                - if can?(:manage, Client)
+                  = link_to 'Edit', edit_client_path(client), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                  = link_to(client.active? ? 'Hide' : 'Bring Back', toggle_status_client_path(client), method: :patch, data: { confirm: "Are you sure?" }, class: 'btn btn-outline-danger btn-sm ms-1')
+  - if (can?(:manage, Client)) && (@clients.select{ |client| client.active == false}.count > 0)
+    .card-footer.d-flex.align-items-center
+      %span Hidden Clients
+
+    %table.table
+      %thead
         %tr
-          %td= client.name
-          %td= ZiiplineProject.where(client_id: client.id).count
-          %td= ZiiplineProject.where(client_id: client.id).where.not(project_status: "complete").count
-          %td
-            .btn-toolbar.float-end
-              = link_to 'Show', client, class: 'btn btn-outline-secondary btn-sm'
-              - if can?(:manage, Client)
-                = link_to 'Edit', edit_client_path(client), class: 'btn btn-outline-secondary ms-1 btn-sm'
+          %th Name
+          %th Total Number of Projects
+          %th Number of Current Projects
+      %tbody
+        - @clients.each do |client|
+          - if client.active == false
+            %tr
+              %td= client.name
+              %td= ZiiplineProject.where(client_id: client.id).count
+              %td= ZiiplineProject.where(client_id: client.id).where.not(project_status: "complete").count
+              %td
+                .btn-toolbar.float-end
+                  = link_to(client.active? ? 'Hide' : 'Bring Back', toggle_status_client_path(client), method: :patch, data: { confirm: "Are you sure?" }, class: 'btn btn-outline-danger btn-sm ms-1')
