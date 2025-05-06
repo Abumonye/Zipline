@@ -35,15 +35,6 @@ class ZiiplineProject < ApplicationRecord
 
   validate :budget_used_cannot_exceed_available
 
-  private
-
-
-  def budget_used_cannot_exceed_available
-    if budget_available.present? && budget_used.present? && budget_used > budget_available
-      errors.add(:budget_used, "cannot be greater than budget available")
-    end
-  end
-
   has_many :project_in_timesheets
   has_many :timesheets, through: :project_in_timesheets
   #Planned", "In Progress" and "Complete
@@ -78,5 +69,13 @@ class ZiiplineProject < ApplicationRecord
       .where(users: { role: role })
       .where('date >= ?', timeframe)
       .sum { |t| t.time_spent * t.user.hourly_rate }
+  end
+
+  private
+
+  def budget_used_cannot_exceed_available
+    if budget_available.present? && budget_used.present? && budget_used > budget_available
+      errors.add(:budget_used, "cannot be greater than budget available")
+    end
   end
 end
