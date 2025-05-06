@@ -29,19 +29,6 @@
       .field
         = form.label :available_hours
         = form.text_field :available_hours, value: @user.available_hours
-
-      - if action_name == 'new'
-        .field
-          = form.label :password
-          = form.password_field :password
-
-        .field
-          = form.label :password_confirmation
-          = form.password_field :password_confirmation
-
-      .field
-        = form.label :roles_id, "Role"
-        = form.select :roles_id, options_from_collection_for_select(Role.all, :id, :name, @user.roles_id)
         
       .field
         = form.label :access, "Access Level"
