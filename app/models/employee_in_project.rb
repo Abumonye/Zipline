@@ -51,7 +51,7 @@ class EmployeeInProject < ApplicationRecord
   def update_placeholder(change)
     role_id = user.roles_id
     placeholder = PlaceholderInProject.find_by(role_id: role_id, ziipline_project_id: ziipline_project_id)
-    if placeholder != nil
+    if (placeholder != nil) && (change != 0)
       if placeholder.assignment_hours <= change
         placeholder.destroy
       else

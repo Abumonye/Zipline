@@ -35,11 +35,15 @@ class EmployeeInProjectsController < ApplicationController
 
   def create
     @assignment = EmployeeInProject.new(employee_in_project_params)
+    
+    if params[:log_type] == "no_end"
+      @assignment.end_date = nil
+    end
 
     # If employee is being assigned more hours that their availability, cancels and gives a warning
     if (@assignment.assignment_hours == nil) || (@assignment.assignment_level == "")
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Form incomplete."
-    elsif @assignment.end_date < Date.today
+    elsif (@assignment.end_date != nil) && (@assignment.end_date < Date.today)
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected End Date Has Already Passed."
     elsif @assignment.assignment_hours <= 0
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid hours assigned."
@@ -53,7 +57,7 @@ class EmployeeInProjectsController < ApplicationController
         redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
       end
     else
-      render :new, status: :unprocessable_entity
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Error"
     end
   end
 
@@ -71,7 +75,10 @@ class EmployeeInProjectsController < ApplicationController
     old_hours = @assignment.assignment_hours
     employee_availability = @assignment.user.availability
     if @assignment.update(employee_in_project_params)
-      if @assignment.end_date < Date.today
+      if params[:log_type] == "no_end"
+        @assignment.update(end_date: nil)
+      end
+      if (@assignment.end_date != nil) && (@assignment.end_date < Date.today)
         @assignment.update(end_date: old_end_date)
         redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected End Date Has Already Passed."
       elsif @assignment.assignment_hours <= 0
