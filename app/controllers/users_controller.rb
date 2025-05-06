@@ -54,9 +54,9 @@ class UsersController < ApplicationController
         redirect_to root_path, alert: "You are not authorized to perform this action."
       end
     end
-
+    
     def user_params
-      permitted = [:first_name, :last_name, :email]
+      permitted = [:first_name, :last_name, :email, :roles_id]
       if params[:user][:password].present?
         permitted += [:password, :password_confirmation]
       end
