@@ -20,7 +20,9 @@ class Role < ApplicationRecord
     total_hours = 0
     available_hours = 0
 
-    employees = User.where(roles_id: id).where.not(access: "manager")
+    employees = User.where(roles_id: id)
+    employees = employees.where.not(access: "manager")
+    employees = employees.where.not(access: "admin")
     employees.each do |employee|
       employee_numbers += 1
 
