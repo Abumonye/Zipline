@@ -18,27 +18,28 @@ class Timesheet < ApplicationRecord
   accepts_nested_attributes_for :project_in_timesheet, :allow_destroy => true
 
   #TODO need to account for user
-  def self.total_per_day(date)
-    timesheets = Timesheet.where(date: date)
+  def self.total_per_day(date, user)
+    timesheets = Timesheet.where(date: date, user: user)
     timesheets.sum(:time_spent)
   end
 
   #TODO need to account for user
-  def self.total_per_week(monday)
+  def self.total_per_week(monday, user)
     sum = 0
     for i in 0..4 do
-      sum += total_per_day(monday + i)
+      sum += total_per_day(monday + i, user)
     end
     sum
   end
 
   #TODO need to account for user
   #Go through each timesheet, check its value. add name to hash, 
-  def self.total_per_project_per_week(monday)
+  def self.total_per_project_per_week(monday, user)
 
     per_project = Hash.new
 
-    timesheets = Timesheet.all #TODO Get between monday and friday
+    timesheets = Timesheet.where(user: user)
+    timesheets = timesheets.where(date: monday..(monday+4))
     timesheets.each do |t|
       #TODO once back in main remove the inter_task_in_timesheet since you can access with the through keyword
       if t.internal_task_in_timesheet.present?
