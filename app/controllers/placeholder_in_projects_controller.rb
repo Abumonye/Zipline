@@ -40,7 +40,7 @@ class PlaceholderInProjectsController < ApplicationController
     if @placeholder_in_project.save
       redirect_to employee_in_projects_path(project_id: @placeholder_in_project.ziipline_project_id), notice: "Placeholder was successfully assigned."
     else
-      render :new, status: :unprocessable_entity
+      redirect_to employee_in_projects_path(project_id: @placeholder_in_project.ziipline_project_id), alert: "Incomplete Data Entered."
     end
   end
 

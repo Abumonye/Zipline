@@ -29,7 +29,9 @@ class EmployeeInProjectsController < ApplicationController
     @assignment = EmployeeInProject.new(employee_in_project_params)
 
     # If employee is being assigned more hours that their availability, cancels and gives a warning
-    if @assignment.assignment_hours > @assignment.user.availability
+    if (@assignment.assignment_hours == nil) || (@assignment.assignment_level == "")
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Form incomplete."
+    elsif @assignment.assignment_hours > @assignment.user.availability
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Invalid assignment hours inputted."
     elsif @assignment.save
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."

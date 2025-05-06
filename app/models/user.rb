@@ -104,7 +104,7 @@ class User < ApplicationRecord
     projects = list_projects(current_projects)
     clients = []
     projects.each do |project|
-      clients.push(project.client) unless clients.include?(project.client)
+      clients.push(project.client) unless (clients.include?(project.client)) || (project.client == nil)
     end
     return clients
   end
