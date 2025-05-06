@@ -55,7 +55,7 @@
                   Utilisation
                   &nbsp;
                   
-              - if current_user.role&.name&.downcase == "admin"
+              - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin")
                 .nav-item
                 = link_to users_path, class: 'nav-link' do
                   %i.bi-people

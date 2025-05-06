@@ -37,6 +37,14 @@ User.where(email: 'cbarrier1@sheffield.ac.uk').update!(roles_id: 1, first_name: 
 
 User.where(email: "test_role@placeholder.com").update!(roles_id: 1, available_hours: 10000)
 
+User.where(email: 'admin@sheffield.ac.uk').first_or_create!(
+    password: 'Password1234', 
+    password_confirmation: 'Password1234',
+    access: "admin",
+    first_name: "admin",
+    last_name: "admin_last"
+)
+
 # Clear existing data
 Timesheet.delete_all
 # Create a sample user if needed
