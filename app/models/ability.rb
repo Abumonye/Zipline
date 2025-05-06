@@ -31,13 +31,13 @@ class Ability
 
     user ||= User.new
 
-    if user.access == "manager"
+    if (user.access == "manager") || (user.access == "admin")
       can :manage, Client
       can :manage, EmployeeInProject
       can :manage, Role
       can :manage, ZiiplineProject
       can :manage, PlaceholderInProject
-    elsif user.access == "user"
+    elsif (user.access == "user") || (user.access == "employee")
       can :read, Client
       can :read, EmployeeInProject
       can :read, Role

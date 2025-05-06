@@ -34,7 +34,7 @@
                   Home
                   &nbsp;
               .nav-item
-                = link_to ziipline_projects_path, class: 'nav-link' do
+                = link_to ziipline_projects_path(show: "All"), class: 'nav-link' do
                   %i.bi-clipboard2-fill
                   Projects
                   &nbsp;
@@ -43,7 +43,7 @@
                   %i.bi-people-fill
                   Clients
                   &nbsp;
-              - if current_user.access == "manager"
+              - if (current_user.access == "manager") || (current_user.access == "admin")
                 .nav-item
                   = link_to roles_path, class: 'nav-link' do
                     %i.bi-currency-pound
@@ -55,7 +55,7 @@
                   Utilisation
                   &nbsp;
                   
-              - if current_user.role&.name&.downcase == "admin"
+              - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin")
                 .nav-item
                 = link_to users_path, class: 'nav-link' do
                   %i.bi-people

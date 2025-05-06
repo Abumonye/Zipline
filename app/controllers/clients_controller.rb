@@ -1,6 +1,6 @@
 class ClientsController < ApplicationController
-  before_action :set_client, only: %i[ show edit update destroy ]
-  before_action :authorize_manager!, only: %i[new create edit update destroy]
+  before_action :set_client, only: %i[ show edit update destroy toggle_status ]
+  before_action :authorize_manager_admin!, only: %i[new create edit update destroy]
 
   authorize_resource
 
@@ -57,6 +57,12 @@ class ClientsController < ApplicationController
     redirect_to clients_url, notice: "Client was successfully destroyed.", status: :see_other
   end
 
+  def toggle_status
+    @client.update(active: !@client.active)
+    status = @client.active ? 'brought back' : 'hidden'
+    redirect_to clients_path, notice: "Client has been #{status}."
+  end
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_client
@@ -69,9 +75,9 @@ class ClientsController < ApplicationController
       params.require(:client).permit(:name, :description)
     end
 
-    # Used to only allow managers to do management jobs
-    def authorize_manager!
-      unless current_user.access == "manager"
+    # Used to only allow managers/admins to do management jobs
+    def authorize_manager_admin!
+      unless (current_user.access == "manager") || (current_user.access == "admin")
         redirect_to clients_path, alert: "You are not authorized to perform this action."
       end
     end    

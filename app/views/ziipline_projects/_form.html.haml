@@ -16,11 +16,11 @@
     = f.input :budget_available, wrapper_html: { class: 'mb-3' }
     = f.input :budget_used, input_html: { type: "number", min: 0, max: @ziipline_project.budget_available, step: 0.01 }, wrapper_html: { class: 'mb-3' }
     = f.label "Select Manager"
-    = f.select :manager_id, User.where(access: "manager").map { |manager| [ (manager.first_name + " " + manager.last_name), manager.id]}, wrapper_html: { class: 'mb-3' }
+    = f.select :manager_id, User.where(access: "manager").map { |manager| [ (manager.first_name + " " + manager.last_name + " (" + manager.email + ")"), manager.id]}, wrapper_html: { class: 'mb-3' }
     = f.association :client, wrapper_html: { class: 'mb-3' }
-    = link_to 'Create Client', new_client_path, class: 'btn btn-outline-secondary ms-auto'
+    = link_to 'New Client Needed', new_client_path, class: 'btn btn-outline-secondary position-relative start-50'
 
   .card-footer.d-flex
     %button.btn.btn-primary{ type: 'submit' }
       Save
-    = link_to 'Back', ziipline_projects_path, class: 'btn btn-link ms-auto'
+    = link_to 'Back To Project List', ziipline_projects_path(show: "All"), class: 'btn btn-link ms-auto'
