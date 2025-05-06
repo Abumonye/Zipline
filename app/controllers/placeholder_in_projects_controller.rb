@@ -1,6 +1,6 @@
 class PlaceholderInProjectsController < ApplicationController
   before_action :set_placeholder_in_project, only: %i[ show edit update destroy ]
-  before_action :authorize_manager!, only: %i[new create edit update destroy]
+  before_action :authorize_manager_admin!, only: %i[new create edit update destroy]
 
   authorize_resource
 
@@ -84,8 +84,8 @@ class PlaceholderInProjectsController < ApplicationController
     end
     
     # Used to only allow managers to do management tasks
-    def authorize_manager!
-      unless current_user.access == "manager"
+    def authorize_manager_admin!
+      unless (current_user.access == "manager") || (current_user.access == "admin")
         redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "Failure - You are not authorized to perform this action."
       end
     end   

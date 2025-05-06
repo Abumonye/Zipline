@@ -31,7 +31,7 @@ class Ability
 
     user ||= User.new
 
-    if user.access == "manager"
+    if (user.access == "manager") || (user.access == "admin")
       can :manage, Client
       can :manage, EmployeeInProject
       can :manage, Role

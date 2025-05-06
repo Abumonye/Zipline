@@ -43,7 +43,7 @@
                   %i.bi-people-fill
                   Clients
                   &nbsp;
-              - if current_user.access == "manager"
+              - if (current_user.access == "manager") || (current_user.access == "admin")
                 .nav-item
                   = link_to roles_path, class: 'nav-link' do
                     %i.bi-currency-pound
