@@ -20,7 +20,7 @@
         %th Manager
         %th Client
         %th Budget Used (%)
-        %th Start date
+        %th Status
         %th
     %tbody
       - @ziipline_projects.each do |ziipline_project|
@@ -45,7 +45,7 @@
           - else
             %td N/A
 
-          %td= ziipline_project.start_date
+          %td= ziipline_project.project_status
 
           %td
             .btn-toolbar.float-end
