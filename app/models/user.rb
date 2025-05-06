@@ -131,6 +131,7 @@ class User < ApplicationRecord
       .sum { |t| t.time_spent }
 
     return (billable_hours / working_hours) * 100
+  end
 
   def to_label
     "#{first_name} #{last_name} (#{email})"
