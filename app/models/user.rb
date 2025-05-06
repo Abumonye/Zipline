@@ -118,4 +118,9 @@ class User < ApplicationRecord
     return available_hours - total_assigned
   end
 
+  def to_label
+    "#{first_name} #{last_name} (#{email})"
+
+  end
+
 end

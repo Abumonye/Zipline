@@ -18,14 +18,12 @@
     %thead
       %tr
         %th Name
-        %th Description
         %th Total Number of Projects
         %th Number of Current Projects
     %tbody
       - @clients.each do |client|
         %tr
           %td= client.name
-          %td= client.description
           %td= ZiiplineProject.where(client_id: client.id).count
           %td= ZiiplineProject.where(client_id: client.id).where.not(project_status: "complete").count
           %td
