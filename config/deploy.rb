@@ -122,7 +122,15 @@ namespace :deploy do
   task :migrations do
     invoke 'deploy'
   end
+  task :upload_development_key do
+    on roles(:app) do
+      upload! 'config/credentials/development.key', "#{shared_path}/config/development.key"
+  end
+
+  before 'deploy:check:linked_files', 'deploy:upload_development_key'
 end
+
+set :linked_files, fetch(:linked_files, []).push('config/credentials/development.key')
 
 Rake::Task["deploy:assets:backup_manifest"].clear_actions
 
