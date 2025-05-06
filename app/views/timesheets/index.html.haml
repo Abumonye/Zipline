@@ -1,35 +1,31 @@
 .card
   .card-header.d-flex.align-items-center
-    %span Listing Timesheet
-
+    %span= "Listing Timesheet for #{@fullname}, #{@email}"
 
   .card-header.d-flex.align-items-center
     %span Weeks
 
-    = link_to 'Next Week' , timesheets_path(date: (@start_date + 7)), class: 'btn btn-outline-secondary ms-auto'
-    = link_to 'Prev Week' , timesheets_path(date: (@start_date - 7)), class: 'btn btn-outline-secondary ms-auto'
+    = link_to 'Next Week' , timesheets_path(date: (@start_date + 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
+    = link_to 'Prev Week' , timesheets_path(date: (@start_date - 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
 
   - 5.times do |i|
-    %h1= "#{display_date(@start_date + i)} - total: #{Timesheet.total_per_day(@start_date + i)}"
-    = link_to 'New Timesheet' , new_timesheet_path(date: @start_date + i, user: params[:user]), class: 'btn btn-outline-secondary ms-1 btn-sm'
+    %h1= "#{display_date(@start_date + i)} - total: #{Timesheet.total_per_day(@start_date + i, @user)}"
+    = link_to 'log' , new_timesheet_path(date: @start_date + i, user: params[:user]), class: 'btn btn-outline-secondary ms-1 btn-sm'
     %table.table
       %thead
         %tr
           %th Time spent
-          %th User(temp)
-          %th Task 
-          %th Project
+          %th Name
+          %th
       %tbody
         - @timesheets[i].each do |timesheet|
           %tr
             %td= timesheet.time_spent
-            %td= timesheet.user.try(:email)
-            %td= timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)
-            %td= timesheet.project_in_timesheet.try(:ziipline_project).try(:project_name)
+            %td= "#{timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)}#{timesheet.project_in_timesheet.try(:ziipline_project).try(:project_name)}"
             %td
               .btn-toolbar.float-end
-                = link_to 'Show', timesheet, class: 'btn btn-outline-secondary btn-sm'
                 = link_to 'Edit', edit_timesheet_path(timesheet), class: 'btn btn-outline-secondary ms-1 btn-sm'
                 = link_to 'Destroy', timesheet, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
   
   = "Weekly total: #{@weekly_total}"
+  = render "hour_per_project" 

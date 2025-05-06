@@ -14,6 +14,10 @@ set :rvm_path,                    '/usr/local/rvm'
 # This may change in future, but can be customised here
 set :passenger_rvm_ruby_version,  'default'
 
+# Google sign in secrets
+set google_client_id: Rails.application.credentials.dig(:google, :client_id)
+set google_client_secret: Rails.application.credentials.dig(:google, :client_secret)
+
 ## Capistrano configuration
 set :log_level,     :info
 set :pty,           true
@@ -118,7 +122,15 @@ namespace :deploy do
   task :migrations do
     invoke 'deploy'
   end
+  task :upload_development_key do
+    on roles(:app) do
+      upload! 'config/credentials/development.key', "#{shared_path}/config/development.key"
+  end
+
+  before 'deploy:check:linked_files', 'deploy:upload_development_key'
 end
+
+set :linked_files, fetch(:linked_files, []).push('config/credentials/development.key')
 
 Rake::Task["deploy:assets:backup_manifest"].clear_actions
 

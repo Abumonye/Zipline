@@ -19,16 +19,20 @@ class TimesheetsController < ApplicationController
 
     if params[:date].present?
       monday = get_monday(Date.parse(params[:date]))
-      
-      @weekly_total = Timesheet.total_per_week(monday)
 
       usertimesheets = Timesheet.where(user: current_user)
+      @user = current_user
+      @fullname = "#{current_user.first_name} #{current_user.last_name}"
+      @email = current_user.email
 
       if params[:user].present?
         #TODO account for errors
         #TODO only managers and hr should be able to view other peoples' timesheets
         other_user = User.find_by(id: params[:user])
         usertimesheets = Timesheet.where(user: other_user)
+        @fullname = "#{other_user.first_name} #{other_user.last_name}"
+        @email = other_user.email
+        @user = other_user
       end
 
       d1timesheets = usertimesheets.where(date: monday)
@@ -39,7 +43,8 @@ class TimesheetsController < ApplicationController
 
       @start_date = monday
       @timesheets = [d1timesheets, d2timesheets, d3timesheets,d4timesheets,d5timesheets]
-      # @per_project = Timesheet.total_per_project_per_week(monday)
+      @weekly_total = Timesheet.total_per_week(monday, @user)
+      @per_project = Timesheet.total_per_project_per_week(monday, @user)
     end
   end
 
@@ -61,7 +66,12 @@ class TimesheetsController < ApplicationController
     end
 
     if @timesheet.save
-      redirect_to @timesheet, notice: "Internal task was successfully created."
+      if params[:user].present?
+        redirect_to timesheets_path(user: params[:user]), notice: "Internal task was successfully created."
+
+      else
+        redirect_to timesheets_path, notice: "Internal task was successfully created."
+      end
     else
       render :new, status: :unprocessable_entity
     end
@@ -96,7 +106,12 @@ class TimesheetsController < ApplicationController
         @timesheet.internal_task_in_timesheet = nil
       end
 
-      redirect_to @timesheet, notice: "Timesheet was successfully updated.", status: :see_other
+      if params[:user].present?
+        redirect_to timesheets_path(user: params[:user]), notice: "Internal task was successfully created."
+
+      else
+        redirect_to timesheets_path, notice: "Internal task was successfully created."
+      end
     else
       render :edit, status: :unprocessable_entity
     end
