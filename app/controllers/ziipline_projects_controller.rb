@@ -1,10 +1,21 @@
 class ZiiplineProjectsController < ApplicationController
   before_action :set_ziipline_project, only: %i[ show edit update destroy ]
+  before_action :authorize_manager!, only: %i[new create edit update destroy]
+
 
   # GET /ziipline_projects
   def index
-    @ziipline_projects = ZiiplineProject.all
+    @show = params[:show]
+
+    # Filters view by all projects or projects that a user is currently assigned to
+    if @show == "MyCurrent"
+      @ziipline_projects = current_user.list_projects(true)
+    else
+      # Also used a catch all for if the parameter is incorrect
+      @ziipline_projects = ZiiplineProject.all
+    end
   end
+  
 
   # GET /ziipline_projects/1
   def show
@@ -13,6 +24,7 @@ class ZiiplineProjectsController < ApplicationController
   # GET /ziipline_projects/new
   def new
     @ziipline_project = ZiiplineProject.new
+    @ziipline_project.employee_in_projects.build 
   end
 
   # GET /ziipline_projects/1/edit
@@ -41,6 +53,15 @@ class ZiiplineProjectsController < ApplicationController
 
   # DELETE /ziipline_projects/1
   def destroy
+    # Deletes associated employee and placeholder assignments
+    @assigned_employees = EmployeeInProject.where(ziipline_project_id: @ziipline_project)
+    @assigned_employees.each do |employee|
+      employee.destroy
+    end
+    @assigned_placeholders = PlaceholderInProject.where(ziipline_project_id: @ziipline_project)
+    @assigned_placeholders.each do |placeholder|
+      placeholder.destroy
+    end
     @ziipline_project.destroy
     redirect_to ziipline_projects_url, notice: "Ziipline project was successfully destroyed.", status: :see_other
   end
@@ -53,6 +74,23 @@ class ZiiplineProjectsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def ziipline_project_params
-      params.require(:ziipline_project).permit(:project_name, :description, :start_date, :end_date, :project_status, :budget_available, :budget_used, :manager_id, :client_id)
+      params.require(:ziipline_project).permit(
+        :project_name,
+        :description,
+        :start_date,
+        :end_date,
+        :project_status,
+        :budget_available,
+        :budget_used,
+        :manager_id,
+        :client_id,
+        employee_in_projects_attributes: [:id, :user_id, :assignment_level, :assignment_hours, :_destroy]
+      )
     end
+
+    def authorize_manager!
+      unless current_user.access == "manager"
+        redirect_to ziipline_projects_path, alert: "You are not authorized to perform this action."
+      end
+    end    
 end

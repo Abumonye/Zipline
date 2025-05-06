@@ -1,0 +1,11 @@
+-# frozen_string_literal: true
+= simple_form_for(@user, url: employee_path(@user)) do |f|
+  .card-body
+    = f.input :email, wrapper_html: { class: 'mb-3' }
+    = f.input :first_name, wrapper_html: { class: 'mb-3' }
+    = f.input :last_name, wrapper_html: { class: 'mb-3' }
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', employee_path(@user.id), class: 'btn btn-outline-secondary ms-auto'

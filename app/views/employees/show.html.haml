@@ -1,0 +1,46 @@
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        User Details
+      .card-body
+        %dl.row.mb-0
+          %dt.col-md-3 Email:
+          %dd.col-md-9= @user.email
+          %dt.col-md-3 First Name:
+          %dd.col-md-9= @user.first_name
+          %dt.col-md-3 Last Name:
+          %dd.col-md-9= @user.last_name
+          %dt.col-md-3 Role:
+          %dd.col-md-9= @user.role.name
+      .card-footer.d-flex
+        = link_to 'Edit', edit_employee_path, class: 'btn btn-outline-secondary me-2'
+
+.row.justify-content-center
+  .col-sm-8.col-lg-6
+    .card
+      .card-header
+        Assigned projects
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Project name
+              %th Project status
+              %th Manager
+              %th Client
+              %th
+          %tbody
+            - @user.ziipline_projects.each do |ziipline_project|
+              %tr
+                %td= ziipline_project.project_name
+                %td= ziipline_project.project_status
+                - if ziipline_project.manager_id != nil
+                  %td= User.find(ziipline_project.manager_id).first_name + " " + User.find(ziipline_project.manager_id).last_name
+                - if ziipline_project.manager_id == nil
+                  %td
+                - if ziipline_project.client_id != nil
+                  %td= Client.find(ziipline_project.client_id).name
+                - if ziipline_project.client_id == nil
+                  %td
+                %td

@@ -15,6 +15,7 @@
 #
 FactoryBot.define do
   factory :internal_task_in_timesheet do
-    
+    association :internal_task
+    association :timesheet
   end
 end

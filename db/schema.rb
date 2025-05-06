@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_25_165841) do
+ActiveRecord::Schema[7.0].define(version: 2025_05_06_105614) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -19,6 +19,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_165841) do
     t.text "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "active", default: true
   end
 
   create_table "delayed_jobs", force: :cascade do |t|
@@ -42,6 +43,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_165841) do
     t.string "assignment_level"
     t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.integer "assignment_hours"
+    t.date "end_date"
     t.index ["user_id"], name: "index_employee_in_projects_on_user_id"
     t.index ["ziipline_project_id"], name: "index_employee_in_projects_on_ziipline_project_id"
   end
@@ -59,6 +62,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_165841) do
     t.string "task_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "placeholder_in_projects", force: :cascade do |t|
+    t.bigint "role_id"
+    t.bigint "ziipline_project_id"
+    t.integer "assignment_hours"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["role_id"], name: "index_placeholder_in_projects_on_role_id"
+    t.index ["ziipline_project_id"], name: "index_placeholder_in_projects_on_ziipline_project_id"
   end
 
   create_table "project_in_timesheets", force: :cascade do |t|
@@ -91,7 +104,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_165841) do
     t.float "time_spent"
     t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
     t.datetime "updated_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
-    t.integer "user_id"
+    t.bigint "user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -110,8 +123,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_165841) do
     t.string "first_name"
     t.string "last_name"
     t.integer "available_hours"
-    t.string "access", default: "user"
+    t.string "access", default: "employee"
     t.bigint "roles_id"
+    t.boolean "active", default: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["roles_id"], name: "index_users_on_roles_id"
@@ -129,6 +143,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_25_165841) do
     t.integer "client_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "manager_name"
+    t.string "client_name"
   end
 
   add_foreign_key "users", "roles", column: "roles_id"

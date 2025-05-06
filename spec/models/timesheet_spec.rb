@@ -7,7 +7,7 @@
 #  time_spent :float
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
-#  user_id    :integer
+#  user_id    :bigint
 #
 require 'rails_helper'
 

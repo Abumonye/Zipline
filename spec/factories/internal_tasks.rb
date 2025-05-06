@@ -9,6 +9,6 @@
 #
 FactoryBot.define do
   factory :internal_task do
-    task_name { "MyString" }
+    task_name { Faker::Verb.base }
   end
 end

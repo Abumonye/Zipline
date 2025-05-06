@@ -1,9 +1,32 @@
 class RolesController < ApplicationController
   before_action :set_role, only: %i[ show edit update destroy ]
+  before_action :authorize_manager_admin!, only: %i[show new create edit update destroy]
+
+  authorize_resource
 
   # GET /roles
   def index
     @roles = Role.all
+
+    employees_per_role = []
+    total_hours_per_role = []
+    available_hours_per_role = []
+    placeholder_hours_per_role = []
+
+    @roles.each do |role|
+
+      placeholder_hours_per_role.push(role.placeholder_hours)
+
+      employee_numbers, total_hours, available_hours = role.employee_metrics
+
+      employees_per_role.push(employee_numbers)
+      total_hours_per_role.push(total_hours)
+      available_hours_per_role.push(available_hours)
+    end
+
+    # Zips the different metrics together with their specific role so they can be displayed in the correct order on the index page
+    @roles = @roles.zip(employees_per_role, total_hours_per_role, available_hours_per_role, placeholder_hours_per_role)
+
   end
 
   # GET /roles/1
@@ -22,7 +45,7 @@ class RolesController < ApplicationController
   # POST /roles
   def create
     @role = Role.new(role_params)
-
+    
     if @role.save
       redirect_to @role, notice: "Role was successfully created."
     else
@@ -53,6 +76,13 @@ class RolesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def role_params
-      params.require(:role).permit(:role_name, :hourly_rate)
+      params.require(:role).permit(:name, :hourly_rate, :id)
     end
+
+    # Used to only allow managers to do management tasks
+    def authorize_manager_admin!
+      unless (current_user.access == "manager") || (current_user.access == "admin")
+        redirect_to roles_path, alert: "You are not authorized to perform this action."
+      end
+    end    
 end
