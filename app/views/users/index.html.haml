@@ -15,7 +15,7 @@
     %tbody
       - @users.each do |user|
         %tr
-          %td= "#{user.first_name} #{user.last_name}".strip
+          %td= link_to "#{user.first_name} #{user.last_name}".strip, employee_path(user)
           %td= user.email
           %td= user.role&.name || "No Role Assigned"
           %td= user.active? ? "Active" : "Inactive"
