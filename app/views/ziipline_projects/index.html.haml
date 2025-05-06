@@ -9,33 +9,36 @@
     %thead
       %tr
         %th Project name
-        %th Description
-        %th Start date
-        %th End date
-        %th Project status
-        %th Budget available
-        %th Budget used
         %th Manager
         %th Client
+        %th Budget Used (%)
+        %th Start date
         %th
     %tbody
       - @ziipline_projects.each do |ziipline_project|
         %tr
           %td= ziipline_project.project_name
-          %td= ziipline_project.description
+
+          - if ziipline_project.manager_id.present?
+            - manager = User.find_by(id: ziipline_project.manager_id)
+            %td= "#{manager&.first_name} #{manager&.last_name}"
+          - else
+            %td
+
+          - if ziipline_project.client_id.present?
+            - client = Client.find_by(id: ziipline_project.client_id)
+            %td= client&.name
+          - else
+            %td
+
+          - if ziipline_project.budget_available.to_f > 0
+            - percentage_used = ((ziipline_project.budget_used.to_f / ziipline_project.budget_available.to_f) * 100).round(1)
+            %td= "#{percentage_used}%"
+          - else
+            %td N/A
+
           %td= ziipline_project.start_date
-          %td= ziipline_project.end_date
-          %td= ziipline_project.project_status
-          %td= ziipline_project.budget_available
-          %td= ziipline_project.budget_used
-          - if ziipline_project.manager_id != nil
-            %td= User.find(ziipline_project.manager_id).first_name + " " + User.find(ziipline_project.manager_id).last_name
-          - if ziipline_project.manager_id == nil
-            %td
-          - if ziipline_project.client_id != nil
-            %td= Client.find(ziipline_project.client_id).name
-          - if ziipline_project.client_id == nil
-            %td
+
           %td
             .btn-toolbar.float-end
               = link_to 'Show', ziipline_project, class: 'btn btn-outline-secondary btn-sm'
@@ -43,4 +46,3 @@
               - if current_user.manager?
                 = link_to 'Edit', edit_ziipline_project_path(ziipline_project), class: 'btn btn-outline-secondary ms-1 btn-sm'
                 = link_to 'Destroy', ziipline_project, method: :delete, data: { confirm: 'Are you sure you want to delete this project?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
-                
