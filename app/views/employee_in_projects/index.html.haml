@@ -6,7 +6,7 @@
       = link_to 'Assign Employee', new_employee_in_project_path(project_id: @project_id), class: 'btn btn-outline-secondary ms-auto'
     
     - if can?(:manage, PlaceholderInProject)
-      = link_to 'Assign Placeholder', new_placeholder_in_project_path(project_id: @project_id), class: 'btn btn-outline-secondary ms-auto'
+      = link_to 'Assign Placeholder', new_placeholder_in_project_path(project_id: @project_id), class: 'btn btn-outline-secondary'
 
   %table.table
     %thead
