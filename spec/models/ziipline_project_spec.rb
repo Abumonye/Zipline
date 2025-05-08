@@ -28,7 +28,7 @@ RSpec.describe ZiiplineProject, type: :model do
   let!(:user1) { create(:user, role: role1) }
   let!(:user2) { create(:user, role: role2) }
 
-  describe 'validations' do
+  describe 'checking all database validations are compliant' do
     
     it 'is valid with valid attributes' do
       # Tests that a fully valid project is considered valid.
@@ -69,6 +69,7 @@ RSpec.describe ZiiplineProject, type: :model do
       expect(project).not_to be_valid
       expect(project.errors[:budget_used]).to include("cannot be greater than budget available")
     end
+
     it 'is valid when budget_available and budget_used are both 0' do
       project = ZiiplineProject.new(project_name: "Zero Budget", budget_available: 0, budget_used: 0)
       expect(project).to be_valid
@@ -90,6 +91,9 @@ RSpec.describe ZiiplineProject, type: :model do
     end  
   end
   
+
+
+
   describe 'associations' do
     it 'can optionally belong to a client' do
       client = Client.create!(name: "Test Client")
@@ -125,6 +129,7 @@ RSpec.describe ZiiplineProject, type: :model do
       expect(project.employee_in_projects.size).to eq(1)
       expect(project.employee_in_projects.first.assignment_level).to eq("Part-Time")
     end
+    
     it 'has many project_in_timesheets' do
       project = ZiiplineProject.create!(project_name: "Time Project")
       timesheet = Timesheet.create!(date: Date.today, time_spent: 4, user: User.create!(first_name: "U", last_name: "S", email: "ts@example.com", password: "Password1234"))
@@ -150,7 +155,7 @@ RSpec.describe ZiiplineProject, type: :model do
       before do
         create(:timesheet, ziipline_project: project, user: user1, time_spent: 5, date: 1.week.ago)
         create(:timesheet, ziipline_project: project, user: user2, time_spent: 3, date: 2.weeks.ago)
-        create(:timesheet, ziipline_project: project, user: user1, time_spent: 2, date: 2.months.ago) # Outside timeframe
+        create(:timesheet, ziipline_project: project, user: user1, time_spent: 2, date: 2.months.ago) 
       end
 
       it "returns sum of hours within timeframe" do
@@ -165,17 +170,21 @@ RSpec.describe ZiiplineProject, type: :model do
     end
   end
 
+
+
   describe "#billable_value" do
     before do
-      create(:timesheet, ziipline_project: project, user: user1, time_spent: 5, date: 1.week.ago) # 5 * 50 = 250
-      create(:timesheet, ziipline_project: project, user: user2, time_spent: 3, date: 2.weeks.ago) # 3 * 40 = 120
-      create(:timesheet, ziipline_project: project, user: user1, time_spent: 2, date: 2.months.ago) # Excluded
+      create(:timesheet, ziipline_project: project, user: user1, time_spent: 5, date: 1.week.ago)
+      create(:timesheet, ziipline_project: project, user: user2, time_spent: 3, date: 2.weeks.ago) 
+      create(:timesheet, ziipline_project: project, user: user1, time_spent: 2, date: 2.months.ago) 
     end
 
     it "calculates correct value" do
-      expect(project.billable_value(timeframe: 1.month.ago)).to eq(370) # 250 + 120
+      expect(project.billable_value(timeframe: 1.month.ago)).to eq(370) 
     end
   end
+
+
 
   describe "#billable_hours_by_role" do
     before do
@@ -185,20 +194,22 @@ RSpec.describe ZiiplineProject, type: :model do
     end
 
     it "returns hours for specific role" do
-      expect(project.billable_hours_by_role(role1)).to eq(8) # 5 + 3
+      expect(project.billable_hours_by_role(role1)).to eq(8) 
       expect(project.billable_hours_by_role(role2)).to eq(4)
     end
   end
 
+
+
   describe "#billable_value_by_role" do
     before do
-      create(:timesheet, ziipline_project: project, user: user1, time_spent: 5, date: 1.week.ago) # 5 * 50 = 250
-      create(:timesheet, ziipline_project: project, user: user1, time_spent: 3, date: 2.weeks.ago) # 3 * 50 = 150
-      create(:timesheet, ziipline_project: project, user: user2, time_spent: 4, date: 1.week.ago) # 4 * 40 = 160
+      create(:timesheet, ziipline_project: project, user: user1, time_spent: 5, date: 1.week.ago) 
+      create(:timesheet, ziipline_project: project, user: user1, time_spent: 3, date: 2.weeks.ago)
+      create(:timesheet, ziipline_project: project, user: user2, time_spent: 4, date: 1.week.ago) 
     end
 
     it "calculates value for specific role" do
-      expect(project.billable_value_by_role(role1)).to eq(400) # 250 + 150
+      expect(project.billable_value_by_role(role1)).to eq(400) 
       expect(project.billable_value_by_role(role2)).to eq(160)
     end
 
