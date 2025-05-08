@@ -10,7 +10,7 @@
 
   - 5.times do |i|
     %h1= "#{display_date(@start_date + i)} - total: #{Timesheet.total_per_day(@start_date + i, @user)}"
-    = link_to 'log' , new_timesheet_path(date: @start_date + i, user: params[:user]), class: 'btn btn-outline-secondary ms-1 btn-sm'
+    = link_to 'Log Time' , new_timesheet_path(date: @start_date + i, user: params[:user]), class: 'btn btn-outline-secondary ms-1 btn-sm'
     %table.table
       %thead
         %tr
