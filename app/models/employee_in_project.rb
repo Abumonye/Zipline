@@ -23,8 +23,7 @@ class EmployeeInProject < ApplicationRecord
   validates :user_id, :assignment_level, :assignment_hours, :ziipline_project_id, presence: true
 
   def list_of_available_employees_and_hours(project_id)
-    available_employees = User.where.not(access: "manager")
-    available_employees = available_employees.where.not(access: "admin")
+    available_employees = User.where(access: "employee")
 
     # Filters out employees already used in project being assigned to
     used_employees = EmployeeInProject.where(ziipline_project_id: project_id)
