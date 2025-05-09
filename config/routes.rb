@@ -22,6 +22,7 @@ Rails.application.routes.draw do
   resources :employees do
     member do
       get :utilisation
+      get :update_password
     end
   end
   resources :users do

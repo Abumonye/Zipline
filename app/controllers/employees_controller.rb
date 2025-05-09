@@ -1,5 +1,5 @@
 class EmployeesController < ApplicationController
-  before_action :set_user, only: %i[ show edit update destroy ]
+  before_action :set_user, only: %i[ show edit update destroy update_password ]
 
   # GET /users
   def index
@@ -56,6 +56,10 @@ class EmployeesController < ApplicationController
   def edit
   end
 
+  # GET /users/1/update_password
+  def update_password
+  end
+
   # POST /users
   def create
     @user = User.new(user_params)
@@ -90,6 +94,6 @@ class EmployeesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def user_params
-      params.require(:user).permit(:first_name, :last_name, :email, :roles_id, :access)
+      params.require(:user).permit(:first_name, :last_name, :email, :roles_id, :access, :password, :password_confirmation)
     end
 end
