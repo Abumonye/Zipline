@@ -90,9 +90,9 @@ class EmployeeInProjectsController < ApplicationController
       else
         placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours - old_hours)
         if placeholder_change
-          redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned and placeholder changed accordingly."
+          redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully edited and placeholder changed accordingly."
         else
-          redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully assigned."
+          redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), notice: "Employee was successfully edited."
         end
       end
     else

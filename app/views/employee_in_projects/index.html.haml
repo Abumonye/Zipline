@@ -20,7 +20,7 @@
         %th
     %tbody
       - @assigned_employees.each do |employee|
-        %tr
+        %tr[employee]
           %td= employee.user.first_name + " " + employee.user.last_name
           %td= employee.user.email
           %td= employee.user.role.name
@@ -41,7 +41,7 @@
         %th
     %tbody
       - @assigned_placeholders.each do |placeholder|
-        %tr
+        %tr[placeholder]
           %td= placeholder.role.name
           %td= placeholder.assignment_hours
           %td

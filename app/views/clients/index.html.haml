@@ -23,7 +23,7 @@
     %tbody
       - @clients.each do |client|
         - if client.active == true
-          %tr
+          %tr[client]
             %td= client.name
             %td= ZiiplineProject.where(client_id: client.id).count
             %td= ZiiplineProject.where(client_id: client.id).where.not(project_status: "complete").count
@@ -46,7 +46,7 @@
       %tbody
         - @clients.each do |client|
           - if client.active == false
-            %tr
+            %tr[client]
               %td= client.name
               %td= ZiiplineProject.where(client_id: client.id).count
               %td= ZiiplineProject.where(client_id: client.id).where.not(project_status: "complete").count

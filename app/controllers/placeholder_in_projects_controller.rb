@@ -39,7 +39,7 @@ class PlaceholderInProjectsController < ApplicationController
   def create
     @placeholder_in_project = PlaceholderInProject.new(placeholder_in_project_params)
 
-    if @placeholder_in_project.assignment_hours <= 0
+    if @placeholder_in_project.assignment_hours == nil ||@placeholder_in_project.assignment_hours <= 0
       redirect_to employee_in_projects_path(project_id: @placeholder_in_project.ziipline_project_id), alert: "Failure - Invalid hours assigned."
     elsif @placeholder_in_project.save
       redirect_to employee_in_projects_path(project_id: @placeholder_in_project.ziipline_project_id), notice: "Placeholder was successfully assigned."

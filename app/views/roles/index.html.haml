@@ -16,7 +16,7 @@
           %th
       %tbody
         - @roles.each do |role, employees, total_hours, available_hours, placeholder_hours|
-          %tr
+          %tr[role]
             %td= role.name
             %td= "£" + role.hourly_rate.to_s
             %td= employees
