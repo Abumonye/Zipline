@@ -104,6 +104,7 @@ class User < ApplicationRecord
     projects = list_projects(current_projects)
     clients = []
     projects.each do |project|
+      # Adds client to list unless the project has no client, or the client is already included
       clients.push(project.client) unless (clients.include?(project.client)) || (project.client == nil)
     end
     return clients

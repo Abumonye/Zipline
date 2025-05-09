@@ -17,16 +17,9 @@ class PlaceholderInProjectsController < ApplicationController
     @placeholder = PlaceholderInProject.new
     @project_id = params[:project_id]
 
-    # Creates list of all roles
-    @available_placeholders = Role.all
-
     # Filters out roles that are already assigned as placeholders to the current project
-    @used_roles = PlaceholderInProject.where(ziipline_project_id: @project_id)
-    @used_roles.each do |placeholder|
-      @used_id = placeholder.role_id
-      @available_placeholders = @available_placeholders.where.not(id: @used_id)
-    end
-
+    @available_placeholders = Role.all.filter { |role| (PlaceholderInProject.find_by(ziipline_project_id: @project_id, role: role)) == nil}
+    
   end
 
   # GET /placeholder_in_projects/1/edit
@@ -51,15 +44,16 @@ class PlaceholderInProjectsController < ApplicationController
   # PATCH/PUT /placeholder_in_projects/1
   def update
     @placeholder = PlaceholderInProject.find(params[:id])
+    # Store old_hours so that the change can be reversed if the new hours is <= 0
     old_hours = @placeholder.assignment_hours
     if @placeholder.update(placeholder_in_project_params)
       if @placeholder.assignment_hours <= 0
         @placeholder.update(assignment_hours: old_hours)
-        redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), alert: "Failure - Invalid hours assigned."
+        redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), alert: "Failure - Zero or Negative hours assigned."
       else
         redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), notice: "Placeholder was successfully edited."
       end
-      else
+    else
       redirect_to employee_in_projects_path(project_id: @placeholder.ziipline_project_id), alert: "Failure - Invalid Edit."
     end
   end
@@ -83,7 +77,7 @@ class PlaceholderInProjectsController < ApplicationController
       params.require(:placeholder_in_project).permit(:role_id, :ziipline_project_id, :assignment_hours)
     end
     
-    # Used to only allow managers to do management tasks
+    # Used to only allow managers and admins to do management tasks
     def authorize_manager_admin!
       unless (current_user.access == "manager") || (current_user.access == "admin")
         redirect_to employee_in_projects_path(project_id: params[:project_id]), alert: "Failure - You are not authorized to perform this action."

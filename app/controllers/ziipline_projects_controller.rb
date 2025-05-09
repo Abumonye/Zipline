@@ -11,7 +11,7 @@ class ZiiplineProjectsController < ApplicationController
     if @show == "MyCurrent"
       @ziipline_projects = current_user.list_projects(true)
     else
-      # Also used a catch all for if the parameter is incorrect
+      # Used to show all and also used a catch all for if the parameter is incorrect
       @ziipline_projects = ZiiplineProject.all
     end
   end

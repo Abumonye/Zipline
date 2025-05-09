@@ -7,17 +7,18 @@ class EmployeeInProjectsController < ApplicationController
   def index
     # Finds all the employee assignments for the requested project
     @project_id = params[:project_id]
-    @project = ZiiplineProject.find(@project_id)
-    @project_name = @project.project_name
+    @project_name = ZiiplineProject.find(@project_id).project_name
+
     @assigned_employees = EmployeeInProject.where(ziipline_project_id: @project_id) if @project_id.present?
+    # Checks if an assignment end date has passed, and removes those which have
     @assigned_employees.each do |assignment|
       if (assignment.end_date != nil) && (assignment.end_date < Date.today)
         @assigned_employees = @assigned_employees.where.not(user_id: assignment.user_id)
-        name = assignment.user.first_name + " " + assignment.user.last_name
+        flash.notice = "Removed " + assignment.user.first_name + " " + assignment.user.last_name + " because their end date has passed"
         assignment.destroy
-        flash.notice = "Removed " + name + " because their end date has passed"
       end
     end
+
     @assigned_placeholders = PlaceholderInProject.where(ziipline_project_id: @project_id) if @project_id.present?
   end
 
@@ -40,15 +41,14 @@ class EmployeeInProjectsController < ApplicationController
       @assignment.end_date = nil
     end
 
-    # If employee is being assigned more hours that their availability, cancels and gives a warning
     if (@assignment.assignment_hours == nil) || (@assignment.assignment_level == "")
       redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Form incomplete."
     elsif (@assignment.end_date != nil) && (@assignment.end_date < Date.today)
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected End Date Has Already Passed."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected end date has already passed."
     elsif @assignment.assignment_hours <= 0
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid hours assigned."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Zero or Negative hours assigned."
     elsif @assignment.assignment_hours > @assignment.user.availability
-      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid assignment hours inputted."
+      redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - More hours than available were assigned."
     elsif @assignment.save
       placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours)
       if placeholder_change
@@ -70,9 +70,11 @@ class EmployeeInProjectsController < ApplicationController
 
   def update
     @assignment = EmployeeInProject.find(params[:id])
-    # Availability Checking And Updating Placeholder
+
+    # Stores old values so they can be returned if new ones are invalid
     old_end_date = @assignment.end_date
     old_hours = @assignment.assignment_hours
+
     employee_availability = @assignment.user.availability
     if @assignment.update(employee_in_project_params)
       if params[:log_type] == "no_end"
@@ -83,10 +85,10 @@ class EmployeeInProjectsController < ApplicationController
         redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Selected End Date Has Already Passed."
       elsif @assignment.assignment_hours <= 0
         @assignment.update(assignment_hours: old_hours)
-        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Invalid hours assigned."
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Zero or Negative hours assigned."
       elsif (@assignment.assignment_hours - old_hours) > employee_availability
         @assignment.update(assignment_hours: old_hours)
-        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - Too many hours assigned."
+        redirect_to employee_in_projects_path(project_id: @assignment.ziipline_project_id), alert: "Failure - More hours assigned than available."
       else
         placeholder_change = @assignment.update_placeholder(@assignment.assignment_hours - old_hours)
         if placeholder_change

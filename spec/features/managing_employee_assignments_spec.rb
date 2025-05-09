@@ -161,7 +161,7 @@ describe "Managing Employee Assignments" do
       choose 'no_end'
       click_on "Save"
 
-      expect(page).to have_content "Failure - Invalid assignment hours inputted."
+      expect(page).to have_content "Failure - More hours than available were assigned."
       expect(page).to_not have_content employee1.email
     end
 
@@ -173,7 +173,7 @@ describe "Managing Employee Assignments" do
       fill_in 'Assignment Hours', with: 50
       click_on "Save"
 
-      expect(page).to have_content "Failure - Too many hours assigned."
+      expect(page).to have_content "Failure - More hours assigned than available."
       # Checks the original hours is preserved
       within(:css, "#employee_in_project_#{employee_in_project.id}") { expect(page).to have_content "13"}
     end

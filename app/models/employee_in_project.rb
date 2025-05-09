@@ -23,33 +23,26 @@ class EmployeeInProject < ApplicationRecord
   validates :user_id, :assignment_level, :assignment_hours, :ziipline_project_id, presence: true
 
   def list_of_available_employees_and_hours(project_id)
-    available_employees = User.where(access: "employee")
-
-    # Filters out employees already used in project being assigned to
-    used_employees = EmployeeInProject.where(ziipline_project_id: project_id)
-    used_employees.each do |employee|
-      available_employees = available_employees.where.not(id: employee.user_id)
-    end
-
-    hours = []
+    
+    # Filters out employees already in the project and non-employees
+    available_employees = User.all.filter { |user| ((EmployeeInProject.find_by(ziipline_project_id: project_id, user: user)) == nil) && (user.access == "employee")}
 
     # Filters out employees with no time availability or no role
-    # And stores their available hours for displaying on screen
+    available_employees = available_employees.filter { |user| ((user.availability <= 0) || (user.roles_id == nil)) == false}
+    
+    # Stores their available hours in order for displaying on screen
+    hours = []
     available_employees.each do |employee|
-      available_hours = employee.availability
-      if (available_hours <= 0) || (employee.roles_id == nil)
-        available_employees = available_employees.where.not(id: employee.id)
-      elsif available_hours > 0
-        hours.push(available_hours.to_s)
-      end
+        hours.push(employee.availability.to_s)
     end
 
     return available_employees.zip(hours)
   end
 
   def update_placeholder(change)
-    role_id = user.roles_id
-    placeholder = PlaceholderInProject.find_by(role_id: role_id, ziipline_project_id: ziipline_project_id)
+    # Returns true if a placeholder is changed/destroyed
+    # Returns false if no placeholder is changed
+    placeholder = PlaceholderInProject.find_by(role_id: user.roles_id, ziipline_project_id: ziipline_project_id)
     if (placeholder != nil) && (change != 0)
       if placeholder.assignment_hours <= change
         placeholder.destroy

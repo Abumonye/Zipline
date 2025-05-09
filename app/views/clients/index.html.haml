@@ -33,6 +33,8 @@
                 - if can?(:manage, Client)
                   = link_to 'Edit', edit_client_path(client), class: 'btn btn-outline-secondary ms-1 btn-sm'
                   = link_to(client.active? ? 'Hide' : 'Bring Back', toggle_status_client_path(client), method: :patch, data: { confirm: "Are you sure?" }, class: 'btn btn-outline-danger btn-sm ms-1')
+  
+  - # Checks if user has manage access for Client and if there are any hidden clients to show
   - if (can?(:manage, Client)) && (@clients.select{ |client| client.active == false}.count > 0)
     .card-footer.d-flex.align-items-center
       %span Hidden Clients
