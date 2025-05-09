@@ -6,11 +6,14 @@
     = f.input :assignment_level, label: "Assignment Level (Small Text Summary)", wrapper_html: { class: 'mb-3' }
     = f.hidden_field :ziipline_project_id, value: @project_id
 
+    - # Means that the correct default will be selected when editing an existing assignment
+    
     - if @assignment.end_date == nil
       %label{:for => "no_end"} 
       %input#no_end{:type => "radio", :name => "log_type", :value => "no_end" , :checked => "checked"} No End Date 
       %label{:for => "set_end"} 
       %input#set_end{:type => "radio", :name => "log_type", :value => "set_end"} Set End Date  
+
     - if @assignment.end_date != nil
       %label{:for => "no_end"} 
       %input#no_end{:type => "radio", :name => "log_type", :value => "no_end"} No End Date 

@@ -35,7 +35,7 @@
                   &nbsp;
               .nav-item
                 = link_to ziipline_projects_path(show: "All"), class: 'nav-link' do
-                  %i.bi-clipboard2-fill
+                  %i.bi-clipboard2-data-fill
                   Projects
                   &nbsp;
               .nav-item
@@ -47,29 +47,39 @@
                 .nav-item
                   = link_to roles_path, class: 'nav-link' do
                     %i.bi-currency-pound
-                    Roles and Charge Rates
+                    Roles & Charge Rates
                     &nbsp;
-              .nav-item
-                = link_to utilisation_employee_path(current_user.id), class: 'nav-link' do
-                  %i.bi-graph-up
-                  Utilisation
-                  &nbsp;
-              .nav-item
-                = link_to timesheets_path, class: 'nav-link' do
-                  %i.bi-people
-                  Timesheets
-                  &nbsp;
+              - if (current_user.access != "admin") && (current_user.access != "finance")
+                .nav-item
+                  = link_to utilisation_employee_path(current_user.id), class: 'nav-link' do
+                    %i.bi-graph-up
+                    Utilisation
+                    &nbsp;
+              - if (current_user.access != "finance")
+                .nav-item
+                  = link_to timesheets_path, class: 'nav-link' do
+                    %i.bi-calendar-week-fill
+                    Timesheets
+                    &nbsp;
                   
-              - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin")
+              - if (current_user.access == "admin") || (current_user.access == "manager")
                 .nav-item
                 = link_to users_path, class: 'nav-link' do
-                  %i.bi-people-fill
+                  %i.bi-person-square
                   Employees
                   &nbsp;
+              - if (current_user.access == "admin")
                 .nav-item
                 = link_to internal_tasks_path, class: 'nav-link' do
-                  %i.bi-list-task
+                  %i.bi-file-earmark-text-fill
                   Internal Tasks
+                  &nbsp;
+
+              - if (current_user.access == "admin") || (current_user.access == "finance") || (current_user.access == "manager")
+                .nav-item
+                = link_to "/export/csv", class: 'nav-link' do
+                  %i.bi-cash-stack
+                  Download Finance Data
                   &nbsp;
 
             %nav.navbar-nav.ms-auto.fw-bold

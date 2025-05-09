@@ -37,7 +37,7 @@ class Ability
       can :manage, Role
       can :manage, ZiiplineProject
       can :manage, PlaceholderInProject
-    elsif (user.access == "user") || (user.access == "employee")
+    elsif (user.access == "user") || (user.access == "employee") || (user.access == "finance")
       can :read, Client
       can :read, EmployeeInProject
       can :read, Role

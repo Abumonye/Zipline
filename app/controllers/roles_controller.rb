@@ -79,7 +79,7 @@ class RolesController < ApplicationController
       params.require(:role).permit(:name, :hourly_rate, :id)
     end
 
-    # Used to only allow managers to do management tasks
+    # Used to only allow managers and admins to do management tasks
     def authorize_manager_admin!
       unless (current_user.access == "manager") || (current_user.access == "admin")
         redirect_to roles_path, alert: "You are not authorized to perform this action."

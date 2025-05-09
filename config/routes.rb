@@ -5,7 +5,11 @@ Rails.application.routes.draw do
     omniauth_callbacks: 'users/omniauth_callbacks' }
 
   resources :placeholder_in_projects
-  resources :ziipline_projects
+  resources :ziipline_projects do
+    member do
+      patch :toggle_status
+    end
+  end
   resources :employee_in_projects
   resources :internal_tasks
   resources :roles
@@ -18,6 +22,7 @@ Rails.application.routes.draw do
   resources :employees do
     member do
       get :utilisation
+      get :update_password
     end
   end
   resources :users do

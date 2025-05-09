@@ -7,10 +7,16 @@
     
     %input{:type => "hidden", :name => "user", :value => params[:user]} #{params[:user]}
 
-    %label{:for => "task"} 
-    %input#task{:type => "radio", :name => "log_type", :value => "task" , :checked => "checked"} task 
-    %label{:for => "project"} 
-    %input#project{:type => "radio", :name => "log_type", :value => "project"} project  
+    - if @timesheet.ziipline_project == nil
+      %label{:for => "task"} 
+      %input#task{:type => "radio", :name => "log_type", :value => "task" , :checked => "checked"} task 
+      %label{:for => "project"} 
+      %input#project{:type => "radio", :name => "log_type", :value => "project"} project  
+    - if @timesheet.internal_task == nil
+      %label{:for => "task"} 
+      %input#task{:type => "radio", :name => "log_type", :value => "task"} task 
+      %label{:for => "project"} 
+      %input#project{:type => "radio", :name => "log_type", :value => "project" , :checked => "checked"} project  
 
     #task-fields
       = f.fields_for :internal_task_in_timesheet do |task_fields|

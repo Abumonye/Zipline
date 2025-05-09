@@ -41,7 +41,11 @@ RSpec.describe User, type: :model do
   let!(:employee) { FactoryBot.create(:user, access: "user") }
 
   describe '#list_projects' do
+    # Lists assigned projects
+    # Argument of true is for non-"completed" projects
+    # Argument of false is for all assigned projects
     context "with both a current and completed project" do
+      # Check managers and employees separately as they search for projects differently
       before do
         project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete")
         employee_in_project1 = create(:employee_in_project, user: employee, ziipline_project: project1)
@@ -96,6 +100,8 @@ RSpec.describe User, type: :model do
   end
 
   describe '#list_clients' do
+    # Argument of true is for non-"completed" projects
+    # Argument of false is for all assigned projects
     context "2 clients with current projects" do
       before do
         project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "planned")
