@@ -62,7 +62,7 @@
                     Timesheets
                     &nbsp;
                   
-              - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin")
+              - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin") || (current_user.access == "manager")
                 .nav-item
                 = link_to users_path, class: 'nav-link' do
                   %i.bi-person-square
@@ -74,7 +74,7 @@
                   Internal Tasks
                   &nbsp;
 
-              - if (current_user.access == "admin") || (current_user.access == "finance")
+              - if (current_user.access == "admin") || (current_user.access == "finance") || (current_user.access == "manager")
                 .nav-item
                 = link_to "/export/csv", class: 'nav-link' do
                   %i.bi-cash-stack

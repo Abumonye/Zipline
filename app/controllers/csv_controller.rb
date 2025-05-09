@@ -1,7 +1,7 @@
 require 'csv'
 
 class CsvController < ApplicationController
-  before_action :authorize_admin_finance!
+  before_action :authorize_admin_finance_manager!
 
   # GET /export/csv
   def export
@@ -21,8 +21,8 @@ class CsvController < ApplicationController
   end
 
   private
-    def authorize_admin_finance!
-      unless (current_user.access == "admin") || (current_user.access == "finance")
+    def authorize_admin_finance_manager!
+      unless (current_user.access == "admin") || (current_user.access == "finance") || (current_user.access == "manager")
         redirect_to root_path(), alert: "Failure - You are not authorized to perform this action."
       end
     end

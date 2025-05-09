@@ -2,7 +2,7 @@
   .col-sm-8.col-lg-6
     .card
       .card-header.d-flex.justify-content-center.fs-5.fw-bold
-        Utilisation Over the Last #{@title}
+        #{User.find(params[:id]).first_name + " " + User.find(params[:id]).last_name} - Utilisation Over the Last #{@title}
       .card-body
         = line_chart @utilisation,
           suffix: "%",

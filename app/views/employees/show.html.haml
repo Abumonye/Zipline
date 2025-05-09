@@ -15,8 +15,10 @@
             %dt.col-md-3 Role:
             %dd.col-md-9= @user.role.name
       .card-footer.d-flex
-        = link_to 'Edit', edit_employee_path, class: 'btn btn-outline-secondary me-2'
-        = link_to "Update Password", update_password_employee_path, class: 'btn btn-outline-secondary me-2 ms-auto'
+        = link_to "Utilisation", "/employees/#{@user.id}/utilisation", class: 'btn btn-outline-secondary me-2'
+        - if current_user.id == @user.id
+          = link_to 'Edit', edit_employee_path, class: 'btn btn-outline-secondary me-2'
+          = link_to "Update Password", update_password_employee_path, class: 'btn btn-outline-secondary me-2 ms-auto'
 
 .row.justify-content-center
   .col-sm-8.col-lg-6
