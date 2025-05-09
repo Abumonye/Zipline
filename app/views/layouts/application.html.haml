@@ -62,12 +62,13 @@
                     Timesheets
                     &nbsp;
                   
-              - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin") || (current_user.access == "manager")
+              - if (current_user.access == "admin") || (current_user.access == "manager")
                 .nav-item
                 = link_to users_path, class: 'nav-link' do
                   %i.bi-person-square
                   Employees
                   &nbsp;
+              - if (current_user.access == "admin")
                 .nav-item
                 = link_to internal_tasks_path, class: 'nav-link' do
                   %i.bi-file-earmark-text-fill
