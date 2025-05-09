@@ -39,15 +39,15 @@ RSpec.describe EmployeeInProject, type: :model do
         employee2_in_project2 = create(:employee_in_project, user: employee2, ziipline_project: project2, assignment_hours: 20)
         employee3_in_project3 = create(:employee_in_project, user: employee3, ziipline_project: project3, assignment_hours: 10)
       end
-      it "returns array of length 1" do
+      it "returns array of length 1 (amount of available employees)" do
         employee_in_project = EmployeeInProject.new()
         expect(employee_in_project.list_of_available_employees_and_hours(1000).count).to eq 1
       end
-      it "returns employee3" do
+      it "returns employee3 (name of the 1 available employee)" do
         employee_in_project = EmployeeInProject.new()
         expect(employee_in_project.list_of_available_employees_and_hours(1000)[0][0].first_name).to eq "employee3"
       end
-      it "returns hours value of 10" do
+      it "returns hours value of 10 (availability of the 1 available employee)" do
         employee_in_project = EmployeeInProject.new()
         expect(employee_in_project.list_of_available_employees_and_hours(1000)[0][1]).to eq "10"
       end
@@ -63,7 +63,7 @@ RSpec.describe EmployeeInProject, type: :model do
         employee1_in_project2 = create(:employee_in_project, user: employee1, ziipline_project: project2, assignment_hours: 20)
         employee2_in_project2 = create(:employee_in_project, user: employee2, ziipline_project: project2, assignment_hours: 20)
       end
-      it "returns 1 employee" do
+      it "returns 1 employee (the one with availability)" do
         employee_in_project = EmployeeInProject.new()
         expect(employee_in_project.list_of_available_employees_and_hours(1000).count).to eq 1
       end
@@ -78,7 +78,7 @@ RSpec.describe EmployeeInProject, type: :model do
         project3 = create(:ziipline_project, client: client1, manager: manager, project_status: "planned")
         employee1_in_project1 = create(:employee_in_project, user: employee1, ziipline_project: project1)
       end
-      it "returns 2 employees" do
+      it "returns 2 employees (the ones not assigned to the project)" do
         employee_in_project = EmployeeInProject.new()
         expect(employee_in_project.list_of_available_employees_and_hours(1000).count).to eq 2
       end
@@ -89,7 +89,7 @@ RSpec.describe EmployeeInProject, type: :model do
         project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 1000)
         employee1_in_project1 = create(:employee_in_project, user: employee1, ziipline_project: project1)
       end
-      it "returns 0 employees" do
+      it "returns 0 employees (as all are already assigned to current project)" do
         employee_in_project = EmployeeInProject.new()
         expect(employee_in_project.list_of_available_employees_and_hours(1000).count).to eq 0
       end
@@ -101,7 +101,7 @@ RSpec.describe EmployeeInProject, type: :model do
         project2 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 1000)
         employee1_in_project1 = create(:employee_in_project, user: employee1, ziipline_project: project1, assignment_hours: 20)
       end
-      it "returns 0 employees" do
+      it "returns 0 employees (no employees have available hours)" do
         employee_in_project = EmployeeInProject.new()
         expect(employee_in_project.list_of_available_employees_and_hours(1000).count).to eq 0
       end
@@ -110,7 +110,7 @@ RSpec.describe EmployeeInProject, type: :model do
       before do
         project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete", id: 1000)
       end
-      it "returns 0 employees" do
+      it "returns 0 employees (non-employees can't be assigned to projects)" do
         employee_in_project = EmployeeInProject.new()
         expect(employee_in_project.list_of_available_employees_and_hours(1000).count).to eq 0
       end
@@ -125,6 +125,7 @@ RSpec.describe EmployeeInProject, type: :model do
         employee_assignment = EmployeeInProject.create(user: employee, ziipline_project: project, assignment_level: "Part Time", assignment_hours: 10)
         expect(employee_assignment.update_placeholder(employee_assignment.assignment_hours)).to eq true
         placeholder.reload
+        # Checks placeholder has been updated (original_placeholder_hours - employee_hours)
         expect(placeholder.assignment_hours).to eq 10
       end
 
@@ -135,6 +136,7 @@ RSpec.describe EmployeeInProject, type: :model do
         employee = User.create(first_name: "1", last_name: "2", access: "employee", roles_id: role1.id)
         employee_assignment = EmployeeInProject.create(user: employee, ziipline_project: project, assignment_level: "Part Time", assignment_hours: 10)
         expect(employee_assignment.update_placeholder(employee_assignment.assignment_hours)).to eq true
+        # Checks the placeholder has been deleted, as it would have been at negative assigned hours
         expect(PlaceholderInProject.all.count).to eq 0
       end
     end
@@ -143,6 +145,7 @@ RSpec.describe EmployeeInProject, type: :model do
         placeholder = PlaceholderInProject.create(role: role2, ziipline_project: project, assignment_hours: 20)
         employee = User.create(first_name: "1", last_name: "2", access: "employee", roles_id: role1.id)
         employee_assignment = EmployeeInProject.create(user: employee, ziipline_project: project, assignment_level: "Part Time", assignment_hours: 10)
+        # Returns false as it hasn't needed to update a placeholder
         expect(employee_assignment.update_placeholder(employee_assignment.assignment_hours)).to eq false
         placeholder.reload
         expect(placeholder.assignment_hours).to eq 20
@@ -159,6 +162,7 @@ RSpec.describe EmployeeInProject, type: :model do
         employee_assignment.update(assignment_hours: 5)
         expect(employee_assignment.update_placeholder(difference)).to eq true
         placeholder.reload
+        # Checks the placeholder has been correctly updated
         expect(placeholder.assignment_hours).to eq 15
       end
     end

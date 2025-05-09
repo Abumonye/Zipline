@@ -61,6 +61,8 @@ describe "Managing Placeholder Assignments" do
       visit "/ziipline_projects"
       click_on "Employee Assignments" 
       click_on "Assign Placeholder"
+
+      select "Developer", from: "Select Role For Placeholder"
       click_on "Save"
 
       expect(page).to have_content "Failure - Invalid hours assigned."
@@ -71,6 +73,7 @@ describe "Managing Placeholder Assignments" do
       click_on "Employee Assignments" 
       click_on "Assign Placeholder"
 
+      # Checks the drop down list for choices doesn't contain "Architect"
       expect(page).to_not have_content "Architect"
     end
 
@@ -97,6 +100,8 @@ describe "Managing Placeholder Assignments" do
 
     specify "An assigned placeholder is shown on the role index" do
       visit "/roles"
+      
+      # Checks the amount of placeholder assigned hours is shown
       within(:css, "#role_#{role1.id}") { expect(page).to have_content "10" }
     end
 

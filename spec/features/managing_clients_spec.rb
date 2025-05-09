@@ -26,8 +26,8 @@ describe "Managing clients" do
 
     specify "I can filter the client list by clients with which I have current projects" do
       visit "/clients"
-
       click_on "View My Current Clients"
+
       expect(page).to have_content 'client1'
       expect(page).to_not have_content 'client2'
     end
@@ -48,24 +48,29 @@ describe "Managing clients" do
 
     specify "I cannot edit a client" do
       visit "/clients"
+
       within(:css, "#client_#{client1.id}") { expect(page).to_not have_button "Edit" }
     end
 
     specify "I cannot hide a client" do
       visit "/clients"
+
       within(:css, "#client_#{client1.id}") { expect(page).to_not have_button "Hide" }
     end
 
     specify "I cannot create a client" do
       visit "/clients"
+
       expect(page).to_not have_button "New Client"
     end
 
     specify "I can view a client's project details" do
       visit "/clients"
       within(:css, "#client_#{client1.id}") { click_on 'Details' }
+      # Clicks "Show" button for project listed on page
       click_on "Show"
 
+      # Checks project details are shown
       expect(page).to have_content 'Project1'
       expect(page).to have_content 'client1'
       expect(page).to have_content 'planned'
@@ -75,6 +80,9 @@ describe "Managing clients" do
       visit "/clients"
       within(:css, "#client_#{client1.id}") { click_on 'Details' }
       click_on "Back to Client List"
+
+      expect(page).to have_content 'client1'
+      expect(page).to have_content 'client2'
     end
 
   end
@@ -94,8 +102,8 @@ describe "Managing clients" do
 
     specify "I can filter the client list by clients with which I have current projects" do
       visit "/clients"
-
       click_on "View My Current Clients"
+      
       expect(page).to have_content 'client1'
       expect(page).to_not have_content 'client2'
       expect(page).to_not have_content 'client3'

@@ -5,7 +5,6 @@ describe "Managing roles" do
   let!(:admin) { create(:user, access: "admin") }
   let!(:role1) { create(:role, name: "Architect", hourly_rate: 75)}
   let!(:role2) { create(:role, name: "Developer", hourly_rate: 50)}
-
   let!(:employee) { create(:user, access: "employee", role: role1) }
   let!(:client) { create(:client, name: "client") }
   let!(:project) { create(:ziipline_project, project_name: "Project", manager: manager, client: client, project_status: "planned")}
@@ -48,6 +47,7 @@ describe "Managing roles" do
 
     specify "I can't create a new role" do
       visit "/roles"
+
       expect(page).to_not have_button "New Role"
     end
 
@@ -72,7 +72,7 @@ describe "Managing roles" do
       expect(page).to have_content "RoleExample"
     end
 
-    specify "I can't create a role without name or hourly rate" do
+    specify "I can't create a role without name and/or hourly rate" do
       visit "/roles"
       click_on "New Role"
       click_on "Save"

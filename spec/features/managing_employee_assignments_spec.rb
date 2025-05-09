@@ -27,18 +27,21 @@ describe "Managing Employee Assignments" do
     specify "I can't assign an employee" do
       visit "/ziipline_projects"
       click_on "Employee Assignments" 
+
       expect(page).to_not have_button "Assign Employee"
     end
 
     specify "I can't edit an employee" do
       visit "/ziipline_projects"
       click_on "Employee Assignments" 
+
       expect(page).to_not have_button "Edit"
     end
 
     specify "I can't remove an employee" do
       visit "/ziipline_projects"
       click_on "Employee Assignments" 
+
       expect(page).to_not have_button "Remove"
     end
 
@@ -68,7 +71,6 @@ describe "Managing Employee Assignments" do
       click_on "Employee Assignments" 
       click_on "Assign Employee"
 
-      employee_details = employee1.first_name + " " + employee1.last_name + "   ||  Role: " + (employee1.role.name) + "  ||  Available Hours: 20"
       select employee1.id, from: "Select Employee"
       fill_in 'Assignment Hours', with: 15
       fill_in "Assignment Level (Small Text Summary)", with: "Part Time"
@@ -85,6 +87,7 @@ describe "Managing Employee Assignments" do
       click_on "Employee Assignments" 
       click_on "Assign Employee"
 
+      # Checks the assigned employee isn't listed as an option
       expect(page).to_not have_content employee2.first_name
     end
 
@@ -105,8 +108,10 @@ describe "Managing Employee Assignments" do
       visit "/ziipline_projects"
       click_on "Employee Assignments" 
 
+      # Checks if the flash message for date removal has been shown
       flash_message = "Removed " + employee4.first_name + " " + employee4.last_name + " because their end date has passed"
       expect(page).to have_content flash_message
+      expect(page).to_not have_content employee4.email
     end
 
     specify "I cannot assign an employee with no availability" do
@@ -114,6 +119,7 @@ describe "Managing Employee Assignments" do
       click_on "Employee Assignments" 
       click_on "Assign Employee"
 
+      # Checks the unavailable employee isn't an option
       expect(page).to_not have_content employee3.first_name
     end
 
@@ -140,6 +146,7 @@ describe "Managing Employee Assignments" do
 
     specify "I can see the changed role availability on the role index" do
       visit "/roles"
+      # Checks the current available hours for role is displayed
       within(:css, "#role_#{role.id}") { expect(page).to have_content "7" }
     end
 
@@ -167,6 +174,7 @@ describe "Managing Employee Assignments" do
       click_on "Save"
 
       expect(page).to have_content "Failure - Too many hours assigned."
+      # Checks the original hours is preserved
       within(:css, "#employee_in_project_#{employee_in_project.id}") { expect(page).to have_content "13"}
     end
 
@@ -179,6 +187,7 @@ describe "Managing Employee Assignments" do
       click_on "Save"
 
       expect(page).to have_content "Employee was successfully edited and placeholder changed accordingly."
+      # Correctly displayed new placeholder hours (original_placeholder_hours - employee_hours_change)
       within(:css, "#placeholder_in_project_#{placeholder_in_project.id}") { expect(page).to have_content "7"}
     end
 
@@ -190,7 +199,9 @@ describe "Managing Employee Assignments" do
       fill_in 'Assignment Hours', with: 25
       click_on "Save"
 
+      # When placeholder hours <= 0, removes the placeholder
       expect(page).to have_content "Employee was successfully edited and placeholder changed accordingly."
+      # Checks there isn't a placeholder able to be removed
       expect(page).to_not have_button "Remove"
     end
 
