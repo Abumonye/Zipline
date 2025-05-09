@@ -3,6 +3,7 @@
 # Table name: ziipline_projects
 #
 #  id               :bigint           not null, primary key
+#  active           :boolean          default(TRUE)
 #  budget_available :decimal(, )
 #  budget_used      :decimal(, )
 #  client_name      :string

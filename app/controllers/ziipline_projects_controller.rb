@@ -1,5 +1,5 @@
 class ZiiplineProjectsController < ApplicationController
-  before_action :set_ziipline_project, only: %i[ show edit update destroy ]
+  before_action :set_ziipline_project, only: %i[ show edit update destroy toggle_status ]
   before_action :authorize_manager!, only: %i[new create edit update destroy]
 
 
@@ -49,6 +49,12 @@ class ZiiplineProjectsController < ApplicationController
     else
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def toggle_status
+    @ziipline_project.update(active: !@ziipline_project.active)
+    status = @ziipline_project.active ? 'brought back' : 'hidden'
+    redirect_to ziipline_projects_path, notice: "Project has been #{status}."
   end
 
   # DELETE /ziipline_projects/1

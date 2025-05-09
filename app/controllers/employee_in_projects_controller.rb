@@ -7,7 +7,8 @@ class EmployeeInProjectsController < ApplicationController
   def index
     # Finds all the employee assignments for the requested project
     @project_id = params[:project_id]
-    @project_name = ZiiplineProject.find(@project_id).project_name
+    @project = ZiiplineProject.find(@project_id)
+    @project_name = @project.project_name
 
     @assigned_employees = EmployeeInProject.where(ziipline_project_id: @project_id) if @project_id.present?
     # Checks if an assignment end date has passed, and removes those which have
