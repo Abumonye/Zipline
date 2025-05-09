@@ -71,6 +71,14 @@
                   %i.bi-file-earmark-text-fill
                   Internal Tasks
                   &nbsp;
+
+              - if (current_user.access == "admin") || (current_user.access == "finance")
+                .nav-item
+                = link_to "/export/csv", class: 'nav-link' do
+                  %i.bi-cash-stack
+                  Download Finance Data
+                  &nbsp;
+
             %nav.navbar-nav.ms-auto.fw-bold
               = current_user.first_name + " " + current_user.last_name if user_signed_in?
             %nav.navbar-nav
