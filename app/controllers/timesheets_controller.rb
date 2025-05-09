@@ -1,6 +1,8 @@
 class TimesheetsController < ApplicationController
   before_action :set_timesheet, only: %i[ show edit update destroy ]
   
+  authorize_resource
+
   def new
     @timesheet = Timesheet.new
     @timesheet.build_internal_task_in_timesheet
@@ -67,10 +69,10 @@ class TimesheetsController < ApplicationController
 
     if @timesheet.save
       if params[:user].present?
-        redirect_to timesheets_path(user: params[:user]), notice: "Internal task was successfully created."
+        redirect_to timesheets_path(user: params[:user]), notice: "Timesheet was successfully created."
 
       else
-        redirect_to timesheets_path, notice: "Internal task was successfully created."
+        redirect_to timesheets_path, notice: "Timesheet was successfully created."
       end
     else
       render :new, status: :unprocessable_entity

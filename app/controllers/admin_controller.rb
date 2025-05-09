@@ -1,6 +1,6 @@
 class AdminController < ApplicationController
     before_action :set_user, only: %i[edit_user_role update_user_role]
-    before_action :authorize_admin!
+    before_action :authorize_admin_HR!
   
     def edit_user_role
       @roles = Role.all
@@ -22,8 +22,8 @@ class AdminController < ApplicationController
       @user = User.find(params[:id])
     end
   
-    def authorize_admin!
-      unless (current_user&.role&.name&.downcase == "admin") || (current_user.access == "admin")
+    def authorize_admin_HR!
+      unless (current_user.access == "HR") || (current_user.access == "admin")
         redirect_to root_path, alert: "You are not authorized to perform this action."
       end
     end

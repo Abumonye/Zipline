@@ -1,14 +1,15 @@
 .card
   .card-header.d-flex.align-items-center
     %span Listing Roles
-    - if (current_user.access == "admin")
+    - if can?(:create, Role)
       = link_to 'New Role', new_role_path, class: 'btn btn-outline-secondary ms-auto'
-  - if can?(:manage, Role)
+  - if can?(:read, Role)
     %table.table
       %thead
         %tr
           %th Role name
-          %th Hourly rate
+          - if current_user.access != "HR"
+            %th Hourly rate
           %th No of Employees
           %th Total Employee Hours
           %th Available Employee Hours
@@ -18,14 +19,13 @@
         - @roles.each do |role, employees, total_hours, available_hours, placeholder_hours|
           %tr[role]
             %td= role.name
-            %td= "£" + role.hourly_rate.to_s
+            - if current_user.access != "HR"
+              %td= "£" + role.hourly_rate.to_s
             %td= employees
             %td= total_hours
             %td= available_hours
             %td= placeholder_hours
             %td
               .btn-toolbar.float-end
-                - if can?(:manage, Role)
+                - if can?(:edit, Role)
                   = link_to 'Edit', edit_role_path(role), class: 'btn btn-outline-secondary ms-1 btn-sm'
-  - if (current_user.access != "manager") && (current_user.access != "admin")
-    %span Not Authorised to view role details

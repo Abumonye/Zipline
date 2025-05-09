@@ -1,6 +1,8 @@
 class InternalTasksController < ApplicationController
   before_action :set_internal_task, only: %i[ show edit update destroy ]
 
+  authorize_resource
+
   # GET /internal_tasks
   def index
     @internal_tasks = InternalTask.all
