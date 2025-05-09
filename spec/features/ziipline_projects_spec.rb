@@ -50,15 +50,15 @@ RSpec.feature "ZiiplineProjects", type: :feature do
     expect(page).to have_content("Updated Name")
   end
 
-  scenario 'User deletes a project' do
+  scenario 'User hides a project' do
     project = create(:ziipline_project, project_name: 'Temp Project')
   
     visit ziipline_projects_path
     expect(page).to have_content('Temp Project')
   
-    click_link('Destroy', match: :first)
+    click_link('Hide', match: :first)
   
-    expect(page).not_to have_content('Temp Project')
+    expect(page).to have_content('Hidden Projects')
   end  
 
   scenario "User views a project" do
