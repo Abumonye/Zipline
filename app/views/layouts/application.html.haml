@@ -49,16 +49,18 @@
                     %i.bi-currency-pound
                     Roles & Charge Rates
                     &nbsp;
-              .nav-item
-                = link_to utilisation_employee_path(current_user.id), class: 'nav-link' do
-                  %i.bi-graph-up
-                  Utilisation
-                  &nbsp;
-              .nav-item
-                = link_to timesheets_path, class: 'nav-link' do
-                  %i.bi-calendar-week-fill
-                  Timesheets
-                  &nbsp;
+              - if (current_user.access != "admin") && (current_user.access != "finance")
+                .nav-item
+                  = link_to utilisation_employee_path(current_user.id), class: 'nav-link' do
+                    %i.bi-graph-up
+                    Utilisation
+                    &nbsp;
+              - if (current_user.access != "finance")
+                .nav-item
+                  = link_to timesheets_path, class: 'nav-link' do
+                    %i.bi-calendar-week-fill
+                    Timesheets
+                    &nbsp;
                   
               - if (current_user.role&.name&.downcase == "admin") || (current_user.access == "admin")
                 .nav-item
