@@ -1,7 +1,7 @@
 !!!
 %html{ lang: 'en-GB' }
   %head
-    %title Project
+    %title Ziipline
 
     %meta{ :'http-equiv' => "content-type", content: "text/html; charset=utf-8" }
     %meta{ :'http-equiv' => 'X-UA-Compatible', content: 'IE=edge' }
@@ -10,7 +10,7 @@
     - if content_for(:description)
       %meta{ content: content_for(:description), name: 'description' }
 
-    %title= ["Project", content_for(:title)].compact.join(' - ')
+    %title= ["Ziipline", content_for(:title)].compact.join(' - ')
 
     = csrf_meta_tags
     = csp_meta_tag
@@ -33,49 +33,65 @@
                   %i.bi-house-fill
                   Home
                   &nbsp;
-              .nav-item
-                = link_to ziipline_projects_path(show: "All"), class: 'nav-link' do
-                  %i.bi-clipboard2-data-fill
-                  Projects
-                  &nbsp;
-              .nav-item
-                = link_to clients_path(show: "All"), class: 'nav-link' do
-                  %i.bi-people-fill
-                  Clients
-                  &nbsp;
-              - if (current_user.access == "manager") || (current_user.access == "admin")
+              - if can?(:read, ZiiplineProject)
+                .nav-item
+                  = link_to ziipline_projects_path(show: "All"), class: 'nav-link' do
+                    %i.bi-clipboard2-data-fill
+                    Projects
+                    &nbsp;
+              - if can?(:read, Client)
+                .nav-item
+                  = link_to clients_path(show: "All"), class: 'nav-link' do
+                    %i.bi-people-fill
+                    Clients
+                    &nbsp;
+
+              - if can?(:read, Role) && (current_user.access != "HR")
                 .nav-item
                   = link_to roles_path, class: 'nav-link' do
                     %i.bi-currency-pound
                     Roles & Charge Rates
                     &nbsp;
-              - if (current_user.access != "admin") && (current_user.access != "finance")
+              - if can?(:read, Role) && (current_user.access == "HR")
+                .nav-item
+                  = link_to roles_path, class: 'nav-link' do
+                    %i.bi-currency-pound
+                    Roles
+                    &nbsp;
+
+              - if (current_user.access == "employee")
                 .nav-item
                   = link_to utilisation_employee_path(current_user.id), class: 'nav-link' do
                     %i.bi-graph-up
                     Utilisation
                     &nbsp;
-              - if (current_user.access != "finance")
                 .nav-item
                   = link_to timesheets_path, class: 'nav-link' do
                     %i.bi-calendar-week-fill
-                    Timesheets
+                    My Timesheets
                     &nbsp;
                   
-              - if (current_user.access == "admin") || (current_user.access == "manager")
+              - if can?(:read, User) && (current_user.access == "admin")
                 .nav-item
                 = link_to users_path, class: 'nav-link' do
                   %i.bi-person-square
                   Employees
                   &nbsp;
-              - if (current_user.access == "admin")
+              - if can?(:read, User) && (current_user.access != "admin")
+                .nav-item
+                = link_to users_path, class: 'nav-link' do
+                  %i.bi-person-square
+                  Employees & Timesheets
+                  &nbsp;
+              
+              - if can?(:read, InternalTask)
                 .nav-item
                 = link_to internal_tasks_path, class: 'nav-link' do
                   %i.bi-file-earmark-text-fill
                   Internal Tasks
                   &nbsp;
 
-              - if (current_user.access == "admin") || (current_user.access == "finance") || (current_user.access == "manager")
+              - if (current_user.access == "finance") || (current_user.access == "manager") || (current_user.access == "executive")
                 .nav-item
                 = link_to "/export/csv", class: 'nav-link' do
                   %i.bi-cash-stack

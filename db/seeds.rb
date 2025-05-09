@@ -85,6 +85,24 @@ User.where(email: 'finance@test.com').first_or_create!(
     available_hours: 11
 )
 
+User.where(email: 'HR@test.com').first_or_create!(
+    password: 'Password1234', 
+    password_confirmation: 'Password1234',
+    access: "HR",
+    first_name: "HR",
+    last_name: "Surname",
+    available_hours: 11
+)
+
+User.where(email: 'executive@test.com').first_or_create!(
+    password: 'Password1234', 
+    password_confirmation: 'Password1234',
+    access: "executive",
+    first_name: "executive",
+    last_name: "Surname",
+    available_hours: 11
+)
+
 # Clear existing data
 Timesheet.delete_all
 # Create a sample user if needed

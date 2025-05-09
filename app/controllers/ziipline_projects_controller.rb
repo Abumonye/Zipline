@@ -2,6 +2,7 @@ class ZiiplineProjectsController < ApplicationController
   before_action :set_ziipline_project, only: %i[ show edit update destroy toggle_status ]
   before_action :authorize_manager!, only: %i[new create edit update destroy]
 
+  authorize_resource
 
   # GET /ziipline_projects
   def index

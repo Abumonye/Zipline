@@ -1,31 +1,32 @@
-.card
-  .card-header.d-flex.align-items-center
-    %span= "Listing Timesheet for #{@fullname}, #{@email}"
+- if (current_user.id == @user.id) || (current_user.access == "manager") || (current_user.access == "HR")
+  .card
+    .card-header.d-flex.align-items-center
+      %span= "Listing Timesheet for #{@fullname}, #{@email}"
 
-  .card-header.d-flex.align-items-center
-    %span Weeks
+    .card-header.d-flex.align-items-center
+      %span Weeks
 
-    = link_to 'Next Week' , timesheets_path(date: (@start_date + 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
-    = link_to 'Prev Week' , timesheets_path(date: (@start_date - 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
+      = link_to 'Next Week' , timesheets_path(date: (@start_date + 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
+      = link_to 'Prev Week' , timesheets_path(date: (@start_date - 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
 
-  - 5.times do |i|
-    %h1= "#{display_date(@start_date + i)} - total: #{Timesheet.total_per_day(@start_date + i, @user)}"
-    = link_to 'Log Time' , new_timesheet_path(date: @start_date + i, user: params[:user]), class: 'btn btn-outline-secondary ms-1 btn-sm'
-    %table.table
-      %thead
-        %tr
-          %th Time spent
-          %th Name
-          %th
-      %tbody
-        - @timesheets[i].each do |timesheet|
+    - 5.times do |i|
+      %h1= "#{display_date(@start_date + i)} - total: #{Timesheet.total_per_day(@start_date + i, @user)}"
+      = link_to 'Log Time' , new_timesheet_path(date: @start_date + i, user: params[:user]), class: 'btn btn-outline-secondary ms-1 btn-sm'
+      %table.table
+        %thead
           %tr
-            %td= timesheet.time_spent
-            %td= "#{timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)}#{timesheet.project_in_timesheet.try(:ziipline_project).try(:project_name)}"
-            %td
-              .btn-toolbar.float-end
-                = link_to 'Edit', edit_timesheet_path(timesheet), class: 'btn btn-outline-secondary ms-1 btn-sm'
-                = link_to 'Destroy', timesheet, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
-  
-  = "Weekly total: #{@weekly_total}"
-  = render "hour_per_project" 
+            %th Time spent
+            %th Name
+            %th
+        %tbody
+          - @timesheets[i].each do |timesheet|
+            %tr
+              %td= timesheet.time_spent
+              %td= "#{timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)}#{timesheet.project_in_timesheet.try(:ziipline_project).try(:project_name)}"
+              %td
+                .btn-toolbar.float-end
+                  = link_to 'Edit', edit_timesheet_path(timesheet), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                  = link_to 'Destroy', timesheet, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+    
+    = "Weekly total: #{@weekly_total}"
+    = render "hour_per_project" 

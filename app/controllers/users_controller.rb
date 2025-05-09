@@ -1,7 +1,9 @@
 class UsersController < ApplicationController
-    before_action :authorize_admin_manager!
+    before_action :authorize_admin_manager_HR!
     before_action :set_user, only: %i[toggle_status edit update]
   
+    authorize_resource
+
     # GET /users
     def index
       @users = User.includes(:role).all
@@ -55,8 +57,8 @@ class UsersController < ApplicationController
       @user = User.find(params[:id])
     end
     
-    def authorize_admin_manager!
-      unless (current_user&.role&.name&.downcase == "admin") || (current_user.access == "admin") || (current_user.access == "manager")
+    def authorize_admin_manager_HR!
+      unless (current_user.access == "HR") || (current_user.access == "admin") || (current_user.access == "manager")
         redirect_to root_path, alert: "You are not authorized to perform this action."
       end
     end

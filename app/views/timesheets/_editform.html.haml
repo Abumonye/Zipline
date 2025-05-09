@@ -1,0 +1,32 @@
+- append_javascript_pack_tag('timesheet_fields')
+-# frozen_string_literal: true
+= simple_form_for(@timesheet) do |f|
+  .card-body
+    = f.input :date, wrapper_html: { class: 'mb-3' }
+    = f.input :time_spent, wrapper_html: { class: 'mb-3' }
+    
+    %input{:type => "hidden", :name => "user", :value => params[:user]} #{params[:user]}
+
+    - if @timesheet.ziipline_project == nil
+      %label{:for => "task"} 
+      %input#task{:type => "radio", :name => "log_type", :value => "task" , :checked => "checked"} task 
+      %label{:for => "project"} 
+      %input#project{:type => "radio", :name => "log_type", :value => "project"} project  
+    - if @timesheet.internal_task == nil
+      %label{:for => "task"} 
+      %input#task{:type => "radio", :name => "log_type", :value => "task"} task 
+      %label{:for => "project"} 
+      %input#project{:type => "radio", :name => "log_type", :value => "project" , :checked => "checked"} project  
+
+    #task-fields
+      = f.fields_for :internal_task_in_timesheet do |task_fields|
+        = task_fields.association :internal_task, label_method: :task_name, wrapper_html: { class: 'mb-3' }
+
+    #project-fields
+      = f.fields_for :project_in_timesheet do |project_fields|
+        = project_fields.association :ziipline_project, label_method: :project_name, wrapper_html: { class: 'mb-3' }
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back', timesheets_path(date: params[:date], user: params[:user]), class: 'btn btn-link ms-auto'

@@ -1,7 +1,8 @@
 .card
   .card-header.d-flex.align-items-center.justify-content-between
     %span Listing Users
-    = link_to 'New User', new_user_path, class: 'btn btn-outline-secondary btn-sm'
+    - if can?(:create, User)
+      = link_to 'New User', new_user_path, class: 'btn btn-outline-secondary btn-sm'
 
   %table.table
     %thead
@@ -17,14 +18,21 @@
         %tr
           %td= link_to "#{user.first_name} #{user.last_name}".strip, employee_path(user)
           %td= user.email
-          %td= user.role&.name || "No Role Assigned"
+          - if user.access == "employee"
+            %td= user.role&.name || "No Role Assigned"
+          - else
+            %td= user.access
           %td= user.active? ? "Active" : "Inactive"
           %td= user.utilisation
           %td
             .btn-toolbar.float-end
+            - if ((current_user.access == "manager") || (current_user.access == "HR")) && (user.access == "employee")
+              = link_to "Utilisation", utilisation_employee_path(user.id), class: 'btn btn-outline-secondary btn-sm'
+              = link_to "Timesheets" , timesheets_path(user: user.id), class: 'btn btn-outline-secondary btn-sm'
+            - if current_user.access == "HR"
+              = link_to 'Edit Role', edit_user_role_path(user), class: 'btn btn-outline-secondary btn-sm'
             - if current_user.access == "admin"
-              = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-primary btn-sm me-1'
+              = link_to 'Edit', edit_user_path(user), class: 'btn btn-outline-primary btn-sm'
               - if current_user.id != user.id
-                = link_to 'Edit Role', edit_user_role_path(user), class: 'btn btn-outline-secondary btn-sm'
                 = link_to(user.active? ? 'Deactivate' : 'Activate', toggle_status_user_path(user), method: :patch, data: { confirm: "Are you sure you want to change this user's status?" }, class: 'btn btn-outline-danger btn-sm ms-1')
 

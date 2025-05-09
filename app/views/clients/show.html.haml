@@ -25,7 +25,8 @@
                 %td= project.project_status
                 %td
                   .btn-toolbar.float-end
-                    = link_to 'Show', project, class: 'btn btn-outline-secondary btn-sm'
+                    - if can?(:read, ZiiplineProject)
+                      = link_to 'Show', project, class: 'btn btn-outline-secondary btn-sm'
       .card-footer.d-flex
         - if can?(:manage, Client)
           = link_to 'Edit', edit_client_path(@client), class: 'btn btn-link'

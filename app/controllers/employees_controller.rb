@@ -1,6 +1,8 @@
 class EmployeesController < ApplicationController
   before_action :set_user, only: %i[ show edit update destroy update_password ]
 
+
+
   # GET /users
   def index
     @users = User.all

@@ -21,8 +21,7 @@ class Role < ApplicationRecord
     available_hours = 0
 
     employees = User.where(roles_id: id)
-    employees = employees.where.not(access: "manager")
-    employees = employees.where.not(access: "admin")
+    employees = employees.where(access: "employee")
 
     employees.each do |employee|
       employee_numbers += 1

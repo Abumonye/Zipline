@@ -31,17 +31,36 @@ class Ability
 
     user ||= User.new
 
-    if (user.access == "manager") || (user.access == "admin")
+    if (user.access == "manager")
       can :manage, Client
       can :manage, EmployeeInProject
-      can :manage, Role
+      can [:read, :edit, :update], Role
       can :manage, ZiiplineProject
       can :manage, PlaceholderInProject
-    elsif (user.access == "user") || (user.access == "employee") || (user.access == "finance")
+      can [:read, :edit, :update], User
+      can :manage, Timesheet
+    elsif (user.access == "admin")
+      can :manage, Role
+      can :manage, InternalTask
+      can :manage, User
+    elsif (user.access == "finance")
+      can :read, ZiiplineProject
+      can :read, Client
+    elsif (user.access == "HR")
+      can [:read, :edit, :update], User
+      can :manage, Timesheet
+      can [:read, :edit, :update], Role
+    elsif (user.access == "executive")
+      can :read, ZiiplineProject
+      can :read, Client
+      can :read, Role
+    elsif (user.access == "employee")
+      can :read, ZiiplineProject
       can :read, Client
       can :read, EmployeeInProject
-      can :read, Role
       can :read, PlaceholderInProject
+      can [:show, :edit, :update], User
+      can :manage, Timesheet
     end
 
   end
