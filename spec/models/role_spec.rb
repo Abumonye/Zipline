@@ -18,8 +18,8 @@ RSpec.describe Role, type: :model do
   describe "#employee_metrics" do
     context "with multiple employees with multiple assignments" do
       before do
-        employee1 = FactoryBot.create(:user, access: "user", role: role1)
-        employee2 = FactoryBot.create(:user, access: "user", role: role1)
+        employee1 = FactoryBot.create(:user, access: "employee", role: role1)
+        employee2 = FactoryBot.create(:user, access: "employee", role: role1)
         project1 = create(:ziipline_project, client: client1, manager: manager, project_status: "complete")
         employee1_in_project1 = create(:employee_in_project, user: employee1, ziipline_project: project1)
         employee2_in_project1 = create(:employee_in_project, user: employee2, ziipline_project: project1)
@@ -39,8 +39,8 @@ RSpec.describe Role, type: :model do
     end
     context "with multiple employees with no assignments" do
       before do
-        employee1 = FactoryBot.create(:user, access: "user", role: role1)
-        employee2 = FactoryBot.create(:user, access: "user", role: role1)
+        employee1 = FactoryBot.create(:user, access: "employee", role: role1)
+        employee2 = FactoryBot.create(:user, access: "employee", role: role1)
       end
       it "returns 2 for employee number" do
         expect(role1.employee_metrics[0]).to eq 2
