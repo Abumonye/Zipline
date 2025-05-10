@@ -23,7 +23,7 @@
           - else
             %td= user.access
           %td= user.active? ? "Active" : "Inactive"
-          %td= user.utilisation
+          %td= user.utilisation.round.to_s + "%"
           %td
             .btn-toolbar.float-end
             - if ((current_user.access == "manager") || (current_user.access == "HR")) && (user.access == "employee")

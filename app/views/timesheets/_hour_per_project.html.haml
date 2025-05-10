@@ -6,5 +6,5 @@
       .card-body
         %dl.row.mb-0
           - @per_project.each do |name, hours|
-            %dt.col-md-3 = "#{name}:"
-            %dd.col-md-9 = "#{hours}"
+            %dt.col-md-3 #{name}:
+            %dd.col-md-9 #{hours} Hours

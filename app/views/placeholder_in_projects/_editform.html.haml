@@ -1,7 +1,7 @@
 -# frozen_string_literal: true
 = simple_form_for(@placeholder) do |f|
   .card-body
-    = f.input :assignment_hours, label: "Assignment Hours", wrapper_html: { class: 'mb-3' }
+    = f.input :assignment_hours, label: "Assignment Hours Per Week", wrapper_html: { class: 'mb-3' }
     = f.hidden_field :ziipline_project_id, value: @project_id
 
   .card-footer.d-flex
