@@ -1,13 +1,140 @@
 html {
-  min-height: 100%
+    min-height: 100%
 }
 
 body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    footer {
+        margin-top: auto;
+    }
+}
 
-  footer {
-    margin-top: auto;
-  }
+.card-header {
+    background-color: #FF8CA0;
+    color: white;
+    font-weight: bold;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-footer {
+    background-color: lighten(red, 30%);
+    font-weight: 500;
+    color: red;
+    padding: 0.75rem 1rem;
+}
+
+.table th {
+    // background-color: yellow;
+    color: black;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+// .btn-outline-secondary {
+//     border-color: grey;
+//     color: black;
+//     font-weight: 500;
+//     &:hover {
+//         background-color: grey;
+//         color: black;
+//     }
+// }
+.btn-outline-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: black !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    &:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: #122B6B !important;
+    }
+}
+
+.btn-outline-danger {
+    border-color: orange;
+    color: orange;
+    &:hover {
+        background-color: orange;
+        color: white;
+    }
+}
+
+.name-link {
+    color: black;
+    text-decoration: none;
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.btn.btn-primary {
+    background-color: #122B6B; // example: dark blue
+    border-color: #122B6B;
+    color: white;
+    font-weight: bold;
+    padding: 0.5rem 1.2rem;
+}
+
+.btn.btn-link {
+    color: #122B6B; // your brand primary
+    font-weight: 600;
+    text-decoration: underline;
+    padding: 0.5rem 1rem;
+}
+
+.btn.btn-link:hover {
+    color: #9BF2FB; // darker shade on hover
+    text-decoration: tomato;
+}
+
+.navbar {
+    background-color: #9BF2FB !important;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand img {
+    height: 50px;
+}
+
+.navbar .nav-link {
+    color: #122B6B !important;
+    font-weight: 500;
+    transition: color 0.3s ease, background-color 0.3s ease;
+    position: relative;
+}
+
+.navbar .nav-link:hover {
+    color: #FC4759 !important;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #FC4759;
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover::after {
+    width: 100%;
 }

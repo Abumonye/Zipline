@@ -16,7 +16,7 @@
     %tbody
       - @users.each do |user|
         %tr
-          %td= link_to "#{user.first_name} #{user.last_name}".strip, employee_path(user)
+          %td= link_to "#{user.first_name} #{user.last_name}".strip, employee_path(user), class: 'name-link'
           %td= user.email
           - if user.access == "employee"
             %td= user.role&.name || "No Role Assigned"
