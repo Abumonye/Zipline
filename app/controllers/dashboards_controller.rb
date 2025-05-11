@@ -20,9 +20,7 @@ class DashboardsController < ApplicationController
       # Timesheets Stats
       @weekly_total = Timesheet.total_per_week(get_monday(Date.today), current_user)
       @per_project = Timesheet.total_per_project_per_week(get_monday(Date.today), current_user)
-    end
-
-    if current_user.access == "manager"
+    elsif current_user.access == "manager"
       @in_progress_projects = current_user.list_projects(true).where(project_status: "in_progress").order(budget_available: :desc)
       @planned_projects = current_user.list_projects(true).where(project_status: "planned").order(budget_available: :desc)
       
@@ -36,9 +34,7 @@ class DashboardsController < ApplicationController
         available_hours_per_role.push(role.employee_metrics[2])
       end
       @roles = @roles.zip(available_hours_per_role, placeholder_hours_per_role)
-    end
-
-    if current_user.access == "HR"
+    elsif current_user.access == "HR"
       @users = User.where(access: "employee").filter {|user| user.utilisation <= 50}
 
       @roles = Role.all
@@ -62,6 +58,14 @@ class DashboardsController < ApplicationController
           end
         end
       end
+    elsif current_user.access == "finance"
+      @roles = Role.all
+
+      @in_progress_projects = ZiiplineProject.where(project_status: "in_progress").order(budget_available: :desc)
+      @planned_projects = ZiiplineProject.where(project_status: "planned").order(budget_available: :desc).where("start_date < ?", (Date.today + 30))
+      @completed_projects = ZiiplineProject.where(project_status: "complete").order(budget_available: :desc).where("end_date > ?", (Date.today - 30))
+    elsif current_user.access == "executive"
+    elsif current_user.access == "admin"
     end
 
   end
