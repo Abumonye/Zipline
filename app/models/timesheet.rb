@@ -43,13 +43,13 @@ class Timesheet < ApplicationRecord
     timesheets = timesheets.where(date: monday..(monday+4))
     timesheets.each do |t|
       #TODO once back in main remove the inter_task_in_timesheet since you can access with the through keyword
-      if t.internal_task_in_timesheet.present?
+      if (t.internal_task_in_timesheet.present?) && (t.internal_task_in_timesheet.internal_task != nil)
         if per_project[t.internal_task_in_timesheet.internal_task.task_name].present?
           per_project[t.internal_task_in_timesheet.internal_task.task_name] = per_project[t.internal_task_in_timesheet.internal_task.task_name] + t.time_spent
         else
           per_project[t.internal_task_in_timesheet.internal_task.task_name] = t.time_spent
         end
-      elsif t.project_in_timesheet.present?
+      elsif (t.project_in_timesheet.present?) && (t.project_in_timesheet.ziipline_project != nil)
         #TODO likewise remove the project in ...
         if per_project[t.project_in_timesheet.ziipline_project.project_name].present?
           per_project[t.project_in_timesheet.ziipline_project.project_name] = per_project[t.project_in_timesheet.ziipline_project.project_name] + t.time_spent

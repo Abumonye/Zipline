@@ -25,6 +25,7 @@ class DashboardsController < ApplicationController
     if current_user.access == "manager"
       @in_progress_projects = current_user.list_projects(true).where(project_status: "in_progress").order(budget_available: :desc)
       @planned_projects = current_user.list_projects(true).where(project_status: "planned").order(budget_available: :desc)
+      
       @clients = current_user.list_clients(true)
 
       @roles = Role.all
@@ -35,9 +36,32 @@ class DashboardsController < ApplicationController
         available_hours_per_role.push(role.employee_metrics[2])
       end
       @roles = @roles.zip(available_hours_per_role, placeholder_hours_per_role)
+    end
 
+    if current_user.access == "HR"
       @users = User.where(access: "employee").filter {|user| user.utilisation <= 50}
 
+      @roles = Role.all
+      employees_per_role = []
+      available_hours_per_role = []
+      placeholder_hours_per_role = []
+      @roles.each do |role|
+        placeholder_hours_per_role.push(role.placeholder_hours)
+        employees_per_role.push(role.employee_metrics[0])
+        available_hours_per_role.push(role.employee_metrics[2])
+      end
+      @roles = @roles.zip(available_hours_per_role, placeholder_hours_per_role, employees_per_role)
+
+      @time_logs = Timesheet.where("time_spent > ?", 8).where("date > ?", (Date.today - 30))
+
+      @day_logs = []
+      User.all.each do |user|
+        ((Date.today - 30)..(Date.today)).each do |date|
+          if Timesheet.total_per_day(date, user) > 10
+            @day_logs.push([user, date, Timesheet.total_per_day(date, user)])
+          end
+        end
+      end
     end
 
   end
