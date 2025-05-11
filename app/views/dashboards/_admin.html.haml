@@ -1,0 +1,58 @@
+.row.justify-content-center.row-cols-2.g-3
+  .col
+    .card.h-100
+      .card-header
+        Active Employees
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Email
+              %th Role
+              %th Access Level
+          %tbody
+            - @users.each do |user|
+              %tr
+                %td= user.first_name + " " + user.last_name
+                %td= user.email
+                - if user.role != nil
+                  %td= user.role.name
+                - else
+                  %td
+                %td= user.access
+      .card-footer
+
+  .col
+    .card
+      .card-header
+        Unused Internal Tasks
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Internal Task
+              %th
+          %tbody
+            - @internal_tasks.each do |internal_task|
+              %tr
+                %td= internal_task.task_name
+                %td
+                  = link_to 'Remove', internal_task, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+      .card-footer
+
+    .card
+      .card-header
+        Unused Roles
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Role
+              %th
+          %tbody
+            - @roles.each do |role|
+              %td= role.name
+              %td
+                = link_to 'Destroy', role, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
+      .card-footer

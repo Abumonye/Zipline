@@ -1,40 +1,19 @@
-.card-body
-  = form_with model: @user, local: true do |form|
-    .field
-      = form.label :first_name
-      = form.text_field :first_name
+-# frozen_string_literal: true
+= simple_form_for(@user) do |f|
+  .card-body
+  
+    = f.input :first_name, wrapper_html: { class: 'mb-3' }
+    = f.input :last_name, wrapper_html: { class: 'mb-3' }
+    = f.input :email, wrapper_html: { class: 'mb-3' }
+    = f.input :password, wrapper_html: { class: 'mb-3' }
+    = f.input :password_confirmation, wrapper_html: { class: 'mb-3' }
+    = f.association :role, wrapper_html: { class: 'mb-3' }
+    = f.input :available_hours, wrapper_html: { class: 'mb-3' }
+    = f.label :access, "Select Access Level"
+    %br
+    = f.select :access, (["employee", "manager", "admin", "finance", "HR", "executive"]), wrapper_html: { class: 'mb-3' }
 
-    .field
-      = form.label :last_name
-      = form.text_field :last_name
-
-    .field
-      = form.label :email
-      = form.email_field :email
-      
-    - if action_name == 'new' || action_name == 'edit'
-      .field
-        = form.label :password
-        = form.password_field :password, autocomplete: "new-password"
-
-      .field
-        = form.label :password_confirmation
-        = form.password_field :password_confirmation, autocomplete: "new-password"
-
-      .field
-        = form.label :roles_id, "Role"
-        = form.select :roles_id, options_from_collection_for_select(Role.all, :id, :name, @user.roles_id)
-
-
-      .field
-        = form.label :available_hours
-        = form.text_field :available_hours, value: @user.available_hours
-        
-      .field
-        = form.label :access, "Access Level"
-        = form.select :access, (["employee", "manager", "admin", "finance", "HR", "executive"])
-
-      .actions
-        = form.submit class: "btn btn-primary"
-.card-footer.d-flex
-  = link_to 'Back to User List', users_path, class: 'btn btn-link ms-auto'
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back To User List', users_path, class: 'btn btn-link ms-auto'

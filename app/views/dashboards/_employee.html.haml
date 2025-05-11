@@ -1,0 +1,78 @@
+.row.justify-content-center.row-cols-2.g-3
+  - counter = 1
+  - @assignments.each do |assignment|
+    .col
+      .card
+        .card-header
+          - if counter == 1
+            %span= "Largest Assignment - " + assignment.ziipline_project.project_name
+          - if counter == 2
+            %span= "2nd Largest Assignment - " + assignment.ziipline_project.project_name
+          - counter += 1
+        .card-body
+          %table.table
+            %tr
+              %td Assigned Hours Per Week:
+              %td= assignment.assignment_hours
+            %tr
+              %td Assignment Level:
+              %td= assignment.assignment_level
+            %tr
+              %td Assignment End Date:
+              - if assignment.end_date != nil
+                %td= assignment.end_date
+              - else
+                %td No End Date
+            %tr
+              %td Client Name:
+              - if assignment.ziipline_project.client != nil
+                %td= assignment.ziipline_project.client.name
+              - else
+                %td No Client
+            %tr
+              %td Manager Name:
+              - if assignment.ziipline_project.manager != nil
+                %td= assignment.ziipline_project.manager.first_name + " " + assignment.ziipline_project.manager.last_name
+              - else
+                %td No Manager
+        .card-footer.d-flex
+          = link_to 'Project Details', assignment.ziipline_project, class: 'btn btn-outline-secondary'
+          - if assignment.ziipline_project.client != nil
+            = link_to 'Client Details', assignment.ziipline_project.client, class: 'btn btn-outline-secondary ms-auto'
+          
+  .col
+    .card.h-100
+      .card-header
+        This Week's Timesheet Stats
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Task
+              %th Hours Logged
+          %tbody
+            - @per_project.each do |name, hours|
+              %tr
+                %td= name
+                %td= hours
+            %tr
+              %td
+                %b Total
+              %td
+                %b= @weekly_total
+      .card-footer
+      
+  .col
+    .card.h-100
+      .card-header
+        Utilisation Over Past Month
+      .card-body
+        = line_chart @utilisation,
+          suffix: "%",
+          min: 0,
+          max: 100,
+          discrete: true,
+          height: "400px",
+          colors: ["#fc4759"],
+          xtitle: "Per Day"
+      .card-footer

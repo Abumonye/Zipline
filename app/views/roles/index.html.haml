@@ -11,9 +11,9 @@
           - if current_user.access != "HR"
             %th Hourly rate
           %th No of Employees
-          %th Total Employee Hours
-          %th Available Employee Hours
-          %th Assigned Placeholder Hours
+          %th Total Employee Hours Per Week
+          %th Available Employee Hours Per Week
+          %th Assigned Placeholder Hours Per Week
           %th
       %tbody
         - @roles.each do |role, employees, total_hours, available_hours, placeholder_hours|
@@ -29,3 +29,5 @@
               .btn-toolbar.float-end
                 - if can?(:edit, Role)
                   = link_to 'Edit', edit_role_path(role), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                  - if (PlaceholderInProject.where(role: role).count == 0) && (User.where(role: role).count == 0)
+                    = link_to 'Destroy', role, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

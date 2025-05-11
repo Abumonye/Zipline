@@ -33,12 +33,14 @@
                   %i.bi-house-fill
                   Home
                   &nbsp;
+
               - if can?(:read, ZiiplineProject)
                 .nav-item
                   = link_to ziipline_projects_path(show: "All"), class: 'nav-link' do
                     %i.bi-clipboard2-data-fill
                     Projects
                     &nbsp;
+                    
               - if can?(:read, Client)
                 .nav-item
                   = link_to clients_path(show: "All"), class: 'nav-link' do

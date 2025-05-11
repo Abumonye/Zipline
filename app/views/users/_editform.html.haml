@@ -1,0 +1,17 @@
+-# frozen_string_literal: true
+= simple_form_for(@user) do |f|
+  .card-body
+  
+    = f.input :first_name, wrapper_html: { class: 'mb-3' }
+    = f.input :last_name, wrapper_html: { class: 'mb-3' }
+    = f.input :email, wrapper_html: { class: 'mb-3' }
+    = f.association :role, wrapper_html: { class: 'mb-3' }
+    = f.input :available_hours, wrapper_html: { class: 'mb-3' }
+    = f.label :access, "Select Access Level"
+    %br
+    = f.select :access, (["employee", "manager", "admin", "finance", "HR", "executive"]), wrapper_html: { class: 'mb-3' }
+
+  .card-footer.d-flex
+    %button.btn.btn-primary{ type: 'submit' }
+      Save
+    = link_to 'Back To User List', users_path, class: 'btn btn-link ms-auto'

@@ -1,0 +1,12 @@
+- if current_user.access == "employee"
+  = render 'employee'
+- if current_user.access == "manager"
+  = render 'manager'
+- if current_user.access == "finance"
+  = render 'finance'
+- if current_user.access == "HR"
+  = render 'HR'
+- if current_user.access == "executive"
+  = render 'executive'
+- if current_user.access == "admin"
+  = render 'admin'

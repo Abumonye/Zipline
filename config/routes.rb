@@ -35,5 +35,5 @@ Rails.application.routes.draw do
   get  'admin/edit_user_role/:id', to: 'admin#edit_user_role', as: 'edit_user_role'
   patch 'admin/update_user_role/:id', to: 'admin#update_user_role', as: 'update_user_role'
   # Defines the root path route ("/")
-  root "pages#home"
+  root "dashboards#home"
 end

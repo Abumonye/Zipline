@@ -80,8 +80,9 @@ class TimesheetsController < ApplicationController
   end
 
   def destroy
+    user = @timesheet.user.id
     @timesheet.destroy
-    redirect_to timesheets_path, notice: "Timesheet was successfully destroyed.", status: :see_other
+    redirect_to timesheets_path(user: user), notice: "Timesheet was successfully destroyed.", status: :see_other
   end
 
   def show
@@ -112,7 +113,7 @@ class TimesheetsController < ApplicationController
         redirect_to timesheets_path(user: params[:user]), notice: "Internal task was successfully created."
 
       else
-        redirect_to timesheets_path, notice: "Internal task was successfully created."
+        redirect_to timesheets_path(user: @timesheet.user.id), notice: "Internal task was successfully created."
       end
     else
       render :edit, status: :unprocessable_entity

@@ -1,0 +1,87 @@
+.row.justify-content-center.row-cols-2.g-3
+  .col
+    .card.h-100
+      .card-header
+        Project Roles Overview
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Role
+              %th Available Employee Hours Per Week
+              %th Assigned Placeholder Hours Per Week
+              %th Number of Employees
+          %tbody
+            - @roles.each do |role, available_hours, placeholder_hours, employees|
+              %tr
+                %td= role.name
+                %td= available_hours
+                %td= placeholder_hours
+                %td= employees
+      .card-footer
+
+  .col
+    .card.h-100
+      .card-header
+        Organisation Roles Overview
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Role
+              %th Number of Employees
+          %tbody
+            - @access.each do |role, number|
+              %tr
+                %td= role
+                %td= number
+      .card-footer
+
+  .col
+    .card.h-100
+      .card-header
+        Current Projects Overview
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Project Name
+              %th Client
+              %th Budget Total
+              %th Budget Used
+              %th
+          %tbody
+            - @projects.each do |project|
+              %tr
+                %td= project.project_name
+                - if project.client != nil
+                  %td= project.client.name
+                - else
+                  %td
+                %td= "£" + project.budget_available.to_s
+                %td= "£" + project.budget_used.to_s
+                %td
+                  = link_to 'Details', project, class: 'btn btn-outline-secondary btn-sm'
+      .card-footer
+
+  .col
+    .card.h-100
+      .card-header
+        Current Clients Overview
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Client Name
+              %th Total Projects
+              %th Current Projects
+          %tbody
+            - @clients.each do |client|
+              - if client.active == true
+                %tr
+                  %td= client.name
+                  %td= ZiiplineProject.where(client_id: client.id).count
+                  %td= ZiiplineProject.where(client_id: client.id).where.not(project_status: "complete").count
+                  %td
+                    = link_to 'Details', client, class: 'btn btn-outline-secondary btn-sm'
+      .card-footer
