@@ -22,8 +22,8 @@ RSpec.feature "ZiiplineProjects", type: :feature do
     visit new_ziipline_project_path
 
     fill_in "Project name", with: "New Project"
-    fill_in "Budget available", with: 1000
-    fill_in "Budget used", with: 500
+    fill_in "Budget Available (£)", with: 1000
+    fill_in "Budget Used (£)", with: 500
     click_button "Save"
 
     expect(page).to have_content("Project was successfully created").or have_content("New Project")
@@ -36,7 +36,7 @@ RSpec.feature "ZiiplineProjects", type: :feature do
     visit ziipline_project_path(project)
 
     expect(page).to have_content("Visible Project")
-    expect(page).to have_content("Budget available")
+    expect(page).to have_content("Budget Total (£)")
   end
 
   scenario "User edits a project" do

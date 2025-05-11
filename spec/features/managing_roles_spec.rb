@@ -35,7 +35,7 @@ describe "Managing roles" do
       visit "/roles"
       within(:css, "#role_#{role1.id}") { click_on "Edit" }
 
-      fill_in "Hourly rate", with: 10
+      fill_in "Hourly Rate (£)", with: 10
       click_on "Save"
 
       expect(page).to have_content "Role was successfully updated."
@@ -62,7 +62,7 @@ describe "Managing roles" do
       click_on "New Role"
 
       fill_in "Name", with: "RoleExample"
-      fill_in "Hourly rate", with: 20
+      fill_in "Hourly Rate (£)", with: 20
       click_on "Save"
 
       expect(page).to have_content "Role was successfully created."
