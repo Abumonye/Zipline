@@ -21,6 +21,25 @@ class DashboardsController < ApplicationController
       @weekly_total = Timesheet.total_per_week(get_monday(Date.today), current_user)
       @per_project = Timesheet.total_per_project_per_week(get_monday(Date.today), current_user)
     end
+
+    if current_user.access == "manager"
+      @in_progress_projects = current_user.list_projects(true).where(project_status: "in_progress").order(budget_available: :desc)
+      @planned_projects = current_user.list_projects(true).where(project_status: "planned").order(budget_available: :desc)
+      @clients = current_user.list_clients(true)
+
+      @roles = Role.all
+      available_hours_per_role = []
+      placeholder_hours_per_role = []
+      @roles.each do |role|
+        placeholder_hours_per_role.push(role.placeholder_hours)
+        available_hours_per_role.push(role.employee_metrics[2])
+      end
+      @roles = @roles.zip(available_hours_per_role, placeholder_hours_per_role)
+
+      @users = User.where(access: "employee").filter {|user| user.utilisation <= 50}
+
+    end
+
   end
 
   private

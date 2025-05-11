@@ -1,3 +1,27 @@
 DASHBOARD
 %br
 
+.row.justify-content-center.row-cols-2.g-3
+  .col
+    .card.h-100
+      .card-header
+        Employees With Low Utilisation
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Email
+              %th Role
+              %th Utilisation
+              %th
+          %tbody
+            - @users.each do |user|
+              %tr
+                %td= user.first_name + " " + user.last_name
+                %td= user.email
+                %td= user.role.name
+                %td= user.utilisation.round.to_s + "%"
+                %td
+                  = link_to "Details", employee_path(user), class: 'btn btn-outline-secondary btn-sm'
+      .card-footer
