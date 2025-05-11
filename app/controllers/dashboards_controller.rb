@@ -65,6 +65,30 @@ class DashboardsController < ApplicationController
       @planned_projects = ZiiplineProject.where(project_status: "planned").order(budget_available: :desc).where("start_date < ?", (Date.today + 30))
       @completed_projects = ZiiplineProject.where(project_status: "complete").order(budget_available: :desc).where("end_date > ?", (Date.today - 30))
     elsif current_user.access == "executive"
+      @roles = Role.all
+      employees_per_role = []
+      available_hours_per_role = []
+      placeholder_hours_per_role = []
+      @roles.each do |role|
+        placeholder_hours_per_role.push(role.placeholder_hours)
+        employees_per_role.push(role.employee_metrics[0])
+        available_hours_per_role.push(role.employee_metrics[2])
+      end
+      @roles = @roles.zip(available_hours_per_role, placeholder_hours_per_role, employees_per_role)
+
+      @access = []
+      @access.push(["Normal Employee", User.where(access: "employee").count])
+      @access.push(["Manager", User.where(access: "manager").count])
+      @access.push(["HR", User.where(access: "HR").count])
+      @access.push(["Finance", User.where(access: "finance").count])
+
+      @projects = ZiiplineProject.where.not(project_status: "complete")
+
+      @clients = []
+      @projects.each do |project|
+        # Adds client to list unless the project has no client, or the client is already included
+        @clients.push(project.client) unless (@clients.include?(project.client)) || (project.client == nil)
+      end
     elsif current_user.access == "admin"
       @users = User.where(active: true)
 
