@@ -29,3 +29,5 @@
               .btn-toolbar.float-end
                 - if can?(:edit, Role)
                   = link_to 'Edit', edit_role_path(role), class: 'btn btn-outline-secondary ms-1 btn-sm'
+                  - if (PlaceholderInProject.where(role: role).count == 0) && (User.where(role: role).count == 0)
+                    = link_to 'Destroy', role, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'

@@ -66,6 +66,11 @@ class DashboardsController < ApplicationController
       @completed_projects = ZiiplineProject.where(project_status: "complete").order(budget_available: :desc).where("end_date > ?", (Date.today - 30))
     elsif current_user.access == "executive"
     elsif current_user.access == "admin"
+      @users = User.where(active: true)
+
+      @internal_tasks = InternalTask.all.filter {|task| InternalTaskInTimesheet.where(internal_task: task).count == 0}
+    
+      @roles = Role.all.filter {|role| (PlaceholderInProject.where(role: role).count == 0) && (User.where(role: role).count == 0)}
     end
 
   end
