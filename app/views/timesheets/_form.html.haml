@@ -3,14 +3,14 @@
 = simple_form_for(@timesheet) do |f|
   .card-body
     = f.input :date, wrapper_html: { class: 'mb-3' }
-    = f.input :time_spent, wrapper_html: { class: 'mb-3' }
+    = f.input :time_spent, label: "Time Spent (Hours)", wrapper_html: { class: 'mb-3' }
     
     %input{:type => "hidden", :name => "user", :value => params[:user]}
 
     %label{:for => "task"} 
-    %input#task{:type => "radio", :name => "log_type", :value => "task" , :checked => "checked"} task 
+    %input#task{:type => "radio", :name => "log_type", :value => "task" , :checked => "checked"} Internal Task 
     %label{:for => "project"} 
-    %input#project{:type => "radio", :name => "log_type", :value => "project"} project  
+    %input#project{:type => "radio", :name => "log_type", :value => "project"} Project  
 
     #task-fields
       = f.fields_for :internal_task_in_timesheet do |task_fields|

@@ -9,7 +9,7 @@
           %dd.col-md-9= @timesheet.date
           %dt.col-md-3 User:
           %dd.col-md-9= @timesheet.user.try(:email)
-          %dt.col-md-3 Time:
+          %dt.col-md-3 Time(Hours):
           %dd.col-md-9= @timesheet.time_spent
           %dt.col-md-3 Task:
           %dd.col-md-9= @timesheet.internal_task_in_timesheet.try(:internal_task).try(:task_name)

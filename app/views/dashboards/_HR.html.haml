@@ -1,0 +1,94 @@
+.row.justify-content-center.row-cols-2.g-3
+  .col
+    .card.h-100
+      .card-header
+        Employees With Low Utilisation (<50%)
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Email
+              %th Role
+              %th Utilisation
+              %th
+          %tbody
+            - @users.each do |user|
+              %tr
+                %td= user.first_name + " " + user.last_name
+                %td= user.email
+                %td= user.role.name
+                %td= user.utilisation.round.to_s + "%"
+                %td
+                  = link_to "Details", employee_path(user), class: 'btn btn-outline-secondary btn-sm'
+      .card-footer
+  
+  .col
+    .card.h-100
+      .card-header
+        Role Overview
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Role
+              %th Available Employee Hours Per Week
+              %th Assigned Placeholder Hours Per Week
+              %th Number of Employees
+          %tbody
+            - @roles.each do |role, available_hours, placeholder_hours, employees|
+              %tr
+                %td= role.name
+                %td= available_hours
+                %td= placeholder_hours
+                %td= employees
+      .card-footer
+
+  .col
+    .card.h-10
+      .card-header
+        Unusual Individual Time Logs (>8 hours) (Last Month)
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Email
+              %th Date
+              %th Task
+              %th Time Logged (Hours)
+          %tbody
+            - @time_logs.each do |time_log|
+              %tr
+                %td= time_log.user.first_name + " " + time_log.user.last_name
+                %td= time_log.user.email
+                %td= time_log.date
+                - if (time_log.project_in_timesheet != nil) && (time_log.project_in_timesheet.ziipline_project != nil)
+                  %td= time_log.project_in_timesheet.ziipline_project.project_name
+                - elsif (time_log.internal_task_in_timesheet != nil) && (time_log.internal_task_in_timesheet.internal_task != nil)
+                  %td= time_log.internal_task_in_timesheet.internal_task.task_name
+                - else
+                  %td No Task Listed
+                %td= time_log.time_spent
+      .card-footer
+
+  .col
+    .card.h-10
+      .card-header
+        Unusual Day Timesheets (>10 hours) (Last Month)
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Email
+              %th Date
+              %th Time Logged (Hours)
+          %tbody
+            - @day_logs.each do |day_log|
+              %tr
+                %td= day_log[0].first_name + " " + day_log[0].last_name
+                %td= day_log[0].email
+                %td= day_log[1]
+                %td= day_log[2]
+      .card-footer

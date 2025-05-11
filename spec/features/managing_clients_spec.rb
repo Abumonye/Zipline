@@ -165,8 +165,8 @@ describe "Managing clients" do
       click_on "New Project"
 
       fill_in "Project name", with: "New Project"
-      fill_in "Budget available", with: 1000
-      fill_in "Budget used", with: 500
+      fill_in "Budget Available (£)", with: 1000
+      fill_in "Budget Used (£)", with: 500
       click_button "Save"
 
       expect(page).to have_content("Ziipline project was successfully created")

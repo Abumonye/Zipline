@@ -5,7 +5,7 @@ RSpec.describe CsvController, type: :controller do
   let!(:client) { create(:client, name: "Test Client") }
   let!(:project) { create(:ziipline_project, client: client, project_name: "Test Project") }
   let!(:role1) { create(:role, name: "Architect", hourly_rate: 75)}
-  let!(:user) { create(:user, role: role1) }
+  let!(:user) { create(:user, access: "manager", role: role1) }
   let!(:timesheet) do
     create(:timesheet, 
            ziipline_project: project,

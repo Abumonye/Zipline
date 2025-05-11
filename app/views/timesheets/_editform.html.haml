@@ -3,20 +3,20 @@
 = simple_form_for(@timesheet) do |f|
   .card-body
     = f.input :date, wrapper_html: { class: 'mb-3' }
-    = f.input :time_spent, wrapper_html: { class: 'mb-3' }
+    = f.input :time_spent, label: "Time Spent (Hours)", wrapper_html: { class: 'mb-3' }
     
     %input{:type => "hidden", :name => "user", :value => params[:user]} #{params[:user]}
 
-    - if @timesheet.ziipline_project == nil
+    - if (@timesheet.ziipline_project == nil) && (@timesheet.internal_task != nil)
       %label{:for => "task"} 
-      %input#task{:type => "radio", :name => "log_type", :value => "task" , :checked => "checked"} task 
+      %input#task{:type => "radio", :name => "log_type", :value => "task" , :checked => "checked"} Internal Task 
       %label{:for => "project"} 
-      %input#project{:type => "radio", :name => "log_type", :value => "project"} project  
+      %input#project{:type => "radio", :name => "log_type", :value => "project"} Project  
     - if @timesheet.internal_task == nil
       %label{:for => "task"} 
-      %input#task{:type => "radio", :name => "log_type", :value => "task"} task 
+      %input#task{:type => "radio", :name => "log_type", :value => "task"} Internal Task 
       %label{:for => "project"} 
-      %input#project{:type => "radio", :name => "log_type", :value => "project" , :checked => "checked"} project  
+      %input#project{:type => "radio", :name => "log_type", :value => "project" , :checked => "checked"} Project  
 
     #task-fields
       = f.fields_for :internal_task_in_timesheet do |task_fields|

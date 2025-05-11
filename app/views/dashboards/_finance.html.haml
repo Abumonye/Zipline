@@ -1,0 +1,104 @@
+.row.justify-content-center.row-cols-2.g-3
+  .col
+    .card.h-100
+      .card-header
+        Budgets of In Progress Projects
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Project Name
+              %th Client Name
+              %th Budget Total
+              %th Budget Used
+              %th End Date
+              %th 
+          %tbody
+            - @in_progress_projects.each do |project|
+              %tr
+                %td= project.project_name
+                - if project.client != nil
+                  %td= project.client.name
+                - else
+                  %td
+                %td= project.budget_available
+                %td= project.budget_used
+                %td= project.end_date
+                %td
+                  = link_to 'Details', project, class: 'btn btn-outline-secondary btn-sm'
+      .card-footer
+
+  .col
+    .card.h-100
+      .card-header
+        Budgets of Projects Planned To Start In Next Month
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Project Name
+              %th Client Name
+              %th Budget Total
+              %th Budget Used
+              %th Start Date
+              %th 
+          %tbody
+            - @planned_projects.each do |project|
+              %tr
+                %td= project.project_name
+                - if project.client != nil
+                  %td= project.client.name
+                - else
+                  %td
+                %td= project.budget_available
+                %td= project.budget_used
+                %td= project.start_date
+                %td
+                  = link_to 'Details', project, class: 'btn btn-outline-secondary btn-sm'
+      .card-footer
+
+  .col
+    .card.h-100
+      .card-header
+        Budgets of Projects Completed In Last Month
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Project Name
+              %th Client Name
+              %th Budget Total
+              %th Budget Used
+              %th End Date
+              %th 
+          %tbody
+            - @completed_projects.each do |project|
+              %tr
+                %td= project.project_name
+                - if project.client != nil
+                  %td= project.client.name
+                - else
+                  %td
+                %td= project.budget_available
+                %td= project.budget_used
+                %td= project.end_date
+                %td
+                  = link_to 'Details', project, class: 'btn btn-outline-secondary btn-sm'
+      .card-footer
+
+  .col
+    .card.h-100
+      .card-header
+        Role Hourly Rates
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Role
+              %th Hourly Rate
+          %tbody
+            - @roles.each do |role|
+              %tr
+                %td= role.name
+                %td= "£" + role.hourly_rate.to_s
+      .card-footer

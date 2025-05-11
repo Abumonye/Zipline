@@ -56,7 +56,6 @@ describe "Managing Employee Assignments" do
       click_on "Employee Assignments" 
       click_on "Assign Employee"
 
-      select employee1.id, from: "Select Employee"
       fill_in 'Assignment Hours', with: 15
       fill_in "Assignment Level (Small Text Summary)", with: "Part Time"
       choose 'no_end'
@@ -71,7 +70,6 @@ describe "Managing Employee Assignments" do
       click_on "Employee Assignments" 
       click_on "Assign Employee"
 
-      select employee1.id, from: "Select Employee"
       fill_in 'Assignment Hours', with: 15
       fill_in "Assignment Level (Small Text Summary)", with: "Part Time"
       choose(option: "set_end")
@@ -96,7 +94,6 @@ describe "Managing Employee Assignments" do
       click_on "Employee Assignments" 
       click_on "Assign Employee"
 
-      select employee1.id, from: "Select Employee"
       choose 'no_end'
       click_on "Save"
 
@@ -155,7 +152,6 @@ describe "Managing Employee Assignments" do
       click_on "Employee Assignments" 
       click_on "Assign Employee"
 
-      select employee1.id, from: "Select Employee"
       fill_in 'Assignment Hours', with: 45
       fill_in "Assignment Level (Small Text Summary)", with: "Part Time"
       choose 'no_end'

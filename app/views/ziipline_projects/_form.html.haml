@@ -13,8 +13,8 @@
     = f.input :start_date, wrapper_html: { class: 'mb-3' }
     = f.input :end_date, wrapper_html: { class: 'mb-3' }
     = f.input :project_status, collection: ["planned", "in_progress", "complete"], wrapper_html: { class: 'mb-3' }
-    = f.input :budget_available, wrapper_html: { class: 'mb-3' }
-    = f.input :budget_used, input_html: { type: "number", min: 0, max: @ziipline_project.budget_available, step: 0.01 }, wrapper_html: { class: 'mb-3' }
+    = f.input :budget_available, label: "Budget Available (£)", wrapper_html: { class: 'mb-3' }
+    = f.input :budget_used, label: "Budget Used (£)", input_html: { type: "number", min: 0, max: @ziipline_project.budget_available, step: 0.01 }, wrapper_html: { class: 'mb-3' }
     = f.label "Select Manager"
     = f.select :manager_id, User.where(access: "manager").map { |manager| [ (manager.first_name + " " + manager.last_name + " (" + manager.email + ")"), manager.id]}, wrapper_html: { class: 'mb-3' }
     = f.association :client, wrapper_html: { class: 'mb-3' }

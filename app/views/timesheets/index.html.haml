@@ -1,21 +1,24 @@
 - if (current_user.id == @user.id) || (current_user.access == "manager") || (current_user.access == "HR")
   .card
     .card-header.d-flex.align-items-center
-      %span= "Listing Timesheet for #{@fullname}, #{@email}"
+      Listing Timesheets
+      - if current_user.id != @user.id
+        %br
+        #{@fullname + "   ( " + @email + " )"}
 
     .card-header.d-flex.align-items-center
-      %span Weeks
+      %span Week: #{display_date(@start_date)} - #{display_date(@start_date + 4)}
 
       = link_to 'Next Week' , timesheets_path(date: (@start_date + 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
       = link_to 'Prev Week' , timesheets_path(date: (@start_date - 7), user: params[:user]), class: 'btn btn-outline-secondary ms-auto'
 
     - 5.times do |i|
-      %h1= "#{display_date(@start_date + i)} - total: #{Timesheet.total_per_day(@start_date + i, @user)}"
+      %h1= "#{display_date(@start_date + i)} - Total Hours: #{Timesheet.total_per_day(@start_date + i, @user)}"
       = link_to 'Log Time' , new_timesheet_path(date: @start_date + i, user: params[:user]), class: 'btn btn-outline-secondary ms-1 btn-sm'
       %table.table
         %thead
           %tr
-            %th Time spent
+            %th Time Spent (Hours)
             %th Name
             %th
         %tbody
@@ -28,5 +31,12 @@
                   = link_to 'Edit', edit_timesheet_path(timesheet), class: 'btn btn-outline-secondary ms-1 btn-sm'
                   = link_to 'Destroy', timesheet, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger ms-1 btn-sm'
     
-    = "Weekly total: #{@weekly_total}"
+
+    .row.justify-content-center
+      .col-sm-8.col-lg-6
+        .card
+          .card-header
+            Weekly Total
+          .card-body
+            #{@weekly_total} Hours
     = render "hour_per_project" 
