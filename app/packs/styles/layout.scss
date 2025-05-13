@@ -1,3 +1,7 @@
+$primary: #122B6B;
+$secondary: #FF8CA0;
+$tertiary: #9BF2FB;
+$quaternary: #FC4759;
 html {
     min-height: 100%
 }
@@ -12,7 +16,7 @@ body {
 }
 
 .card-header {
-    background-color: #FF8CA0;
+    background-color: $secondary;
     color: white;
     font-weight: bold;
     padding: 1rem;
@@ -22,9 +26,9 @@ body {
 }
 
 .card-footer {
-    background-color: lighten(red, 30%);
+    background-color: lighten($secondary, 0%);
     font-weight: 500;
-    color: red;
+    color: $primary;
     padding: 0.75rem 1rem;
 }
 
@@ -40,15 +44,6 @@ body {
     vertical-align: middle;
 }
 
-// .btn-outline-secondary {
-//     border-color: grey;
-//     color: black;
-//     font-weight: 500;
-//     &:hover {
-//         background-color: grey;
-//         color: black;
-//     }
-// }
 .btn-outline-secondary {
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
@@ -76,33 +71,37 @@ body {
 .name-link {
     color: black;
     text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
     &:hover {
+        color: $quaternary;
         text-decoration: underline;
+        transform: translateY(-3px) scale(1.03);
+        text-underline-offset: 2px;
     }
 }
 
 .btn.btn-primary {
-    background-color: #122B6B; // example: dark blue
-    border-color: #122B6B;
+    background-color: $primary;
+    border-color: $primary;
     color: white;
     font-weight: bold;
     padding: 0.5rem 1.2rem;
 }
 
 .btn.btn-link {
-    color: #122B6B; // your brand primary
+    color: $primary;
     font-weight: 600;
     text-decoration: underline;
     padding: 0.5rem 1rem;
 }
 
 .btn.btn-link:hover {
-    color: #9BF2FB; // darker shade on hover
-    text-decoration: tomato;
+    color: $tertiary;
 }
 
 .navbar {
-    background-color: #9BF2FB !important;
+    background-color: $tertiary !important;
     padding: 1rem 2rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -112,14 +111,14 @@ body {
 }
 
 .navbar .nav-link {
-    color: #122B6B !important;
+    color: $primary !important;
     font-weight: 500;
     transition: color 0.3s ease, background-color 0.3s ease;
     position: relative;
 }
 
 .navbar .nav-link:hover {
-    color: #FC4759 !important;
+    color: $quaternary !important;
     background-color: rgba(255, 255, 255, 0.2);
     border-radius: 4px;
 }
@@ -131,7 +130,7 @@ body {
     left: 0;
     width: 0;
     height: 2px;
-    background-color: #FC4759;
+    background-color: $quaternary;
     transition: width 0.3s ease;
 }
 
